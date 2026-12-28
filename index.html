@@ -126,6 +126,9 @@ main{max-width:1240px;margin:0 auto;padding:24px 22px 64px}
 .dbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .dbar .dn{font-size:15px;font-weight:700}
 .dbar .spacer{flex:1}
+body.dashing{overflow:hidden}
+body.dashing main{padding-bottom:22px}
+body.dashing #frame{height:calc(100vh - 178px);min-height:420px}
 #frame{width:100%;height:calc(100vh - 232px);min-height:560px;border:1px solid var(--line2);border-radius:var(--r);background:#fff;
   box-shadow:0 18px 40px -28px rgba(16,24,40,.4);display:block}
 
@@ -146,6 +149,7 @@ main{max-width:1240px;margin:0 auto;padding:24px 22px 64px}
   .tools{gap:8px}
   .count{font-size:12px}
   #frame{height:calc(100vh - 210px);min-height:460px;border-radius:12px}
+  body.dashing #frame{height:calc(100vh - 208px);min-height:360px}
   .gcard{padding:28px 22px 22px;border-radius:18px}
   .gcard h1{font-size:20px}
   .act button,.act .disabled{height:44px}
@@ -299,10 +303,12 @@ main{max-width:1240px;margin:0 auto;padding:24px 22px 64px}
     el("dname").textContent=d.d;
     var n=(d.n==null?0:+d.n), upd=fmtDate(d.u);
     el("dmeta").textContent=(n? n+" شركة" : "")+(upd? (n?" · ":"")+"آخر تحديث "+upd : "");
+    document.body.classList.add("dashing");
     el("frame").srcdoc=(payload.dash&&payload.dash[d.d])||"";
     window.scrollTo(0,0);
   }
   function closeDash(){
+    document.body.classList.remove("dashing");
     el("frame").srcdoc="";
     el("dashView").hidden=true;
     el("listView").hidden=false;
