@@ -470,8 +470,9 @@ body.dashing main{padding-bottom:20px}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-29ba";
+  var APP_BUILD="2026-12-29bc";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
+  try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
     fetch("build.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
       if(j&&j.build&&j.build!==APP_BUILD&&location.search.indexOf("b="+j.build)<0){
@@ -539,7 +540,8 @@ body.dashing main{padding-bottom:20px}
     ["home","domains","companies","reports","account","dash"].forEach(function(k){ el("v-"+k).hidden=(k!==v) });
     if(v!=="dash") document.body.classList.remove("dashing");
     el("tabbar").innerHTML=navHTML(); el("sidenav").innerHTML=sideHTML();
-    window.scrollTo({top:0,behavior:"instant"});
+    window.scrollTo(0,0);
+    try{ document.body.scrollTop=0; document.documentElement.scrollTop=0; }catch(e){}
     if(v!=="dash") setRoute("#/"+v);
   }
   function applyRoute(){
@@ -747,6 +749,9 @@ body.dashing main{padding-bottom:20px}
     document.body.classList.add("dashing");
     go("dash");
     setRoute("#/d/"+encodeURIComponent(name));
+    window.scrollTo(0,0);
+    try{ document.body.scrollTop=0; document.documentElement.scrollTop=0; }catch(e){}
+    setTimeout(function(){ window.scrollTo(0,0); try{ document.body.scrollTop=0 }catch(e){} },60);
     var idx=chunkFor(d.d);
     el("frame").onload=fitDash;
     if(idx==null){ el("frame").srcdoc=(payload.dash&&payload.dash[d.d])||""; fitDash(); return }
@@ -771,6 +776,7 @@ body.dashing main{padding-bottom:20px}
     if(el("buildline")) el("buildline").textContent=APP_BUILD;
     el("gate").hidden=true; el("app").hidden=false;
     renderStats(); render(); renderCompanies(); renderHome(); renderReports(); renderAccount(); nBoot(); applyRoute();
+    try{ document.body.scrollTop=0; window.scrollTo(0,0) }catch(e){}
   }
   function hideApp(){ el("gate").hidden=false; el("app").hidden=true }
   function doLogout(){ clearSession(); payload=null; closeDash(); hideApp(); el("p").value=""; el("err").textContent=""; el("u").value="" }
