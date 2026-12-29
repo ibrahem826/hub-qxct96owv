@@ -141,12 +141,16 @@
     applyFilter();
   }
 
+  /* the outreach goes out from Nicole's account, so compose opens on it when it is
+     signed in to this browser; if it is not, Gmail falls back to the signed-in account. */
+  var GMAIL_ACCOUNT = 'niicolee.r1@gmail.com';
+
   function openGmail(to, su, body) {
     var u = 'https://mail.google.com/mail/?view=cm&fs=1'
       + '&to=' + encodeURIComponent(to || '')
       + '&su=' + encodeURIComponent(su || '')
-      + '&body=' + encodeURIComponent(body || '');
-    if (window.__gmAuth) u += '&authuser=' + encodeURIComponent(window.__gmAuth);
+      + '&body=' + encodeURIComponent(body || '')
+      + '&authuser=' + encodeURIComponent(GMAIL_ACCOUNT);
     var w = window.open(u, '_blank');
     if (w) { try { w.opener = null } catch (e) {} }
   }
