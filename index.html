@@ -254,7 +254,9 @@ body.dashing #frame{height:calc(100vh - 178px);min-height:420px}
   function dekFrom(raw){ return crypto.subtle.importKey("raw",raw,"AES-GCM",true,["decrypt"]) }
   function decryptContent(dek){
     return crypto.subtle.decrypt({name:"AES-GCM",iv:b64d(data.iv)},dek,b64d(data.ct)).then(function(buf){
-      return JSON.parse(new TextDecoder().decode(buf));
+      if(!data.gz) return JSON.parse(new TextDecoder().decode(buf));
+      var st=new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"));
+      return new Response(st).text().then(function(t){ return JSON.parse(t) });
     });
   }
   function readRec(){
