@@ -628,7 +628,7 @@ button:active{transform:scale(.97)}
 
         <!-- pane: closeouts (default open) -->
         <div class="bpane" id="bp-close" data-bp="close">
-          <p class="sub1" style="margin:0 0 10px">الأسماء اللي عدّت معيار البيع بس — الملف بيتقرأ من <span class="ltr">/closeouts.json</span>، فأي تحديث فيه بيظهر هنا من غير تعديل كود.</p>
+          <p class="sub1" style="margin:0 0 10px">الأسماء اللي عدّت معيار البيع بس — القايمة دي جوه الجزء المشفّر، مش ملف مفتوح على النت، فمحدش يشوفها غير بعد الدخول.</p>
           <div class="cobar" id="coBar"></div>
           <div class="cocount" id="closeCount"></div>
           <div class="wgrid" id="closeList"></div>
@@ -731,7 +731,7 @@ button:active{transform:scale(.97)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-30ag";
+  var APP_BUILD="2026-12-30ah";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -1334,11 +1334,11 @@ button:active{transform:scale(.97)}
   function coSource(x){ return x.source||x.market||x.registrar||x.from||"" }
   function loadCloseouts(){
     var host=el("closeList"); if(!host) return;
-    host.innerHTML='<div class="wcard"><div class="wn">بيقرأ الملف…</div></div>';
-    fetch("/closeouts.json?t="+Date.now(),{cache:"no-store"}).then(function(r){
-      if(!r.ok) throw new Error("HTTP "+r.status);
-      return r.json();
-    }).then(function(j){
+    /* private: the closeout list travels inside the encrypted bundle, never as a public file */
+    var j=null;
+    try{ j=(payload&&payload.closeouts)||null }catch(e){}
+    if(!j){ CLOSE.items=[]; CLOSE.status=""; renderCloseouts(true); return }
+    (function(){
       var arr=Array.isArray(j)?j:(j.items||j.domains||j.names||[]);
       CLOSE.updated=j.updated||j.updatedAt||j.checkedAt||"";
       CLOSE.status=j.status||"";
@@ -1368,9 +1368,7 @@ button:active{transform:scale(.97)}
           note:x.market_note||""};
       }).filter(Boolean);
       renderCloseouts();
-    }).catch(function(){
-      CLOSE.items=[]; renderCloseouts(true);
-    });
+    })();
   }
   function closeBar(){
     var bar=el("coBar"); if(!bar) return;
@@ -1437,7 +1435,7 @@ button:active{transform:scale(.97)}
         ? "الفلاتر مخفية كل الأسماء — جرّب توسيعها"
         : (CLOSE.status==="no_qualified_candidates"
             ? "آخر فحص: "+(CLOSE.checkedAt?String(CLOSE.checkedAt).slice(0,10):"—")+" — مفيش اسم عدّى معيار البيع في الفحص ده"
-            : "ملف /closeouts.json فاضي أو لسه مجاش");
+            : "مفيش بيانات كلوز أوت في النسخة دي");
       host.innerHTML='<div class="wcard"><div class="wn">مفيش اسم مستوفي المعيار دلوقتي</div><div class="wrow"><span class="k">'+why+'</span></div></div>';
       return;
     }
@@ -1985,31 +1983,40 @@ button:active{transform:scale(.97)}
     if(Notification.permission==="denied"){ if(b) b.hidden=true; h.textContent="الإشعارات مرفوضة من إعدادات المتصفح — فعّلها من إعدادات الموقع."; return }
     if(Notification.permission!=="granted"){ if(b) b.hidden=false; h.textContent="فعّل الإشعارات عشان توصلك من غير ما تفتح الموقع."; return }
     if(b) b.hidden=true;
-    h.textContent=msg||(window.__NPSYNC
-      ? "الإشعارات مفعّلة · فحص دوري في الخلفية (كل 6 ساعات على الأقل)."
-      : "الإشعارات مفعّلة · الفحص بيحصل عند كل فتح للموقع (المتصفح ده مش بيدعم الفحص الدوري في الخلفية).");
+    h.textContent=msg||"الإشعارات مفعّلة · الفحص بيحصل عند كل فتح للموقع (القايمة مقفولة، فمفيش فحص في الخلفية).";
   }
   function nRegSync(){
     if(!("serviceWorker" in navigator)) return;
-    navigator.serviceWorker.ready.then(function(reg){
-      var ps=reg.periodicSync;
-      if(ps&&ps.register){
-        ps.register("hub-notifications",{minInterval:6*60*60*1000}).then(function(){ window.__NPSYNC=true; nSyncHint() }).catch(function(){ window.__NPSYNC=false; nSyncHint() });
-      } else { window.__NPSYNC=false; nSyncHint() }
-      if(reg.active) reg.active.postMessage({type:"check-notifications"});
-    }).catch(function(){});
+    window.__NPSYNC=false;
+    navigator.serviceWorker.ready.then(function(){ nPushSystem() }).catch(function(){});
+    nSyncHint();
   }
   function nEnable(){
     if(!("Notification" in window)) return;
     Notification.requestPermission().then(function(){ nSyncHint(); if(nPermOK()) nRegSync() });
   }
   function nLoad(){
-    fetch("notifications.json?t="+Date.now(),{cache:"no-store"}).then(function(r){ return r.json() }).then(function(j){
-      var items=(j&&j.items)||[];
-      items=items.filter(function(i){ return i&&i.id });
-      items.sort(function(a,b){ return String(b.ts||"").localeCompare(String(a.ts||"")) });
-      NITEMS=items.slice(0,100); nBadge(); nRender();
-    }).catch(function(){ NITEMS=[]; nBadge(); nRender() });
+    /* notifications carry company names and Ask/Floor, so they travel inside the encrypted bundle */
+    var j=null;
+    try{ j=(payload&&payload.notifications)||null }catch(e){}
+    var items=(j&&j.items)||[];
+    items=items.filter(function(i){ return i&&i.id });
+    items.sort(function(a,b){ return String(b.ts||"").localeCompare(String(a.ts||"")) });
+    NITEMS=items.slice(0,100); nBadge(); nRender();
+  }
+  /* system notifications are pushed to the service worker from here, because only the
+     unlocked page can read the private list */
+  function nPushSystem(){
+    try{
+      if(!("serviceWorker" in navigator)||!nPermOK()) return;
+      var seen=nSeen(), fresh=NITEMS.filter(function(i){ return !seen[i.id] }).slice(0,3).reverse();
+      if(!fresh.length) return;
+      navigator.serviceWorker.ready.then(function(reg){
+        if(reg.active) reg.active.postMessage({type:"show-notifs",items:fresh.map(function(i){
+          return {id:i.id,title:i.title,body:String(i.body||"").slice(0,180),url:(i.url&&/^https?:/i.test(i.url))?i.url:"/"};
+        })});
+      }).catch(function(){});
+    }catch(e){}
   }
   function nBoot(){ nLoad(); nSyncHint(); if(nPermOK()) nRegSync() }
   var NANCHOR=null;
