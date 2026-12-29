@@ -267,6 +267,25 @@ body.dashing main{padding-bottom:20px}
 .nbtn{height:32px;border-radius:9px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-size:12px;font-weight:700;cursor:pointer;padding:0 12px}
 .nbtn:hover{background:#1c3450}
 .nhint{font-size:10.5px;color:var(--muted);line-height:1.5}
+
+/* ===== motion system: one set of tokens, every element's motion serves its job ===== */
+:root{--m-fast:120ms;--m-mid:220ms;--m-slow:700ms;--m-ease:cubic-bezier(.22,.61,.36,1);--m-gap:45ms;--m-rise:10px}
+@keyframes m-pagein{from{opacity:.35}to{opacity:1}}
+@keyframes m-pulse{0%{transform:scale(1)}40%{transform:scale(1.14)}100%{transform:scale(1)}}
+.view:not([hidden]){animation:m-pagein var(--m-fast) var(--m-ease) both}
+button{transition:transform 90ms var(--m-ease)}
+button:active{transform:scale(.97)}
+.m-prep{opacity:0;transform:translateY(var(--m-rise))}
+.m-in{opacity:1;transform:translateY(0);transition:opacity var(--m-mid) var(--m-ease),transform var(--m-mid) var(--m-ease)}
+#bell.m-new svg.i{animation:m-pulse 520ms var(--m-ease) 1;transform-origin:50% 42%}
+#tabInd{position:absolute;top:0;left:0;height:3px;width:0;border-radius:3px;background:var(--ink);opacity:0;pointer-events:none;transition:transform var(--m-mid) var(--m-ease),width var(--m-mid) var(--m-ease)}
+#tabInd.on{opacity:1}
+.tabbar.ind .tab.on:before{display:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .m-prep{opacity:1!important;transform:none!important}
+  #tabInd{display:none}
+}
 </style>
 </head><body>
 
@@ -470,7 +489,7 @@ body.dashing main{padding-bottom:20px}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-29bg";
+  var APP_BUILD="2026-12-29bh";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -535,6 +554,97 @@ body.dashing main{padding-bottom:20px}
     }).join("");
   }
   function setRoute(h){ try{ if(location.hash!==h) history.replaceState(null,"",h) }catch(e){ location.hash=h } }
+
+  /* ---------- motion system (pilot scope: home + AetherLinkAi dashboard) ---------- */
+  var CUR_DASH="";
+  var MOTION=(function(){
+    var RM=false; try{ RM=matchMedia("(prefers-reduced-motion: reduce)").matches }catch(e){}
+    var io=null, done={};
+    try{
+      if("IntersectionObserver" in window && !RM){
+        io=new IntersectionObserver(function(es){
+          es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("m-in"); try{io.unobserve(en.target)}catch(e){} } });
+        },{rootMargin:"0px 0px -6% 0px",threshold:.04});
+      }
+    }catch(e){}
+    function stagger(list){
+      if(RM) return;
+      var els=Array.prototype.slice.call(list||[]);
+      els.forEach(function(e,i){
+        if(!e || e.__m) return; e.__m=1;
+        e.classList.add("m-prep");
+        e.style.transitionDelay=(i<14? i*45 : 0)+"ms";
+        if(io) io.observe(e); else setTimeout(function(){ e.classList.add("m-in") },40+i*45);
+      });
+      if(els.length) setTimeout(function(){ els.forEach(function(e){ if(!e.classList.contains("m-in")) e.classList.add("m-in") }) },1500);
+    }
+    function countUp(root){
+      if(RM) return;
+      var vs=(root||document).querySelectorAll(".stat .v");
+      Array.prototype.forEach.call(vs,function(v){
+        var box=v.closest(".stats"); var key=box?(box.id||"x"):"x";
+        if(!key || done[key]) return; 
+        var m=(v.textContent||"").match(/^(\d+)/); if(!m) return;
+        var target=+m[1]; if(!target) return;
+        var sm=v.querySelector("small"), smH=sm?sm.outerHTML:"";
+        var t0=performance.now(), dur=700;
+        function step(t){
+          var p=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-p,3);
+          v.innerHTML=Math.round(target*e)+(smH?" "+smH:"");
+          if(p<1) requestAnimationFrame(step);
+        }
+        v.innerHTML="0"+(smH?" "+smH:"");
+        requestAnimationFrame(step);
+      });
+      Array.prototype.forEach.call(document.querySelectorAll(".stats"),function(b){ if(b.id) done[b.id]=1 });
+    }
+    function tabbar(){
+      var tb=el("tabbar"); if(!tb) return;
+      var ind=el("tabInd");
+      if(!ind){ ind=document.createElement("span"); ind.id="tabInd"; tb.appendChild(ind) }
+      var on=tb.querySelector(".tab.on");
+      if(!on){ ind.classList.remove("on"); return }
+      var r=on.getBoundingClientRect(), tr=tb.getBoundingClientRect();
+      var w=Math.max(18,r.width*0.56);
+      ind.style.width=w+"px";
+      ind.style.transform="translateX("+(r.left-tr.left+(r.width-w)/2)+"px)";
+      ind.classList.add("on"); tb.classList.add("ind");
+    }
+    function bell(){
+      var b=el("bell"); if(!b) return;
+      var any=nBadges().filter(function(x){ return x && !x.hidden }).length>0;
+      if(any && !RM){ b.classList.remove("m-new"); void b.offsetWidth; b.classList.add("m-new") }
+      else b.classList.remove("m-new");
+    }
+    function dash(){
+      try{
+        var doc=el("frame").contentDocument; if(!doc||!doc.body) return;
+        if(doc.__motion) return; doc.__motion=1;
+        var st=doc.createElement("style");
+        st.textContent="@media (max-width:700px){#rows tr{opacity:0;transform:translateY(10px)}#rows tr.m-in{opacity:1;transform:none;transition:opacity 220ms cubic-bezier(.22,.61,.36,1),transform 220ms cubic-bezier(.22,.61,.36,1)}}"
+          +"@media (prefers-reduced-motion:reduce){#rows tr{opacity:1!important;transform:none!important;transition:none!important}}";
+        (doc.head||doc.documentElement).appendChild(st);
+        var rows=doc.querySelectorAll("#rows tr");
+        var mob=false; try{ mob=doc.defaultView.matchMedia("(max-width:700px)").matches }catch(e){}
+        if(mob){
+          Array.prototype.forEach.call(rows,function(tr,i){ tr.style.transitionDelay=(Math.min(i,14)*45)+"ms"; setTimeout(function(){ tr.classList.add("m-in") },50+i*45) });
+          setTimeout(function(){ Array.prototype.forEach.call(rows,function(tr){ tr.classList.add("m-in") }) },1600);
+        }else{
+          Array.prototype.forEach.call(rows,function(tr){ tr.classList.add("m-in") });
+        }
+      }catch(e){}
+    }
+    function refresh(){
+      if(RM) return;
+      var hv=document.querySelector(".view:not([hidden])");
+      if(hv) stagger(hv.querySelectorAll(".dcard"));
+      var hl=el("homeList"); if(hl) stagger(hl.children);
+      countUp(document);
+      tabbar(); bell();
+    }
+    return {refresh:refresh,stagger:stagger,countUp:countUp,tabbar:tabbar,bell:bell,dash:dash,rm:RM};
+  })();
+
   function go(v){
     view=v;
     ["home","domains","companies","reports","account","dash"].forEach(function(k){ el("v-"+k).hidden=(k!==v) });
@@ -543,6 +653,7 @@ body.dashing main{padding-bottom:20px}
     window.scrollTo(0,0);
     try{ document.body.scrollTop=0; document.documentElement.scrollTop=0; }catch(e){}
     if(v!=="dash") setRoute("#/"+v);
+    try{ MOTION.tabbar(); MOTION.bell() }catch(e){}
   }
   function applyRoute(){
     var h=location.hash||"";
@@ -581,6 +692,7 @@ body.dashing main{padding-bottom:20px}
       return '<div class="lrow"><div class="l">'+ICON.globe+'<span class="ltr">'+esc(d.d)+'</span></div>'+
         '<div class="r">'+(+d.n||0)+' شركة · '+fmtDate(d.u)+'</div></div>';
     }).join("")||'<div class="empty">لسه مفيش داش بورد جاهزة.</div>';
+    try{ MOTION.refresh() }catch(e){}
   }
 
   function renderStats(){
@@ -626,6 +738,7 @@ body.dashing main{padding-bottom:20px}
       '</div>';
     }).join("")||'<div class="empty">لا يوجد دومين مطابق.</div>';
     el("count").textContent=arr.length+" من "+payload.domains.length+" دومين";
+    try{ MOTION.refresh() }catch(e){}
   }
 
   function allCompanies(){
@@ -731,6 +844,7 @@ body.dashing main{padding-bottom:20px}
           par.insertBefore(w,t); w.appendChild(t);
         });
       }catch(e){}
+      try{ if(CUR_DASH==="AetherLinkAi.com") MOTION.dash() }catch(e){}
       try{
         var pv=d.defaultView;
         if(pv){ pv.ovFit=function(){
@@ -755,6 +869,7 @@ body.dashing main{padding-bottom:20px}
   function openDash(name){
     var d=payload.domains.filter(function(x){return x.d===name})[0];
     if(!d) return;
+    CUR_DASH=d.d;
     el("dname").textContent=d.d;
     var n=(d.n==null?0:+d.n), upd=fmtDate(d.u);
     el("dmeta").textContent=(n? n+" شركة":"")+(upd? (n?" · ":"")+"آخر تحديث "+upd : "");
@@ -855,6 +970,7 @@ body.dashing main{padding-bottom:20px}
       if(n>0){ b.hidden=false; b.textContent=n>99?"99+":String(n) } else { b.hidden=true; b.textContent="0" }
     });
     var c=el("nCount"); if(c) c.textContent=n?(n+" غير مقروء"):"كل التنبيهات مقروءة";
+    try{ MOTION.bell() }catch(e){}
   }
   function nRender(){
     var list=el("nList"); if(!list) return;
