@@ -145,7 +145,7 @@ main{max-width:1080px;width:100%;margin:0 auto;padding:20px 18px calc(var(--navh
 .empty{text-align:center;color:var(--muted);font-size:13px;padding:52px 10px;border:1px dashed var(--line2);border-radius:var(--r);background:#fff}
 
 /* tables */
-.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;background:#fff}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .tw table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:760px}
 .tw th{background:#f6f2ea;color:#5f594c;text-align:right;padding:10px;font-size:11.5px;white-space:nowrap;position:sticky;top:0}
 .tw td{padding:9px 10px;border-top:1px solid var(--line);vertical-align:top}
@@ -223,11 +223,17 @@ body.dashing main{padding-bottom:20px}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
-@media(max-width:899px){
-  .hint{display:block}
-  .tw table{min-width:720px}
-  .tw th:first-child,.tw td:first-child{position:sticky;inset-inline-start:0;background:#fff;z-index:2;box-shadow:-1px 0 0 var(--line) inset}
-  .tw thead th:first-child{background:#f6f2ea}
+@media(max-width:700px){
+  .tw{overflow:visible;border:0;background:transparent;border-radius:0}
+  .tw table{display:block;width:100%;min-width:0;border-collapse:separate}
+  .tw thead{display:none}
+  .tw tbody{display:block}
+  .tw tbody tr{display:block;background:var(--card,#fff);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 10px}
+  .tw tbody tr:hover{background:var(--card,#fff)}
+  .tw td{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border:0;padding:5px 0;min-width:0;overflow-wrap:anywhere;word-break:break-word}
+  .tw td:before{content:attr(data-l);color:var(--muted);font-size:11.5px;font-weight:600;flex:0 0 auto}
+  .tw td:first-child{position:static;box-shadow:none;background:transparent;z-index:auto}
+  .tw td a{overflow-wrap:anywhere;word-break:break-word}
 }
 
 /* ---------- notifications ---------- */
@@ -426,7 +432,6 @@ button:active{transform:scale(.97)}
             <button class="chip" data-t="Tier 3" type="button">الطبقة 3</button>
           </div>
         </div>
-        <p class="hint">اسحب الجدول أفقيًا ← لعرض باقي الأعمدة</p>
         <div class="tw">
           <table>
             <thead><tr><th>الشركة</th><th>الدومين المعروض</th><th>موقع الشركة</th><th>الطبقة</th><th>البلد</th><th>Ask / Floor</th><th>صانع القرار</th><th>الإيميل</th></tr></thead>
@@ -442,7 +447,6 @@ button:active{transform:scale(.97)}
         <p class="sub1">أرقام مجمّعة من كل الدومينات الجاهزة.</p>
         <div class="stats" id="repStats"></div>
         <h3 style="font-size:15px;margin:14px 0 10px">حسب الدومين</h3>
-        <p class="hint">اسحب الجدول أفقيًا ← لعرض باقي الأعمدة</p>
         <div class="tw">
           <table>
             <thead><tr><th>الدومين</th><th>الشركات</th><th>متوسط Ask</th><th>متوسط Floor</th><th>إيميلات مؤكدة</th><th>غير مؤكدة</th><th>آخر تحديث</th></tr></thead>
@@ -489,7 +493,7 @@ button:active{transform:scale(.97)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-29bh";
+  var APP_BUILD="2026-12-29bi";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -757,14 +761,14 @@ button:active{transform:scale(.97)}
     });
     el("coBody").innerHTML=rows.map(function(r){
       var c=r.c, site=(c.st&&c.st!=="—")?'<a href="'+esc(c.st)+'" target="_blank" rel="noopener" class="ltr">'+esc(c.st.replace(/^https?:\/\//,"").replace(/\/$/,""))+'</a>':'<span class="dim">مفيش موقع</span>';
-      return '<tr><td><div class="nm">'+esc(c.n)+'</div>'+(c.r?'<div class="dim">'+esc(c.r)+'</div>':'')+'</td>'+
-        '<td class="ltr">'+esc(r.dom)+'</td>'+
-        '<td>'+site+'</td>'+
-        '<td>'+esc(c.t||"")+'</td><td>'+esc(c.c||"")+'</td>'+
-        '<td><b>'+num(c.a)+'$</b><div class="dim">Floor '+num(c.f)+'$</div></td>'+
-        '<td>'+esc(c.dm||"—")+'</td>'+
+      return '<tr><td data-l="الشركة"><div class="nm">'+esc(c.n)+'</div>'+(c.r?'<div class="dim">'+esc(c.r)+'</div>':'')+'</td>'+
+        '<td data-l="الدومين" class="ltr">'+esc(r.dom)+'</td>'+
+        '<td data-l="موقع الشركة">'+site+'</td>'+
+        '<td data-l="الطبقة">'+esc(c.t||"")+'</td><td data-l="البلد">'+esc(c.c||"")+'</td>'+
+        '<td data-l="Ask / Floor"><b>'+num(c.a)+'$</b><div class="dim">Floor '+num(c.f)+'$</div></td>'+
+        '<td data-l="صانع القرار">'+esc(c.dm||"—")+'</td>'+
         (function(){var em=(c.e||"").trim();var ph=!em||em==="غير مؤكد"||em==="—";
-          return '<td class="ltr">'+(ph?'<span style="color:var(--muted,#8a8a8a)">غير مؤكد</span>':'<span dir="ltr">'+esc(em)+'</span>')
+          return '<td data-l="الإيميل" class="ltr">'+(ph?'<span style="color:var(--muted,#8a8a8a)">غير مؤكد</span>':'<span dir="ltr">'+esc(em)+'</span>')
             +(c.et==="✅"?' <span class="pill ok">منشور</span>':'')+'</td></tr>';})();
     }).join("")||'<tr><td colspan="8" class="dim">لا توجد شركة مطابقة.</td></tr>';
     el("coCount").textContent=rows.length+" شركة من "+allCompanies().length;
@@ -791,7 +795,7 @@ button:active{transform:scale(.97)}
       var list=cos[d.d]||[], a=0,f=0,ok=0,un=0;
       list.forEach(function(c){ if(c.a) a+=+c.a; if(c.f) f+=+c.f; if(c.et==="✅") ok++; else un++ });
       var n=list.length||1;
-      return '<tr><td class="ltr">'+esc(d.d)+'</td><td>'+list.length+'</td><td>'+num(Math.round(a/n))+'$</td><td>'+num(Math.round(f/n))+'$</td><td>'+ok+'</td><td>'+un+'</td><td>'+fmtDate(d.u)+'</td></tr>';
+      return '<tr><td data-l="الدومين" class="ltr">'+esc(d.d)+'</td><td data-l="الشركات">'+list.length+'</td><td data-l="متوسط Ask">'+num(Math.round(a/n))+'$</td><td data-l="متوسط Floor">'+num(Math.round(f/n))+'$</td><td data-l="إيميلات مؤكدة">'+ok+'</td><td data-l="غير مؤكدة">'+un+'</td><td data-l="آخر تحديث">'+fmtDate(d.u)+'</td></tr>';
     }).join("")||'<tr><td colspan="7" class="dim">لا توجد بيانات بعد.</td></tr>';
   }
   function renderAccount(){
