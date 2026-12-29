@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="الدومينات">
 <link rel="manifest" href="/manifest.json">
-<link rel="apple-touch-icon" href="/icons/apple-touch-icon-180-v2.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32-v2.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon-180-v4.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32-v4.png">
 <title>بوابة الدومينات</title>
 <style>
 :root{
@@ -42,9 +42,8 @@ svg.i{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.7;stro
 .gcard{position:relative;width:100%;max-width:404px;background:#fff;border-radius:20px;padding:34px 30px 26px;
   box-shadow:0 40px 90px -30px rgba(4,12,22,.75),0 0 0 1px rgba(255,255,255,.06);animation:rise .5s cubic-bezier(.22,.61,.36,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
-img.mark{background:none;border:0;padding:0;object-fit:cover;object-position:center;display:block;flex:0 0 auto}
-.mark{width:44px;height:44px;border-radius:12px;background:linear-gradient(150deg,var(--ink2),var(--ink));
-  border:1px solid rgba(169,133,75,.5);display:flex;align-items:center;justify-content:center;
+img.mark{background:none;border:0;padding:0;object-fit:contain;object-position:center;display:block;flex:0 0 auto}
+.mark{width:44px;height:44px;background:none;border:0;border-radius:0;display:flex;align-items:center;justify-content:center;
   color:#d9b878;font-size:12.5px;font-weight:700;letter-spacing:.16em;direction:ltr}
 .gcard h1{margin:18px 0 6px;font-size:22px;line-height:1.35;font-weight:700}
 .gcard .sub{margin:0 0 24px;color:var(--muted);font-size:12.5px}
@@ -73,7 +72,7 @@ img.mark{background:none;border:0;padding:0;object-fit:cover;object-position:cen
 .brand{display:flex;align-items:center;gap:11px;min-width:0}
 .topbar .brand{flex:1 1 auto}
 .brand>div:last-child{min-width:0;overflow:hidden}
-.brand .mark{width:40px;height:40px;border-radius:12px;font-size:10.5px;letter-spacing:.12em}
+.brand .mark{width:40px;height:40px;border-radius:0;font-size:10.5px;letter-spacing:.12em}
 .brand .t{font-size:15px;font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand .s{font-size:11px;color:var(--muted);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hact{display:flex;align-items:center;gap:8px;flex:0 0 auto;min-width:0}
@@ -234,7 +233,7 @@ body.dashing #frame{height:calc(100vh - 196px);min-height:380px}
 
 <div class="gate" id="gate">
   <form class="gcard" id="loginForm" autocomplete="on" novalidate>
-    <img class="mark" src="/icons/icon-192-v2.png" alt="" width="44" height="44" decoding="async">
+    <img class="mark" src="/icons/mark-192-v4.png" srcset="/icons/mark-96-v4.png 96w, /icons/mark-192-v4.png 192w" sizes="44px" alt="" width="44" height="44" decoding="async">
     <h1>بوابة الدومينات</h1>
     <p class="sub">دخول محمي · البيانات مشفّرة على جهازك</p>
     <div class="field"><label for="u">اسم المستخدم</label>
@@ -251,7 +250,7 @@ body.dashing #frame{height:calc(100vh - 196px);min-height:380px}
 <div id="app" hidden class="shell">
   <aside class="side">
     <div class="brand" style="padding:0 6px 18px">
-      <img class="mark" src="/icons/icon-192-v2.png" alt="" width="44" height="44" decoding="async">
+      <img class="mark" src="/icons/mark-192-v4.png" srcset="/icons/mark-96-v4.png 96w, /icons/mark-192-v4.png 192w" sizes="44px" alt="" width="44" height="44" decoding="async">
       <div><div class="t">بوابة الدومينات</div><div class="s">لوحة مبيعات الدومينات</div></div>
     </div>
     <nav id="sidenav" class="list" style="gap:4px"></nav>
@@ -265,7 +264,7 @@ body.dashing #frame{height:calc(100vh - 196px);min-height:380px}
     <header class="topbar">
       <div class="tbwrap">
         <div class="brand">
-          <img class="mark" src="/icons/icon-192-v2.png" alt="" width="44" height="44" decoding="async">
+          <img class="mark" src="/icons/mark-192-v4.png" srcset="/icons/mark-96-v4.png 96w, /icons/mark-192-v4.png 192w" sizes="44px" alt="" width="44" height="44" decoding="async">
           <div><div class="t">بوابة الدومينات</div><div class="s">لوحة مبيعات الدومينات</div></div>
         </div>
         <div class="hact">
@@ -415,7 +414,7 @@ body.dashing #frame{height:calc(100vh - 196px);min-height:380px}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-29aq";
+  var APP_BUILD="2026-12-29ar";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{
     fetch("build.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){

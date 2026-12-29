@@ -1,9 +1,9 @@
 /* بوابة الدومينات — service worker
    network-first for the app shell and data, cache-first for icons.
    Cache name is tied to the build so a new deploy drops the old cache. */
-var VER='2026-12-29aq';
+var VER='2026-12-29ar';
 var CACHE='hub-'+VER;
-var STATIC=['/manifest.json','/icons/icon-192.png','/icons/icon-512.png','/icons/icon-maskable-512.png'];
+var STATIC=['/manifest.json','/icons/icon-192-v4.png','/icons/icon-512-v4.png','/icons/icon-maskable-512-v4.png'];
 
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(STATIC).catch(function(){}); }).then(function(){ return self.skipWaiting(); }));
