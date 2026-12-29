@@ -287,6 +287,18 @@ body.dashing main{padding-bottom:20px}
 /* ---------- buying side: watch list + name check ---------- */
 #v-buy .sec{margin:18px 0 8px;font-size:15px;font-weight:700;color:var(--ink)}
 #v-buy .sub1{margin:0 0 10px}
+/* segmented switcher at the top of the buying tab */
+.buyseg{position:relative;display:flex;gap:4px;margin:0 0 16px;padding:4px;border:1px solid var(--line2);
+  border-radius:14px;background:#fff;box-shadow:0 1px 2px rgba(18,35,58,.05);max-width:100%}
+#buySegInd{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:11px;background:var(--ink);
+  transition:transform 380ms cubic-bezier(.16,.84,.3,1),width 380ms cubic-bezier(.16,.84,.3,1);z-index:0}
+.bseg{position:relative;z-index:1;flex:1 1 0;min-width:0;height:38px;padding:0 8px;border:0;background:transparent;border-radius:11px;
+  font:inherit;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;
+  justify-content:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bseg.on{color:#fff}
+.bseg b{font-weight:800;font-size:11px;opacity:.72}
+.bseg.on b{opacity:.85}
+.bpane{min-width:0}
 .wgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 @media(min-width:1100px){.wgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .wcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 15px;box-shadow:0 1px 2px rgba(18,35,58,.05)}
@@ -606,31 +618,49 @@ button:active{transform:scale(.97)}
       <section class="view" id="v-buy" hidden>
         <h1 class="h1">الشراء</h1>
         <p class="sub1">افحص اسم قبل ما تشتريه، وتابع أسماء مستنية تنزل — كل رقم من RDAP ومكتوب بتاريخه.</p>
-        <h3 class="sec">افحص اسم قبل الشراء</h3>
-        <div class="tools">
-          <div class="searchwrap">
-            <input id="chkName" type="text" placeholder="الاسم بدون امتداد… مثال: aetherlink" autocomplete="off" dir="ltr" style="text-align:left">
-            <button class="iconbtn" id="chkGo" type="button" title="افحص" aria-label="افحص">
-              <svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-            </button>
-          </div>
+
+        <div class="buyseg" id="buySeg" role="tablist" aria-label="أقسام الشراء">
+          <span id="buySegInd" aria-hidden="true"></span>
+          <button class="bseg on" type="button" role="tab" aria-selected="true" data-bs="close">الكلوز أوت <b id="bsN-close"></b></button>
+          <button class="bseg" type="button" role="tab" aria-selected="false" data-bs="watch">قايمة المراقبة <b id="bsN-watch"></b></button>
+          <button class="bseg" type="button" role="tab" aria-selected="false" data-bs="chk">فحص الاسم</button>
         </div>
-        <div class="wgrid chk" id="chkOut"></div>
-        <h3 class="sec">قايمة المراقبة</h3>
-        <div class="tools">
-          <div class="searchwrap">
-            <input id="wName" type="text" placeholder="اسم أو دومين كامل… مثال: aetherlink.com" autocomplete="off" dir="ltr" style="text-align:left">
-            <button class="iconbtn" id="wAdd" type="button" title="أضف للمراقبة" aria-label="أضف للمراقبة">
-              <svg class="i" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
-            </button>
-          </div>
+
+        <!-- pane: closeouts (default open) -->
+        <div class="bpane" id="bp-close" data-bp="close">
+          <p class="sub1" style="margin:0 0 10px">الأسماء اللي عدّت معيار البيع بس — الملف بيتقرأ من <span class="ltr">/closeouts.json</span>، فأي تحديث فيه بيظهر هنا من غير تعديل كود.</p>
+          <div class="cobar" id="coBar"></div>
+          <div class="cocount" id="closeCount"></div>
+          <div class="wgrid" id="closeList"></div>
         </div>
-        <div class="wgrid" id="watchList"></div>
-        <h3 class="sec">الكلوز أوت</h3>
-        <p class="sub1" style="margin:0 0 8px">أسماء الكلوز أوت اللي بتراقبها الأداة — الملف بيتقرأ من <span class="ltr">/closeouts.json</span>، فأي تحديث فيه بيظهر هنا من غير تعديل كود.</p>
-        <div class="cobar" id="coBar"></div>
-        <div class="cocount" id="closeCount"></div>
-        <div class="wgrid" id="closeList"></div>
+
+        <!-- pane: watch list -->
+        <div class="bpane" id="bp-watch" data-bp="watch" hidden>
+          <p class="sub1" style="margin:0 0 10px">ضيف اسم، وبعدين «افحص تاني» يجيب تاريخ الانتهاء والريجسترار من RDAP بتاريخ الفحص.</p>
+          <div class="tools">
+            <div class="searchwrap">
+              <input id="wName" type="text" placeholder="اسم أو دومين كامل… مثال: aetherlink.com" autocomplete="off" dir="ltr" style="text-align:left">
+              <button class="iconbtn" id="wAdd" type="button" title="أضف للمراقبة" aria-label="أضف للمراقبة">
+                <svg class="i" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="wgrid" id="watchList"></div>
+        </div>
+
+        <!-- pane: name check -->
+        <div class="bpane" id="bp-chk" data-bp="chk" hidden>
+          <p class="sub1" style="margin:0 0 10px">اكتب الاسم بدون امتداد، والأداة تفحص 15 امتداد على RDAP وتقولك المتاح والمتسجّل بتاريخ الفحص.</p>
+          <div class="tools">
+            <div class="searchwrap">
+              <input id="chkName" type="text" placeholder="الاسم بدون امتداد… مثال: aetherlink" autocomplete="off" dir="ltr" style="text-align:left">
+              <button class="iconbtn" id="chkGo" type="button" title="افحص" aria-label="افحص">
+                <svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="wgrid chk" id="chkOut"></div>
+        </div>
       </section>
 
       <!-- DOMAIN SHARE PAGE -->
@@ -701,7 +731,7 @@ button:active{transform:scale(.97)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-30aa";
+  var APP_BUILD="2026-12-30ab";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -900,6 +930,47 @@ button:active{transform:scale(.97)}
     return {refresh:refresh,stagger:stagger,countUp:countUp,tabbar:tabbar,bell:bell,dash:dash,rm:RM};
   })();
 
+  /* ---------- buying tab: segmented sections (one open at a time) ---------- */
+  var BUYSEG="close";
+  function buyRM(){ try{ return matchMedia("(prefers-reduced-motion: reduce)").matches }catch(e){ return false } }
+  function buyInd(){
+    var bar=el("buySeg"), ind=el("buySegInd"); if(!bar||!ind) return;
+    var on=bar.querySelector(".bseg.on"), box=el("v-buy");
+    if(!on || !box || box.hidden){ ind.style.opacity="0"; return }
+    var r=on.getBoundingClientRect(), br=bar.getBoundingClientRect();
+    if(!r.width){ ind.style.opacity="0"; return }
+    ind.style.opacity="1"; ind.style.width=r.width+"px";
+    ind.style.transform="translateX("+(r.left-br.left)+"px)";
+  }
+  function buyBadges(){
+    var c=el("bsN-close"), w=el("bsN-watch");
+    if(c){ var n=(CLOSE.eligible!=null?CLOSE.eligible:(CLOSE.items||[]).length); c.textContent=n?("· "+n):"" }
+    if(w){ var m=Object.keys(watchAll()).length; w.textContent=m?("· "+m):"" }
+  }
+  function buyShow(seg,anim){
+    if(!seg) seg="close";
+    if(!el("bp-"+seg)) seg="close";
+    BUYSEG=seg;
+    [].slice.call(document.querySelectorAll("#buySeg .bseg")).forEach(function(b){
+      var on=b.getAttribute("data-bs")===seg;
+      b.classList.toggle("on",on); b.setAttribute("aria-selected",on?"true":"false");
+    });
+    [].slice.call(document.querySelectorAll("#v-buy .bpane")).forEach(function(p){
+      p.hidden = p.getAttribute("data-bp")!==seg;
+    });
+    var pane=el("bp-"+seg);
+    if(pane && anim!==false && !buyRM()){
+      /* approved motion: 26px rise, 460ms, 65ms stagger */
+      var cards=[].slice.call(pane.querySelectorAll(".wcard"));
+      cards.forEach(function(c){ c.classList.remove("m-in"); c.classList.add("m-prep"); c.style.transitionDelay="" });
+      void pane.offsetWidth;
+      cards.forEach(function(c,i){ c.style.transitionDelay=(Math.min(i,8)*65)+"ms"; c.classList.add("m-in") });
+      setTimeout(function(){ cards.forEach(function(c){ c.classList.add("m-in") }) },1100);
+    }
+    requestAnimationFrame(buyInd); setTimeout(buyInd,420);
+  }
+  try{ window.addEventListener("resize",function(){ if(view==="buy") buyInd() }) }catch(e){}
+
   function go(v){
     view=v;
     ["home","domains","companies","buy","reports","account","dash","page"].forEach(function(k){ el("v-"+k).hidden=(k!==v) });
@@ -908,6 +979,7 @@ button:active{transform:scale(.97)}
     window.scrollTo(0,0);
     try{ document.body.scrollTop=0; document.documentElement.scrollTop=0; }catch(e){}
     if(v!=="dash" && v!=="page") setRoute("#/"+v);
+    if(v==="buy"){ try{ buyShow(BUYSEG,true) }catch(e){} }
     try{ MOTION.tabbar(); MOTION.bell() }catch(e){}
     try{ MOTION.refresh() }catch(e){}
   }
@@ -1158,6 +1230,7 @@ button:active{transform:scale(.97)}
     var host=el("watchList"); if(!host) return;
     host.innerHTML=keys.length?keys.map(function(k){return watchCard(k,w[k])}).join("")
       :'<div class="wcard"><div class="wn">لسه مفيش أسماء</div><div class="wrow"><span class="k">ضيف اسم من الخانة فوق، وبعدين دوس «افحص تاني».</span></div></div>';
+    try{ buyBadges() }catch(e){}
   }
   function watchRefresh(name){
     var w=watchAll(); if(!w[name]) return Promise.resolve();
@@ -1356,6 +1429,8 @@ button:active{transform:scale(.97)}
       return !(i.ends && new Date(i.ends).getTime() && new Date(i.ends).getTime()<now);
     }).length;
     var cnt=el("closeCount");
+    CLOSE.eligible=eligible;
+    try{ buyBadges() }catch(e){}
     if(cnt) cnt.innerHTML='عدد الدومينات: '+eligible+(items.length!==eligible?' <span class="muted">· ظاهر دلوقتي: '+items.length+'</span>':'');
     if(!items.length){
       var why = CLOSE.items.length
@@ -1717,6 +1792,8 @@ button:active{transform:scale(.97)}
     if(cl){ cl.parentNode.classList.toggle("on"); return }
     var pg=e.target.closest("[data-page]");
     if(pg){ location.hash="#/p/"+encodeURIComponent(pg.getAttribute("data-page")); return }
+    var bs=e.target.closest("#buySeg .bseg");
+    if(bs){ buyShow(bs.getAttribute("data-bs"),true); return }
     var c=e.target.closest("#chips .chip");
     if(c){ filter=c.getAttribute("data-f"); document.querySelectorAll("#chips .chip").forEach(function(x){x.classList.toggle("on",x===c)}); render(); return }
     var t=e.target.closest("#coChips .chip");
