@@ -70,7 +70,8 @@ img.mark{background:none;border:0;padding:0;object-fit:cover;object-position:cen
 .main{flex:1;min-width:0;display:flex;flex-direction:column}
 .topbar{position:sticky;top:0;z-index:20;background:rgba(250,247,241,.92);backdrop-filter:saturate(150%) blur(10px);border-bottom:1px solid var(--line)}
 .tbwrap{max-width:1080px;margin:0 auto;padding:0 18px;min-height:64px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
-.brand{display:flex;align-items:center;gap:11px;min-width:0;flex:1 1 auto}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.topbar .brand{flex:1 1 auto}
 .brand>div:last-child{min-width:0;overflow:hidden}
 .brand .mark{width:40px;height:40px;border-radius:12px;font-size:10.5px;letter-spacing:.12em}
 .brand .t{font-size:15px;font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -193,8 +194,8 @@ body.dashing #frame{height:calc(100vh - 196px);min-height:380px}
 
 @media(max-width:480px){
   .tbwrap{padding:8px 14px;min-height:0}
-  .brand{flex:1 1 100%}
-  .hact{flex:1 1 100%;justify-content:space-between;order:2}
+  .topbar .brand{flex:1 1 100%}
+  .topbar .hact{flex:1 1 100%;justify-content:space-between;order:2}
 }
 @media(min-width:900px){
   .side{display:flex;flex-direction:column;width:248px;flex:0 0 248px;background:#fff;border-inline-start:1px solid var(--line);
@@ -414,7 +415,7 @@ body.dashing #frame{height:calc(100vh - 196px);min-height:380px}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-29m";
+  var APP_BUILD="2026-12-29n";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{
     fetch("build.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
