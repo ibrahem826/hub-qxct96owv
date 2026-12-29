@@ -625,7 +625,7 @@ button:active{transform:scale(.97)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-29cm";
+  var APP_BUILD="2026-12-29cn";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -1302,8 +1302,9 @@ button:active{transform:scale(.97)}
   document.addEventListener("click",function(e){
     var g=e.target.closest("[data-go]"); if(g){ go(g.getAttribute("data-go")); return }
     var o=e.target.closest("[data-open]"); if(o){ openDash(o.getAttribute("data-open")); return }
+    var pg=e.target.closest("[data-page]");
+    if(pg){ location.hash="#/p/"+encodeURIComponent(pg.getAttribute("data-page")); return }
     var c=e.target.closest("#chips .chip");
-    if(c && c.getAttribute("data-page")){ location.hash="#/p/"+encodeURIComponent(c.getAttribute("data-page")); return }
     if(c){ filter=c.getAttribute("data-f"); document.querySelectorAll("#chips .chip").forEach(function(x){x.classList.toggle("on",x===c)}); render(); return }
     var t=e.target.closest("#coChips .chip");
     if(t){ tierF=t.getAttribute("data-t"); document.querySelectorAll("#coChips .chip").forEach(function(x){x.classList.toggle("on",x===t)}); renderCompanies(); return }
