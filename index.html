@@ -313,6 +313,12 @@ body.dashing main{padding-bottom:20px}
 .err{color:#8f2626;font-size:12px}
 @media(max-width:700px){.tabbar .tab span{font-size:10px}}
 
+/* ---------- closeouts ---------- */
+.cobar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.cobar select,.cobar label{height:32px;border:1px solid var(--line2);border-radius:9px;background:#fff;font:inherit;
+  font-size:12px;color:var(--text);padding:0 8px;display:inline-flex;align-items:center;gap:6px}
+.cobar label input{accent-color:var(--gold)}
+.cobar select{cursor:pointer}
 /* ---------- domain strength / listing / share page ---------- */
 .meta2{display:grid;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
 .meta2 .m2{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px}
@@ -610,6 +616,10 @@ button:active{transform:scale(.97)}
           </div>
         </div>
         <div class="wgrid" id="watchList"></div>
+        <h3 class="sec">الكلوز أوت</h3>
+        <p class="sub1" style="margin:0 0 8px">أسماء الكلوز أوت اللي بتراقبها الأداة — الملف بيتقرأ من <span class="ltr">/closeouts.json</span>، فأي تحديث فيه بيظهر هنا من غير تعديل كود.</p>
+        <div class="cobar" id="coBar"></div>
+        <div class="wgrid" id="closeList"></div>
       </section>
 
       <!-- DOMAIN SHARE PAGE -->
@@ -680,7 +690,7 @@ button:active{transform:scale(.97)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-29cu";
+  var APP_BUILD="2026-12-29cv";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -1161,19 +1171,6 @@ button:active{transform:scale(.97)}
       '<div class="wrow"><span class="k">آخر فحص</span><span>'+new Date().toISOString().slice(0,10)+'</span></div></div>';
   }
   var TLDS=["com","net","org","co","io","ai","app","dev","xyz","online","site","store","info","me","shop"];
-  var CHK={b:"",reg:0,av:0,fail:0,done:0,total:0};
-  function shareCheck(){
-    var s=CHK; if(!s||!s.b) return;
-    var txt="فحص الاسم: "+s.b+"\nمتسجّل: "+s.reg+" · متاح: "+s.av+" · فشل فحصه: "+s.fail+" (من "+s.total+" امتداد)\nالتاريخ: "+new Date().toISOString().slice(0,10)+" · المصدر: RDAP";
-    var btn=document.getElementById("chkShare");
-    var fallback=function(){
-      var done=function(){ if(btn){ btn.textContent="اتنسخ — الصقه في الشات"; setTimeout(function(){ btn.textContent="ابعت للبحث" },2500) } };
-      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done).catch(done) }
-      else{ var t=document.createElement("textarea"); t.value=txt; document.body.appendChild(t); t.select(); try{document.execCommand("copy")}catch(e){} t.remove(); done() }
-    };
-    if(navigator.share){ try{ navigator.share({title:"فحص اسم — "+s.b,text:txt}).catch(fallback) }catch(e){ fallback() } }
-    else fallback();
-  }
   function similarCompanies(b){
     if(!b || b.length<4) return [];
     var out=[], all=allCompanies();
@@ -1191,15 +1188,13 @@ button:active{transform:scale(.97)}
       '<div class="wrow"><span class="k">متاح</span><span>'+av+'</span></div>'+
       '<div class="wrow"><span class="k">فشل فحصه</span><span>'+fail+'</span></div>'+
       '<div class="wrow"><span class="k">المصدر</span><span class="ltr" style="font-size:11px">rdap.org (RDAP)</span></div>'+
-      '<div class="wrow"><span class="k">تاريخ الفحص</span><span>'+new Date().toISOString().slice(0,10)+'</span></div>'+
-      '<div class="wacts"><button type="button" class="pri" id="chkShare" onclick="shareCheck()">ابعت للبحث</button></div></div>';
+      '<div class="wrow"><span class="k">تاريخ الفحص</span><span>'+new Date().toISOString().slice(0,10)+'</span></div></div>';
   }
   function checkName(){
     var b=baseName(el("chkName").value).replace(/[^a-z0-9-]/g,"");
     var out=el("chkOut");
     if(!b){ out.innerHTML='<div class="wcard"><div class="wn">اكتب الاسم الأول</div></div>'; return }
     var total=TLDS.length, reg=0, av=0, fail=0, done=0;
-    CHK={b:b,reg:0,av:0,fail:0,done:0,total:total};
     var head="";
     var pf=payload.domains.filter(function(d){ return baseName(d.d)===b });
     if(pf.length){
@@ -1222,7 +1217,7 @@ button:active{transform:scale(.97)}
         '<div class="wrow"><span class="k">آخر تحديث للقايمة</span><span>'+new Date().toISOString().slice(0,10)+'</span></div></div>';
     }
     var results="";
-    var paint=function(){ CHK={b:b,reg:reg,av:av,fail:fail,done:done,total:total}; out.innerHTML=chkSummary(b,reg,av,fail,done,total)+head+results };
+    var paint=function(){ out.innerHTML=chkSummary(b,reg,av,fail,done,total)+head+results };
     paint();
     var chain=Promise.resolve();
     TLDS.forEach(function(t){
@@ -1237,6 +1232,103 @@ button:active{transform:scale(.97)}
       });
     });
   }
+  /* ---------- closeouts: read from /closeouts.json, never invent a number ---------- */
+  var CLOSE={items:[],updated:"",f:{price:"",len:"",words:"",ext:"",clean:false,sort:"price"}};
+  function coName(x){ return String(x.name||x.domain||x.d||"").trim().toLowerCase() }
+  function coClean(n){ return n.replace(/\.[a-z]{2,}$/,"") }
+  function coLen(n){ return coClean(n).length }
+  function coWords(n){ var b=coClean(n).replace(/[0-9]/g,""); var parts=b.split(/[-_]+/).filter(Boolean); var w=0;
+    parts.forEach(function(p){ var m=p.replace(/([a-z])([A-Z])/g,"$1 $2").split(/\s+/).filter(Boolean); w+=Math.max(1,m.length) }); return w||1 }
+  function coExt(n){ var m=String(n).match(/\.([a-z]{2,})$/i); return m?m[1].toLowerCase():"" }
+  function coIsClean(n){ return !/[-_0-9]/.test(coClean(n)) }
+  function coPrice(x){
+    var v=(x.price!=null?x.price:(x.ask!=null?x.ask:(x.cost!=null?x.cost:x.amount)));
+    if(v==null||v==="") return null;
+    var n=parseFloat(String(v).replace(/[^0-9.]/g,"")); return isNaN(n)?null:n;
+  }
+  function coChecked(x){ return x.checkedAt||x.checked||x.updatedAt||x.updated||x.ts||"" }
+  function coSource(x){ return x.source||x.market||x.registrar||x.from||"" }
+  function loadCloseouts(){
+    var host=el("closeList"); if(!host) return;
+    host.innerHTML='<div class="wcard"><div class="wn">بيقرأ الملف…</div></div>';
+    fetch("/closeouts.json?t="+Date.now(),{cache:"no-store"}).then(function(r){
+      if(!r.ok) throw new Error("HTTP "+r.status);
+      return r.json();
+    }).then(function(j){
+      var arr=Array.isArray(j)?j:(j.items||j.domains||j.names||[]);
+      CLOSE.updated=j.updated||j.updatedAt||j.checkedAt||"";
+      CLOSE.items=(arr||[]).map(function(x){
+        var n=coName(x); if(!n) return null;
+        return {n:n,src:coSource(x),price:coPrice(x),checked:coChecked(x)||CLOSE.updated||""};
+      }).filter(Boolean);
+      renderCloseouts();
+    }).catch(function(){
+      CLOSE.items=[]; renderCloseouts(true);
+    });
+  }
+  function closeBar(){
+    var bar=el("coBar"); if(!bar) return;
+    var exts={}; CLOSE.items.forEach(function(i){ var e=coExt(i.n); if(e) exts[e]=1 });
+    var extOpts='<option value="">كل الامتدادات</option>'+Object.keys(exts).sort().map(function(e){
+      return '<option value="'+e+'"'+(CLOSE.f.ext===e?" selected":"")+'>.'+e+'</option>' }).join("");
+    bar.innerHTML=
+      '<select id="coFPrice"><option value="">كل الأسعار</option>'+
+        ['<option value="20">أقل من 20$</option>','<option value="50">20–50$</option>','<option value="100">50–100$</option>','<option value="100+">أكثر من 100$</option>'].join("")+'</select>'+
+      '<select id="coFLen"><option value="">كل الأطوال</option><option value="6">≤ 6 حروف</option><option value="10">7–10</option><option value="11+">11+</option></select>'+
+      '<select id="coFWords"><option value="">كل الكلمات</option><option value="1">كلمة واحدة</option><option value="2">كلمتين</option><option value="3+">3+</option></select>'+
+      '<select id="coFExt">'+extOpts+'</select>'+
+      '<label><input type="checkbox" id="coFClean" '+(CLOSE.f.clean?"checked":"")+'> من غير شرطة/أرقام</label>'+
+      '<select id="coFSort"><option value="price">الأرخص الأول</option><option value="price-">الأغلى الأول</option><option value="len">الأقصر الأول</option><option value="len-">الأطول الأول</option></select>';
+    var set=function(k,v){ CLOSE.f[k]=v; renderCloseouts() };
+    el("coFPrice").value=CLOSE.f.price; el("coFLen").value=CLOSE.f.len; el("coFWords").value=CLOSE.f.words;
+    el("coFExt").value=CLOSE.f.ext; el("coFSort").value=CLOSE.f.sort;
+    el("coFPrice").onchange=function(){ set("price",this.value) };
+    el("coFLen").onchange=function(){ set("len",this.value) };
+    el("coFWords").onchange=function(){ set("words",this.value) };
+    el("coFExt").onchange=function(){ set("ext",this.value) };
+    el("coFClean").onchange=function(){ set("clean",this.checked) };
+    el("coFSort").onchange=function(){ set("sort",this.value) };
+  }
+  function renderCloseouts(failed){
+    var host=el("closeList"); if(!host) return;
+    closeBar();
+    var items=CLOSE.items.slice();
+    var f=CLOSE.f;
+    items=items.filter(function(i){
+      if(f.ext && coExt(i.n)!==f.ext) return false;
+      if(f.clean && !coIsClean(i.n)) return false;
+      if(f.len){ var L=coLen(i.n); if(f.len==="6"&&L>6) return false; if(f.len==="10"&&(L<7||L>10)) return false; if(f.len==="11+"&&L<11) return false }
+      if(f.words){ var W=coWords(i.n); if(f.words==="1"&&W!==1) return false; if(f.words==="2"&&W!==2) return false; if(f.words==="3+"&&W<3) return false }
+      if(f.price){
+        if(i.price==null) return false;
+        if(f.price==="20"&&i.price>=20) return false;
+        if(f.price==="50"&&(i.price<20||i.price>50)) return false;
+        if(f.price==="100"&&(i.price<50||i.price>100)) return false;
+        if(f.price==="100+"&&i.price<=100) return false;
+      }
+      return true;
+    });
+    items.sort(function(a,b){
+      if(f.sort==="price") return (a.price==null?1e9:a.price)-(b.price==null?1e9:b.price);
+      if(f.sort==="price-") return (b.price==null?-1:b.price)-(a.price==null?-1:a.price);
+      if(f.sort==="len") return coLen(a.n)-coLen(b.n);
+      return coLen(b.n)-coLen(a.n);
+    });
+    if(!items.length){
+      host.innerHTML='<div class="wcard"><div class="wn">مفيش أسماء كويسة دلوقتي</div><div class="wrow"><span class="k">'+
+        (CLOSE.items.length?"الفلاتر مخفية كل الأسماء — جرّب توسيعها":"ملف /closeouts.json فاضي أو لسه مجاش")+'</span></div></div>';
+      return;
+    }
+    host.innerHTML=items.map(function(i){
+      return '<div class="wcard"><div class="wh"><span class="wn ltr">'+esc(i.n)+'</span>'+
+        '<span class="stage '+(i.price==null?"":"g")+'">'+(i.price==null?"سعر غير متاح":num(i.price)+"$")+'</span></div>'+
+        '<div class="wrow"><span class="k">المصدر</span><span>'+(i.src?esc(i.src):"—")+'</span></div>'+
+        '<div class="wrow"><span class="k">الطول</span><span>'+coLen(i.n)+'</span></div>'+
+        '<div class="wrow"><span class="k">عدد الكلمات</span><span>'+coWords(i.n)+'</span></div>'+
+        '<div class="wrow"><span class="k">آخر فحص</span><span>'+(i.checked?esc(String(i.checked).slice(0,10)):"—")+'</span></div></div>';
+    }).join("");
+  }
+
   /* ---------- domain numbers: every figure carries its date, or it is not shown ---------- */
   function strengthText(d){
     if(typeof d.ext==="number" && d.extAt){
@@ -1517,7 +1609,7 @@ button:active{transform:scale(.97)}
     if(el("acBuild")) el("acBuild").textContent=APP_BUILD;
     if(el("buildline")) el("buildline").textContent=APP_BUILD;
     showSplashOff(); el("gate").hidden=true; el("app").hidden=false;
-    renderStats(); render(); renderCompanies(); renderHome(); renderReports(); renderAccount(); renderWatch(); nBoot(); applyRoute();
+    renderStats(); render(); renderCompanies(); renderHome(); renderReports(); renderAccount(); renderWatch(); loadCloseouts(); nBoot(); applyRoute();
     function pinTop(){ try{ document.body.scrollTop=0; document.documentElement.scrollTop=0; window.scrollTo(0,0) }catch(e){} }
     pinTop();
     setTimeout(pinTop,0); setTimeout(pinTop,120); setTimeout(pinTop,400);
