@@ -470,7 +470,7 @@ body.dashing main{padding-bottom:20px}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-29bd";
+  var APP_BUILD="2026-12-29be";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -730,6 +730,18 @@ body.dashing main{padding-bottom:20px}
           var w=d.createElement("div"); w.className="tw";
           par.insertBefore(w,t); w.appendChild(t);
         });
+      }catch(e){}
+      try{
+        var pv=d.defaultView;
+        if(pv){ pv.ovFit=function(){
+          var ov=d.getElementById("ov"); if(!ov) return;
+          var r=f.getBoundingClientRect();
+          var hb=document.querySelector(".topbar"), tb=document.querySelector(".tabbar");
+          var hh=(hb&&getComputedStyle(hb).display!=="none")?hb.getBoundingClientRect().height:0;
+          var th=(tb&&getComputedStyle(tb).display!=="none")?tb.getBoundingClientRect().height:0;
+          var top=Math.max(0,-r.top+hh), bot=Math.min(r.height, window.innerHeight-r.top-th);
+          ov.style.top=top+"px"; ov.style.height=Math.max(240,bot-top)+"px";
+        }; }
       }catch(e){}
       try{
         if(d.defaultView && d.defaultView.ResizeObserver){
