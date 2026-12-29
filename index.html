@@ -690,7 +690,7 @@ button:active{transform:scale(.97)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-29cw";
+  var APP_BUILD="2026-12-29cx";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -1259,9 +1259,10 @@ button:active{transform:scale(.97)}
       CLOSE.updated=j.updated||j.updatedAt||j.checkedAt||"";
       CLOSE.items=(arr||[]).map(function(x){
         var n=coName(x); if(!n) return null;
+        var disp=String(x.name||x.domain||x.d||"").trim();
         var total=(x.total!=null?x.total:x.price);
         var t=total==null?null:parseFloat(String(total).replace(/[^0-9.]/g,""));
-        return {n:n,src:coSource(x),price:(t==null||isNaN(t))?null:t,
+        return {n:n,disp:disp||n,src:coSource(x),price:(t==null||isNaN(t))?null:t,
           priceRaw:coPrice(x),
           renewal:(x.renewal!=null?x.renewal:null),
           ends:x.ends_at||x.endsAt||"",
@@ -1341,7 +1342,7 @@ button:active{transform:scale(.97)}
       if(i.ends){ var ms=new Date(i.ends).getTime()-now;
         if(ms>0){ var hh=Math.floor(ms/36e5), mm=Math.floor((ms%36e5)/6e4);
           left=(hh>24? (Math.floor(hh/24)+" يوم") : (hh? hh+" ساعة " : "")+mm+" دقيقة") } }
-      return '<div class="wcard"><div class="wh"><span class="wn ltr">'+esc(i.n)+'</span>'+
+      return '<div class="wcard"><div class="wh"><span class="wn ltr">'+esc(i.disp||i.n)+'</span>'+
         '<span class="stage '+(i.price==null?"":"g")+'">'+(i.price==null?"سعر غير متاح":num(i.price)+"$")+'</span>'+
         (i.tier?'<span class="stage a">'+esc(i.tier)+'</span>':'')+'</div>'+
         (i.price==null?"":'<div class="wrow"><span class="k">السعر الكلي (رسوم + تجديد)</span><span>'+num(i.price)+'$'+
