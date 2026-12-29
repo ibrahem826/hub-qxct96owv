@@ -152,8 +152,15 @@
   }
   window.__hubGmail = openGmail;
 
+  /* DATA is declared with const in the dashboard's own script, so it is not on window:
+     reach it through the shared global lexical scope instead. */
+  function dataList() {
+    try { if (typeof DATA !== 'undefined' && DATA) return DATA } catch (e) {}
+    return window.DATA || [];
+  }
+
   function msgsFor(name) {
-    var D = window.DATA || [];
+    var D = dataList();
     for (var i = 0; i < D.length; i++) if (D[i].name === name) return D[i];
     return null;
   }
