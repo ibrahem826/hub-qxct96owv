@@ -470,7 +470,7 @@ body.dashing main{padding-bottom:20px}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-29bc";
+  var APP_BUILD="2026-12-29bd";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -776,7 +776,10 @@ body.dashing main{padding-bottom:20px}
     if(el("buildline")) el("buildline").textContent=APP_BUILD;
     el("gate").hidden=true; el("app").hidden=false;
     renderStats(); render(); renderCompanies(); renderHome(); renderReports(); renderAccount(); nBoot(); applyRoute();
-    try{ document.body.scrollTop=0; window.scrollTo(0,0) }catch(e){}
+    function pinTop(){ try{ document.body.scrollTop=0; document.documentElement.scrollTop=0; window.scrollTo(0,0) }catch(e){} }
+    pinTop();
+    setTimeout(pinTop,0); setTimeout(pinTop,120); setTimeout(pinTop,400);
+    try{ window.addEventListener("load",function(){ setTimeout(pinTop,30) }); }catch(e){}
   }
   function hideApp(){ el("gate").hidden=false; el("app").hidden=true }
   function doLogout(){ clearSession(); payload=null; closeDash(); hideApp(); el("p").value=""; el("err").textContent=""; el("u").value="" }
