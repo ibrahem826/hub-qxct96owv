@@ -690,7 +690,7 @@ button:active{transform:scale(.97)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-29cx";
+  var APP_BUILD="2026-12-29cy";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -1272,7 +1272,14 @@ button:active{transform:scale(.97)}
           words:(typeof x.words==="number"?x.words:null),
           hyph:(typeof x.has_hyphen==="boolean"?x.has_hyphen:null),
           num:(typeof x.has_number==="boolean"?x.has_number:null),
-          checked:coChecked(x)||CLOSE.updated||""};
+          checked:coChecked(x)||CLOSE.updated||"",
+          buyers:(x.buyers||[]),
+          extReg:(typeof x.extensions_registered==="number"?x.extensions_registered:null),
+          extChecked:(typeof x.extensions_checked==="number"?x.extensions_checked:null),
+          extFailed:(typeof x.extensions_failed==="number"?x.extensions_failed:null),
+          regExts:(x.registered_extensions||[]),
+          failExts:(x.failed_extensions||[]),
+          note:x.market_note||""};
       }).filter(Boolean);
       renderCloseouts();
     }).catch(function(){
@@ -1352,7 +1359,17 @@ button:active{transform:scale(.97)}
         (i.ends?'<div class="wrow"><span class="k">ينتهي</span><span class="ltr" style="font-size:11px">'+esc(i.ends.replace("T"," ").replace("Z",""))+(left?' · باقي '+left:'')+'</span></div>':'')+
         '<div class="wrow"><span class="k">الطول</span><span>'+(i.len!=null?i.len:coLen(i.n))+'</span></div>'+
         '<div class="wrow"><span class="k">عدد الكلمات</span><span>'+(i.words!=null?i.words:coWords(i.n))+'</span></div>'+
+        (i.extReg!=null?'<div class="wrow"><span class="k">متسجل في</span><span>'+i.extReg+' امتداد'+(i.extChecked!=null?' (من '+i.extChecked+' اتفحص)':'')+'</span></div>':'')+
+        (i.extFailed?'<div class="wrow" style="display:block"><span class="k">فشل فحصه: '+i.extFailed+' امتداد — مش محسوب متاح ولا متسجل</span>'+
+          (i.failExts&&i.failExts.length?'<div class="muted ltr" style="font-size:11px;margin-top:2px">'+i.failExts.map(function(e){return "."+e}).join(" · ")+'</div>':'')+'</div>':'')+
+        (i.buyers&&i.buyers.length?'<div class="wrow"><span class="k">فيه شركات</span><span>'+i.buyers.length+'</span></div>':'')+
         (i.why?'<div class="wrow" style="display:block"><span class="k">ليه</span><div style="margin-top:2px">'+esc(i.why)+'</div></div>':'')+
+        (i.buyers&&i.buyers.length?'<div class="wrow" style="display:block"><span class="k">الشركات</span><div style="margin-top:4px;display:grid;gap:6px">'+
+          i.buyers.map(function(b){
+            return '<div style="font-size:12px;line-height:1.6"><a href="'+esc(b.url||"#")+'" target="_blank" rel="noopener" class="ltr" style="font-weight:700">'+esc(b.name||"")+'</a>'+
+              (b.why?'<div class="muted" style="font-size:11.5px">'+esc(b.why)+'</div>':'')+'</div>';
+          }).join("")+'</div></div>':'')+
+        (i.note?'<div class="wrow" style="display:block"><span class="k">ملاحظة السوق</span><div class="muted" style="margin-top:2px;font-size:11.5px">'+esc(i.note)+'</div></div>':'')+
         '<div class="wrow"><span class="k">آخر فحص</span><span>'+(i.checked?esc(String(i.checked).slice(0,10)):"—")+'</span></div></div>';
     }).join("");
   }
