@@ -525,7 +525,7 @@ button:active{transform:scale(.97)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-29by";
+  var APP_BUILD="2026-12-29bz";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -693,6 +693,23 @@ button:active{transform:scale(.97)}
         seen(doc.querySelectorAll("header h1,header p"),0,80);
         seen(doc.querySelectorAll(".stats>*"),65,140);
         seen(doc.querySelectorAll("#rows tr"),65,220);
+        /* rows re-rendered by a filter or a search start at opacity:0 from the rule above,
+           so every new row has to be revealed or the table stays blank */
+        var rowsBox=doc.getElementById("rows");
+        if(rowsBox && !rowsBox.__mRev){
+          rowsBox.__mRev=1;
+          var reveal=function(list){ [].slice.call(list||[]).forEach(function(e,i){ if(e.nodeType===1 && !e.classList.contains("m-in")){ e.style.transitionDelay=(Math.min(i,24)*55)+"ms"; e.classList.add("m-in") } }); };
+          try{
+            new MutationObserver(function(muts){
+              var added=[];
+              muts.forEach(function(m){ [].forEach.call(m.addedNodes,function(n){ if(n.nodeType===1) added.push(n) }) });
+              if(!added.length) return;
+              requestAnimationFrame(function(){ reveal(added) });
+              setTimeout(function(){ reveal(added) },900);
+            }).observe(rowsBox,{childList:true});
+          }catch(e){}
+          setInterval(function(){ reveal(rowsBox.querySelectorAll("tr:not(.m-in)")) },1500);
+        }
       }catch(e){}
     }
     function refresh(){
