@@ -284,6 +284,35 @@ body.dashing main{padding-bottom:20px}
 #v-reports .tw td:nth-child(7){grid-row:5}
 #v-companies .tw td:nth-child(9){grid-row:8;justify-content:flex-start}
 #v-companies .tw td:nth-child(9):before{content:none}
+/* ---------- buying side: watch list + name check ---------- */
+#v-buy .sec{margin:18px 0 8px;font-size:15px;font-weight:700;color:var(--ink)}
+#v-buy .sub1{margin:0 0 10px}
+.wgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+@media(min-width:1100px){.wgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.wcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 15px;box-shadow:0 1px 2px rgba(18,35,58,.05)}
+.wcard .wh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.wcard .wn{font-size:17.5px;font-weight:800;color:var(--ink);letter-spacing:-.2px;line-height:1.25;word-break:break-word}
+.stage{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:8px;font-size:11px;font-weight:700;
+  border:1px solid var(--line2);background:var(--paper);color:var(--text)}
+.stage.g{background:#f1f9f4;border-color:#bfe0cf;color:#1f6b45}
+.stage.a{background:#fdf7ec;border-color:#e8d3a8;color:#8a6a2f}
+.stage.r{background:#fbf3f3;border-color:#eccccc;color:#8f2626}
+.stage.p{background:#f3f0fa;border-color:#d8cff0;color:#5b4a91}
+.stage.n{background:#f2f6fb;border-color:#c9d8ea;color:#3b6fb0}
+.wrow{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:12.5px}
+.wrow:first-of-type{border-top:0;margin-top:8px}
+.wrow .k{color:var(--muted)}
+.wacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.wacts button{height:32px;padding:0 11px;border-radius:9px;border:1px solid var(--line2);background:#fff;font:inherit;
+  font-size:12px;font-weight:600;cursor:pointer;color:var(--text)}
+.wacts button:hover{background:var(--paper)}
+.wacts button.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+.wacts button.del{color:#8f2626;border-color:#eccccc}
+.chk .wcard .wn{font-size:16px}
+.muted{color:var(--muted)}
+.err{color:#8f2626;font-size:12px}
+@media(max-width:700px){.tabbar .tab span{font-size:10px}}
+
 /* ---------- domain strength / listing / share page ---------- */
 .meta2{display:grid;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
 .meta2 .m2{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px}
@@ -557,6 +586,31 @@ button:active{transform:scale(.97)}
         <p class="count" id="coCount" style="margin-top:10px"></p>
       </section>
 
+      <!-- BUYING -->
+      <section class="view" id="v-buy" hidden>
+        <h1 class="h1">الشراء</h1>
+        <p class="sub1">أسماء بتراقبها لحد ما تنزل، وفحص اسم قبل ما تشتريه — كل رقم من RDAP ومكتوب بتاريخه.</p>
+        <div class="tools">
+          <div class="searchwrap">
+            <input id="wName" type="text" placeholder="اسم أو دومين كامل… مثال: aetherlink.com" autocomplete="off" dir="ltr" style="text-align:left">
+            <button class="iconbtn" id="wAdd" type="button" title="أضف للمراقبة" aria-label="أضف للمراقبة">
+              <svg class="i" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="wgrid" id="watchList"></div>
+        <h3 class="sec">افحص اسم قبل الشراء</h3>
+        <div class="tools">
+          <div class="searchwrap">
+            <input id="chkName" type="text" placeholder="الاسم بدون امتداد… مثال: aetherlink" autocomplete="off" dir="ltr" style="text-align:left">
+            <button class="iconbtn" id="chkGo" type="button" title="افحص" aria-label="افحص">
+              <svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="wgrid chk" id="chkOut"></div>
+      </section>
+
       <!-- DOMAIN SHARE PAGE -->
       <section class="view" id="v-page" hidden>
         <div id="pageActions" class="pacts" style="margin-bottom:12px">
@@ -625,7 +679,7 @@ button:active{transform:scale(.97)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-29co";
+  var APP_BUILD="2026-12-29cp";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -654,7 +708,7 @@ button:active{transform:scale(.97)}
     clock:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
     arrow:'<svg class="i" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>'
   };
-  var NAV=[["home","الرئيسية",ICON.home],["domains","الدومينات",ICON.globe],["companies","الشركات",ICON.building],["reports","التقارير",ICON.chart],["account","الحساب",ICON.user]];
+  var NAV=[["home","الرئيسية",ICON.home],["domains","الدومينات",ICON.globe],["companies","الشركات",ICON.building],["buy","الشراء",ICON.chart],["reports","التقارير",ICON.chart],["account","الحساب",ICON.user]];
 
   function b64d(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
   function b64e(buf){var b=new Uint8Array(buf),s="";for(var i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return btoa(s)}
@@ -826,7 +880,7 @@ button:active{transform:scale(.97)}
 
   function go(v){
     view=v;
-    ["home","domains","companies","reports","account","dash","page"].forEach(function(k){ el("v-"+k).hidden=(k!==v) });
+    ["home","domains","companies","buy","reports","account","dash","page"].forEach(function(k){ el("v-"+k).hidden=(k!==v) });
     if(v!=="dash") document.body.classList.remove("dashing");
     el("tabbar").innerHTML=navHTML(); el("sidenav").innerHTML=sideHTML();
     window.scrollTo(0,0);
@@ -842,7 +896,7 @@ button:active{transform:scale(.97)}
     var m=h.match(/^#\/d\/(.+)$/);
     if(m){ try{ openDash(decodeURIComponent(m[1])); return }catch(e){} }
     var v=(h.match(/^#\/([a-z]+)$/)||[])[1];
-    if(v && ["home","domains","companies","reports","account"].indexOf(v)>=0){ go(v); return }
+    if(v && ["home","domains","companies","buy","reports","account"].indexOf(v)>=0){ go(v); return }
     go("domains");
   }
 
@@ -963,7 +1017,7 @@ button:active{transform:scale(.97)}
     });
   }
   function stExport(){
-    var data={v:1,exported:new Date().toISOString(),items:stAll()};
+    var data={v:1,exported:new Date().toISOString(),items:stAll(),watch:watchAll()};
     var blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
     var a=document.createElement("a"); a.href=URL.createObjectURL(blob);
     a.download="hub-status-"+new Date().toISOString().slice(0,10)+".json";
@@ -980,12 +1034,125 @@ button:active{transform:scale(.97)}
           var c=cur[k];
           if(!c || !c.t || !v.t || v.t>=c.t){ cur[k]={s:v.s,t:v.t||Date.now()}; n++ }
         });
-        stSave(cur); renderCompanies(); stBar("coStatus",function(){ renderCompanies() });
+        stSave(cur);
+        if(j.watch && typeof j.watch==="object"){
+          var w=watchAll();
+          Object.keys(j.watch).forEach(function(k){
+            var v=j.watch[k]; if(!v) return; var c=w[k];
+            if(!c || !c.checkedAt || !v.checkedAt || String(v.checkedAt)>=String(c.checkedAt)) w[k]=v;
+          });
+          watchSave(w); renderWatch();
+        }
+        renderCompanies(); stBar("coStatus",function(){ renderCompanies() });
         try{ var d=el("frame").contentDocument; if(d&&d.defaultView) d.defaultView.dispatchEvent(new CustomEvent("hubstatus")) }catch(e){}
         alert("اتقرأ "+n+" حالة.");
       }catch(e){ alert("الملف مش JSON صالح.") }
     };
     fr.readAsText(file);
+  }
+  /* ---------- buying: RDAP only, every figure with its date and source ---------- */
+  var WKEY="hub_watch_v1", RDAP="https://rdap.org/domain/";
+  function watchAll(){ try{ return JSON.parse(localStorage.getItem(WKEY)||"{}") }catch(e){ return {} } }
+  function watchSave(o){ try{ localStorage.setItem(WKEY,JSON.stringify(o)) }catch(e){} }
+  function normName(v){ return String(v||"").trim().toLowerCase().replace(/^https?:\/\//,"").replace(/\/.*$/,"") }
+  function baseName(v){ var n=normName(v); return n.replace(/\.[a-z]{2,}$/,"") }
+  function dayStr(iso){ return iso?String(iso).slice(0,10):"" }
+  function stageOf(r){
+    if(r.avail===true) return {t:"متاح", c:"n"};
+    var st=(r.statuses||[]).map(function(x){return String(x).toLowerCase()});
+    if(st.some(function(x){return x.indexOf("pending delete")>=0})) return {t:"Pending delete", c:"p"};
+    if(st.some(function(x){return x.indexOf("redemption")>=0})) return {t:"Redemption", c:"p"};
+    var exp=r.exp?new Date(r.exp).getTime():0;
+    if(exp && exp<Date.now()) return {t:"منتهي", c:"r"};
+    if(exp && (exp-Date.now())<=30*864e5) return {t:"≤30 يوم", c:"a"};
+    if(exp) return {t:"نشط", c:"g"};
+    return {t:"—", c:""};
+  }
+  function rdapName(host){
+    return fetch(RDAP+encodeURIComponent(host),{headers:{Accept:"application/rdap+json"}}).then(function(r){
+      if(r.status===404) return {ok:true, avail:true, host:host};
+      if(r.status===429) return {ok:false, host:host, err:"الريجستري رفض الطلب مؤقتًا (429) — جرّب بعد شوية"};
+      if(!r.ok) return {ok:false, host:host, err:"HTTP "+r.status};
+      return r.json().then(function(j){
+        var exp="";
+        (j.events||[]).forEach(function(e){ if(String(e.eventAction||"").toLowerCase()==="expiration") exp=dayStr(e.eventDate) });
+        var reg="";
+        (j.entities||[]).forEach(function(en){
+          if((en.roles||[]).map(function(x){return String(x).toLowerCase()}).indexOf("registrar")>=0){
+            var vc=en.vcardArray&&en.vcardArray[1]||[];
+            vc.forEach(function(f){ if(f&&f[0]==="fn"&&!reg) reg=String(f[3]) });
+            if(!reg && en.handle) reg=en.handle;
+          }
+        });
+        return {ok:true, avail:false, host:host, exp:exp, registrar:reg, statuses:(j.status||[]), source:RDAP+host};
+      });
+    }).catch(function(){ return {ok:false, host:host, err:"تعذّر الاتصال — الشبكة أو CORS"} });
+  }
+  function watchCard(name,r){
+    var st=stageOf(r);
+    var when=r.checkedAt?("آخر فحص: "+r.checkedAt):"آخر فحص: —";
+    return '<div class="wcard" data-w="'+esc(name)+'">'+
+      '<div class="wh"><span class="wn ltr">'+esc(name)+'</span><span class="stage '+st.c+'">'+st.t+'</span></div>'+
+      '<div class="wrow"><span class="k">تاريخ الانتهاء</span><span>'+(r.exp||"—")+'</span></div>'+
+      '<div class="wrow"><span class="k">الريجسترار</span><span>'+(r.registrar?esc(r.registrar):"—")+'</span></div>'+
+      '<div class="wrow"><span class="k">ملاحظة</span><span>'+(r.note?esc(r.note):"—")+'</span></div>'+
+      '<div class="wrow"><span class="k">المصدر</span><span class="ltr" style="font-size:11px">'+(r.source?esc(r.source):"RDAP")+'</span></div>'+
+      '<div class="wrow"><span class="k">'+when+'</span><span class="muted" style="font-size:11px">'+(r.err?esc(r.err):"")+'</span></div>'+
+      '<div class="wacts"><button type="button" data-wre="'+esc(name)+'">افحص تاني</button>'+
+        '<button type="button" data-wnote="'+esc(name)+'">ملاحظة</button>'+
+        '<button type="button" class="del" data-wdel="'+esc(name)+'">حذف</button></div>'+
+    '</div>';
+  }
+  function renderWatch(){
+    var w=watchAll(), keys=Object.keys(w).sort();
+    var host=el("watchList"); if(!host) return;
+    host.innerHTML=keys.length?keys.map(function(k){return watchCard(k,w[k])}).join("")
+      :'<div class="wcard"><div class="wn">لسه مفيش أسماء</div><div class="wrow"><span class="k">ضيف اسم من الخانة فوق، وبعدين دوس «افحص تاني».</span></div></div>';
+  }
+  function watchRefresh(name){
+    var w=watchAll(); if(!w[name]) return Promise.resolve();
+    return rdapName(name).then(function(r){
+      var cur=watchAll()[name]||{};
+      var next={note:cur.note||""};
+      if(r.ok){
+        next.exp=r.exp||""; next.registrar=r.registrar||""; next.statuses=r.statuses||[];
+        next.avail=!!r.avail; next.source=r.source||RDAP+name; next.err="";
+      } else { next.err=r.err||"فشل الفحص"; next.exp=cur.exp||""; next.registrar=cur.registrar||""; next.statuses=cur.statuses||[]; next.source=cur.source||RDAP+name; next.avail=cur.avail }
+      next.checkedAt=new Date().toISOString().slice(0,10);
+      var all=watchAll(); all[name]=next; watchSave(all); renderWatch();
+    });
+  }
+  function chkCard(host,res){
+    if(!res.ok) return '<div class="wcard"><div class="wh"><span class="wn ltr">'+esc(host)+'</span><span class="stage r">تعذّر الفحص</span></div><div class="wrow"><span class="k">السبب</span><span class="err">'+esc(res.err||"")+'</span></div></div>';
+    var st=stageOf(res);
+    return '<div class="wcard"><div class="wh"><span class="wn ltr">'+esc(host)+'</span><span class="stage '+st.c+'">'+(res.avail?"متاح":st.t)+'</span></div>'+
+      '<div class="wrow"><span class="k">تاريخ الانتهاء</span><span>'+(res.avail?"—":(res.exp||"—"))+'</span></div>'+
+      '<div class="wrow"><span class="k">الريجسترار</span><span>'+(res.avail?"—":(res.registrar?esc(res.registrar):"—"))+'</span></div>'+
+      '<div class="wrow"><span class="k">المصدر</span><span class="ltr" style="font-size:11px">'+RDAP+esc(host)+'</span></div>'+
+      '<div class="wrow"><span class="k">آخر فحص</span><span>'+new Date().toISOString().slice(0,10)+'</span></div></div>';
+  }
+  function checkName(){
+    var b=baseName(el("chkName").value);
+    if(!b){ el("chkOut").innerHTML='<div class="wcard"><div class="wn">اكتب اسم الأول</div></div>'; return }
+    var tlds=["com","net","co","io","ai"], out=el("chkOut");
+    out.innerHTML='<div class="wcard"><div class="wn">بيفحص…</div><div class="wrow"><span class="k">'+esc(b)+' على '+tlds.join(" · ")+'</span></div></div>';
+    var html="";
+    var pf=payload.domains.filter(function(d){ return baseName(d.d)===b });
+    if(pf.length){
+      pf.forEach(function(d){
+        var cos=(payload.cos&&payload.cos[d.d])||[];
+        var tiers={1:0,2:0,3:0}; cos.forEach(function(c){ var n=(String(c.t||"").match(/(\d)/)||[,0])[1]; if(tiers[n]!=null) tiers[n]++ });
+        html+='<div class="wcard"><div class="wh"><span class="wn ltr">'+esc(d.d)+'</span><span class="stage n">في محفظتك</span></div>'+
+          '<div class="wrow"><span class="k">عدد الشركات المستهدفة</span><span>'+cos.length+'</span></div>'+
+          '<div class="wrow"><span class="k">التوزيع على الطبقات</span><span>الطبقة 1: '+tiers[1]+' · الطبقة 2: '+tiers[2]+' · الطبقة 3: '+tiers[3]+'</span></div>'+
+          '<div class="wrow"><span class="k">Ask / Floor</span><span>'+(d.ask?num(d.ask)+"$":"—")+' / '+(d.floor?num(d.floor)+"$":"—")+'</span></div></div>';
+      });
+    }
+    var chain=Promise.resolve();
+    tlds.forEach(function(t){
+      chain=chain.then(function(){ return rdapName(b+"."+t).then(function(r){ html+=chkCard(b+"."+t,r); out.innerHTML=html; return new Promise(function(res){ setTimeout(res,350) }) }) });
+    });
+    chain.then(function(){ out.innerHTML=html||'<div class="wcard"><div class="wn">مفيش نتايج</div></div>' });
   }
   /* ---------- domain numbers: every figure carries its date, or it is not shown ---------- */
   function strengthText(d){
@@ -1267,7 +1434,7 @@ button:active{transform:scale(.97)}
     if(el("acBuild")) el("acBuild").textContent=APP_BUILD;
     if(el("buildline")) el("buildline").textContent=APP_BUILD;
     showSplashOff(); el("gate").hidden=true; el("app").hidden=false;
-    renderStats(); render(); renderCompanies(); renderHome(); renderReports(); renderAccount(); nBoot(); applyRoute();
+    renderStats(); render(); renderCompanies(); renderHome(); renderReports(); renderAccount(); renderWatch(); nBoot(); applyRoute();
     function pinTop(){ try{ document.body.scrollTop=0; document.documentElement.scrollTop=0; window.scrollTo(0,0) }catch(e){} }
     pinTop();
     setTimeout(pinTop,0); setTimeout(pinTop,120); setTimeout(pinTop,400);
@@ -1311,6 +1478,21 @@ button:active{transform:scale(.97)}
   });
   el("logout").addEventListener("click",doLogout);
   el("logoutSide").addEventListener("click",doLogout);
+  el("wAdd").addEventListener("click",function(){
+    var n=normName(el("wName").value); if(!n) return;
+    var all=watchAll(); if(!all[n]) all[n]={note:"",exp:"",registrar:"",statuses:[],avail:null,source:RDAP+n,checkedAt:""};
+    watchSave(all); el("wName").value=""; renderWatch(); watchRefresh(n);
+  });
+  el("chkGo").addEventListener("click",checkName);
+  el("chkName").addEventListener("keydown",function(e){ if(e.key==="Enter") checkName() });
+  el("wName").addEventListener("keydown",function(e){ if(e.key==="Enter") el("wAdd").click() });
+  document.addEventListener("click",function(e){
+    var re=e.target.closest("[data-wre]"); if(re){ watchRefresh(re.getAttribute("data-wre")); return }
+    var del=e.target.closest("[data-wdel]"); if(del){ var all=watchAll(); delete all[del.getAttribute("data-wdel")]; watchSave(all); renderWatch(); return }
+    var nt=e.target.closest("[data-wnote]");
+    if(nt){ var nm=nt.getAttribute("data-wnote"), all2=watchAll(), cur=(all2[nm]||{}).note||"";
+      var v=prompt("ملاحظة على "+nm,cur); if(v===null) return; all2[nm]=all2[nm]||{}; all2[nm].note=v; watchSave(all2); renderWatch(); return }
+  });
   el("pgBack").addEventListener("click",function(){ location.hash="#/domains" });
   el("pgCopy").addEventListener("click",function(){
     var u=location.origin+location.pathname+"#/p/"+encodeURIComponent((location.hash.match(/^#\/p\/(.+)$/)||[,""])[1]);
