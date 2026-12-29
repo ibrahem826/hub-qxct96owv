@@ -690,7 +690,7 @@ button:active{transform:scale(.97)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-29cv";
+  var APP_BUILD="2026-12-29cw";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -1259,7 +1259,19 @@ button:active{transform:scale(.97)}
       CLOSE.updated=j.updated||j.updatedAt||j.checkedAt||"";
       CLOSE.items=(arr||[]).map(function(x){
         var n=coName(x); if(!n) return null;
-        return {n:n,src:coSource(x),price:coPrice(x),checked:coChecked(x)||CLOSE.updated||""};
+        var total=(x.total!=null?x.total:x.price);
+        var t=total==null?null:parseFloat(String(total).replace(/[^0-9.]/g,""));
+        return {n:n,src:coSource(x),price:(t==null||isNaN(t))?null:t,
+          priceRaw:coPrice(x),
+          renewal:(x.renewal!=null?x.renewal:null),
+          ends:x.ends_at||x.endsAt||"",
+          tier:x.tier||"",
+          why:x.why||"",
+          len:(typeof x.length==="number"?x.length:null),
+          words:(typeof x.words==="number"?x.words:null),
+          hyph:(typeof x.has_hyphen==="boolean"?x.has_hyphen:null),
+          num:(typeof x.has_number==="boolean"?x.has_number:null),
+          checked:coChecked(x)||CLOSE.updated||""};
       }).filter(Boolean);
       renderCloseouts();
     }).catch(function(){
@@ -1294,11 +1306,16 @@ button:active{transform:scale(.97)}
     closeBar();
     var items=CLOSE.items.slice();
     var f=CLOSE.f;
+    var now=Date.now();
     items=items.filter(function(i){
+      if(i.ends && new Date(i.ends).getTime() && new Date(i.ends).getTime()<now) return false; /* ends_at passed */
       if(f.ext && coExt(i.n)!==f.ext) return false;
-      if(f.clean && !coIsClean(i.n)) return false;
-      if(f.len){ var L=coLen(i.n); if(f.len==="6"&&L>6) return false; if(f.len==="10"&&(L<7||L>10)) return false; if(f.len==="11+"&&L<11) return false }
-      if(f.words){ var W=coWords(i.n); if(f.words==="1"&&W!==1) return false; if(f.words==="2"&&W!==2) return false; if(f.words==="3+"&&W<3) return false }
+      if(f.clean){
+        if(i.hyph===true||i.num===true) return false;
+        if(i.hyph===null&&i.num===null&&!coIsClean(i.n)) return false;
+      }
+      if(f.len){ var L=(i.len!=null?i.len:coLen(i.n)); if(f.len==="6"&&L>6) return false; if(f.len==="10"&&(L<7||L>10)) return false; if(f.len==="11+"&&L<11) return false }
+      if(f.words){ var W=(i.words!=null?i.words:coWords(i.n)); if(f.words==="1"&&W!==1) return false; if(f.words==="2"&&W!==2) return false; if(f.words==="3+"&&W<3) return false }
       if(f.price){
         if(i.price==null) return false;
         if(f.price==="20"&&i.price>=20) return false;
@@ -1320,11 +1337,21 @@ button:active{transform:scale(.97)}
       return;
     }
     host.innerHTML=items.map(function(i){
+      var left="";
+      if(i.ends){ var ms=new Date(i.ends).getTime()-now;
+        if(ms>0){ var hh=Math.floor(ms/36e5), mm=Math.floor((ms%36e5)/6e4);
+          left=(hh>24? (Math.floor(hh/24)+" يوم") : (hh? hh+" ساعة " : "")+mm+" دقيقة") } }
       return '<div class="wcard"><div class="wh"><span class="wn ltr">'+esc(i.n)+'</span>'+
-        '<span class="stage '+(i.price==null?"":"g")+'">'+(i.price==null?"سعر غير متاح":num(i.price)+"$")+'</span></div>'+
+        '<span class="stage '+(i.price==null?"":"g")+'">'+(i.price==null?"سعر غير متاح":num(i.price)+"$")+'</span>'+
+        (i.tier?'<span class="stage a">'+esc(i.tier)+'</span>':'')+'</div>'+
+        (i.price==null?"":'<div class="wrow"><span class="k">السعر الكلي (رسوم + تجديد)</span><span>'+num(i.price)+'$'+
+          (i.renewal!=null?' <span class="muted" style="font-size:11px">(تجديد '+num(i.renewal)+'$)</span>':'')+'</span></div>')+
+        (i.priceRaw!=null && i.price!=null && i.priceRaw!==i.price?'<div class="wrow"><span class="k">رسوم الليستنج</span><span>'+num(i.priceRaw)+'$</span></div>':'')+
         '<div class="wrow"><span class="k">المصدر</span><span>'+(i.src?esc(i.src):"—")+'</span></div>'+
-        '<div class="wrow"><span class="k">الطول</span><span>'+coLen(i.n)+'</span></div>'+
-        '<div class="wrow"><span class="k">عدد الكلمات</span><span>'+coWords(i.n)+'</span></div>'+
+        (i.ends?'<div class="wrow"><span class="k">ينتهي</span><span class="ltr" style="font-size:11px">'+esc(i.ends.replace("T"," ").replace("Z",""))+(left?' · باقي '+left:'')+'</span></div>':'')+
+        '<div class="wrow"><span class="k">الطول</span><span>'+(i.len!=null?i.len:coLen(i.n))+'</span></div>'+
+        '<div class="wrow"><span class="k">عدد الكلمات</span><span>'+(i.words!=null?i.words:coWords(i.n))+'</span></div>'+
+        (i.why?'<div class="wrow" style="display:block"><span class="k">ليه</span><div style="margin-top:2px">'+esc(i.why)+'</div></div>':'')+
         '<div class="wrow"><span class="k">آخر فحص</span><span>'+(i.checked?esc(String(i.checked).slice(0,10)):"—")+'</span></div></div>';
     }).join("");
   }
