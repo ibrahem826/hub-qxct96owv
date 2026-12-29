@@ -731,7 +731,7 @@ button:active{transform:scale(.97)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-30ac";
+  var APP_BUILD="2026-12-30ad";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -944,8 +944,8 @@ button:active{transform:scale(.97)}
   }
   function buyBadges(){
     var c=el("bsN-close"), w=el("bsN-watch");
-    if(c){ var n=(CLOSE.eligible!=null?CLOSE.eligible:(CLOSE.items||[]).length); c.textContent=n?("· "+n):"" }
-    if(w){ var m=Object.keys(watchAll()).length; w.textContent=m?("· "+m):"" }
+    if(c){ var n=(CLOSE.eligible!=null?CLOSE.eligible:(CLOSE.items||[]).length); c.textContent="· "+n }
+    if(w){ var m=Object.keys(watchAll()).length; w.textContent="· "+m }
   }
   function buyShow(seg,anim){
     if(!seg) seg="close";
