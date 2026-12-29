@@ -192,6 +192,11 @@ body.dashing #frame{height:calc(100vh - 196px);min-height:380px}
   #frame{height:calc(100vh - 210px)}
   body.dashing #frame{height:calc(100vh - 168px)}
 }
+@media(max-width:380px){
+  .tab{font-size:9.5px;gap:2px;padding:5px 0}
+  .tab span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tab svg{width:18px;height:18px}
+}
 @media(min-width:600px) and (max-width:899px){
   main{max-width:760px}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -387,6 +392,7 @@ body.dashing #frame{height:calc(100vh - 196px);min-height:380px}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
+  var APP_BUILD="2026-12-29c";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   var data=window.__HUB__||null;
   var payload=null, currentUser="", view="domains", filter="all", tierF="all", recExp=0, recPersist=true;
@@ -596,6 +602,10 @@ body.dashing #frame{height:calc(100vh - 196px);min-height:380px}
 
   function unlocked(p,user){
     payload=p; currentUser=user||"";
+    if(payload.build && payload.build!==APP_BUILD && location.search.indexOf("b="+payload.build)<0){
+      location.replace(location.pathname+"?b="+encodeURIComponent(payload.build));
+      return;
+    }
     (payload.domains||[]).forEach(function(d){ d.n=parseInt(String(d.n==null?0:d.n).replace(/[^\d]/g,''),10)||0 });
     if(currentUser){ el("who").innerHTML='مرحبًا <b>'+esc(currentUser)+'</b>'; el("whoSide").innerHTML='مرحبًا <b>'+esc(currentUser)+'</b>' }
     var rec=readRec(); recExp=(rec&&rec.exp)||0;
