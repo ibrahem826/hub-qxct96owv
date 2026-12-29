@@ -680,7 +680,7 @@ button:active{transform:scale(.97)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-29ct";
+  var APP_BUILD="2026-12-29cu";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -1161,6 +1161,19 @@ button:active{transform:scale(.97)}
       '<div class="wrow"><span class="k">آخر فحص</span><span>'+new Date().toISOString().slice(0,10)+'</span></div></div>';
   }
   var TLDS=["com","net","org","co","io","ai","app","dev","xyz","online","site","store","info","me","shop"];
+  var CHK={b:"",reg:0,av:0,fail:0,done:0,total:0};
+  function shareCheck(){
+    var s=CHK; if(!s||!s.b) return;
+    var txt="فحص الاسم: "+s.b+"\nمتسجّل: "+s.reg+" · متاح: "+s.av+" · فشل فحصه: "+s.fail+" (من "+s.total+" امتداد)\nالتاريخ: "+new Date().toISOString().slice(0,10)+" · المصدر: RDAP";
+    var btn=document.getElementById("chkShare");
+    var fallback=function(){
+      var done=function(){ if(btn){ btn.textContent="اتنسخ — الصقه في الشات"; setTimeout(function(){ btn.textContent="ابعت للبحث" },2500) } };
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done).catch(done) }
+      else{ var t=document.createElement("textarea"); t.value=txt; document.body.appendChild(t); t.select(); try{document.execCommand("copy")}catch(e){} t.remove(); done() }
+    };
+    if(navigator.share){ try{ navigator.share({title:"فحص اسم — "+s.b,text:txt}).catch(fallback) }catch(e){ fallback() } }
+    else fallback();
+  }
   function similarCompanies(b){
     if(!b || b.length<4) return [];
     var out=[], all=allCompanies();
@@ -1178,13 +1191,15 @@ button:active{transform:scale(.97)}
       '<div class="wrow"><span class="k">متاح</span><span>'+av+'</span></div>'+
       '<div class="wrow"><span class="k">فشل فحصه</span><span>'+fail+'</span></div>'+
       '<div class="wrow"><span class="k">المصدر</span><span class="ltr" style="font-size:11px">rdap.org (RDAP)</span></div>'+
-      '<div class="wrow"><span class="k">تاريخ الفحص</span><span>'+new Date().toISOString().slice(0,10)+'</span></div></div>';
+      '<div class="wrow"><span class="k">تاريخ الفحص</span><span>'+new Date().toISOString().slice(0,10)+'</span></div>'+
+      '<div class="wacts"><button type="button" class="pri" id="chkShare" onclick="shareCheck()">ابعت للبحث</button></div></div>';
   }
   function checkName(){
     var b=baseName(el("chkName").value).replace(/[^a-z0-9-]/g,"");
     var out=el("chkOut");
     if(!b){ out.innerHTML='<div class="wcard"><div class="wn">اكتب الاسم الأول</div></div>'; return }
     var total=TLDS.length, reg=0, av=0, fail=0, done=0;
+    CHK={b:b,reg:0,av:0,fail:0,done:0,total:total};
     var head="";
     var pf=payload.domains.filter(function(d){ return baseName(d.d)===b });
     if(pf.length){
@@ -1207,7 +1222,7 @@ button:active{transform:scale(.97)}
         '<div class="wrow"><span class="k">آخر تحديث للقايمة</span><span>'+new Date().toISOString().slice(0,10)+'</span></div></div>';
     }
     var results="";
-    var paint=function(){ out.innerHTML=chkSummary(b,reg,av,fail,done,total)+head+results };
+    var paint=function(){ CHK={b:b,reg:reg,av:av,fail:fail,done:done,total:total}; out.innerHTML=chkSummary(b,reg,av,fail,done,total)+head+results };
     paint();
     var chain=Promise.resolve();
     TLDS.forEach(function(t){
