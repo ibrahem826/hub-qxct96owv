@@ -311,12 +311,18 @@ button:active{transform:scale(.97)}
 #tabInd.on{opacity:1}
 .tabbar.ind .tab.on:before{display:none}
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .m-prep{opacity:1!important;transform:none!important}
-  #tabInd{display:none}
+  /* softened, not switched off: 200ms and 8px, so the page still moves for people
+     who keep Windows animation effects off. Hover lift and sheen stay off. */
+  .view:not([hidden]){animation:none!important}
+  .m-prep{opacity:0;transform:translateY(8px)}
+  .m-in{opacity:1;transform:none;transition:opacity 200ms var(--m-ease),transform 200ms var(--m-ease)!important}
+  .m-hero{opacity:0;transform:translateY(6px)}
+  .sheen::after,.btn-primary::after,.hero button::after,.dcard .act button::after{display:none!important}
+  .dcard:hover,.lrow:hover,.stat:hover{transform:none!important;box-shadow:none!important}
+  #bell.m-new svg.i{animation:none!important}
 }
 </style>
-<link rel="stylesheet" href="/motion.css?v=1">
+<link rel="stylesheet" href="/motion.css?v=2">
 </head><body>
 
 <div id="splash" class="splash" role="status" aria-live="polite" aria-label="جارٍ التحقق من الجلسة"><img class="mark" src="/icons/mark-192-v4.png" srcset="/icons/mark-96-v4.png 96w, /icons/mark-192-v4.png 192w" sizes="44px" alt="" width="44" height="44" decoding="async"></div>
@@ -519,7 +525,7 @@ button:active{transform:scale(.97)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-29bv";
+  var APP_BUILD="2026-12-29bx";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -591,7 +597,7 @@ button:active{transform:scale(.97)}
     var RM=false; try{ RM=matchMedia("(prefers-reduced-motion: reduce)").matches }catch(e){}
     var io=null, done={};
     try{
-      if("IntersectionObserver" in window && !RM){
+      if("IntersectionObserver" in window){
         io=new IntersectionObserver(function(es){
           var n=0;
           es.forEach(function(en){
@@ -605,7 +611,6 @@ button:active{transform:scale(.97)}
       }
     }catch(e){}
     function stagger(list){
-      if(RM) return;
       var els=Array.prototype.slice.call(list||[]);
       els.forEach(function(e,i){
         if(!e || e.__m) return; e.__m=1;
@@ -654,7 +659,6 @@ button:active{transform:scale(.97)}
       else b.classList.remove("m-new");
     }
     function hero(){
-      if(RM) return;
       var v=document.querySelector(".view:not([hidden])"); if(!v) return;
       [].slice.call(v.querySelectorAll(".hero,.h1,h1")).forEach(function(h){
         if(h.__hero) return; h.__hero=1;
