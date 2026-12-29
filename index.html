@@ -42,6 +42,7 @@ svg.i{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.7;stro
 .gcard{position:relative;width:100%;max-width:404px;background:#fff;border-radius:20px;padding:34px 30px 26px;
   box-shadow:0 40px 90px -30px rgba(4,12,22,.75),0 0 0 1px rgba(255,255,255,.06);animation:rise .5s cubic-bezier(.22,.61,.36,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+img.mark{background:none;border:0;padding:0;object-fit:cover;object-position:center;display:block;flex:0 0 auto}
 .mark{width:44px;height:44px;border-radius:12px;background:linear-gradient(150deg,var(--ink2),var(--ink));
   border:1px solid rgba(169,133,75,.5);display:flex;align-items:center;justify-content:center;
   color:#d9b878;font-size:12.5px;font-weight:700;letter-spacing:.16em;direction:ltr}
@@ -70,7 +71,7 @@ svg.i{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.7;stro
 .topbar{position:sticky;top:0;z-index:20;background:rgba(250,247,241,.92);backdrop-filter:saturate(150%) blur(10px);border-bottom:1px solid var(--line)}
 .tbwrap{max-width:1080px;margin:0 auto;padding:0 18px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{display:flex;align-items:center;gap:11px;min-width:0}
-.brand .mark{width:36px;height:36px;border-radius:11px;font-size:10.5px;letter-spacing:.12em}
+.brand .mark{width:40px;height:40px;border-radius:12px;font-size:10.5px;letter-spacing:.12em}
 .brand .t{font-size:15px;font-weight:700;line-height:1.2;white-space:nowrap}
 .brand .s{font-size:11px;color:var(--muted);line-height:1.2;white-space:nowrap}
 .hact{display:flex;align-items:center;gap:8px}
@@ -226,7 +227,7 @@ body.dashing #frame{height:calc(100vh - 196px);min-height:380px}
 
 <div class="gate" id="gate">
   <form class="gcard" id="loginForm" autocomplete="on" novalidate>
-    <div class="mark">ID</div>
+    <img class="mark" src="/icons/icon-192.png" alt="" width="44" height="44" decoding="async">
     <h1>بوابة الدومينات</h1>
     <p class="sub">دخول محمي · البيانات مشفّرة على جهازك</p>
     <div class="field"><label for="u">اسم المستخدم</label>
@@ -243,7 +244,7 @@ body.dashing #frame{height:calc(100vh - 196px);min-height:380px}
 <div id="app" hidden class="shell">
   <aside class="side">
     <div class="brand" style="padding:0 6px 18px">
-      <div class="mark">ID</div>
+      <img class="mark" src="/icons/icon-192.png" alt="" width="44" height="44" decoding="async">
       <div><div class="t">بوابة الدومينات</div><div class="s">لوحة مبيعات الدومينات</div></div>
     </div>
     <nav id="sidenav" class="list" style="gap:4px"></nav>
@@ -257,7 +258,7 @@ body.dashing #frame{height:calc(100vh - 196px);min-height:380px}
     <header class="topbar">
       <div class="tbwrap">
         <div class="brand">
-          <div class="mark">ID</div>
+          <img class="mark" src="/icons/icon-192.png" alt="" width="44" height="44" decoding="async">
           <div><div class="t">بوابة الدومينات</div><div class="s">لوحة مبيعات الدومينات</div></div>
         </div>
         <div class="hact">
@@ -407,7 +408,7 @@ body.dashing #frame{height:calc(100vh - 196px);min-height:380px}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-29j";
+  var APP_BUILD="2026-12-29k";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{
     fetch("build.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
