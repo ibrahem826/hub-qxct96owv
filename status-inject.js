@@ -145,6 +145,14 @@
      signed in to this browser; if it is not, Gmail falls back to the signed-in account. */
   var GMAIL_ACCOUNT = 'niicolee.r1@gmail.com';
 
+  /* only a real address can be a recipient: the dashboards also carry placeholders
+     such as "غير مؤكد — لا بريد منشور" or "—", and those must not reach the To: field. */
+  function goodEmail(v) {
+    v = String(v || '').trim();
+    if (!v || v === '—' || v === '-') return '';
+    return /^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(v) ? v : '';
+  }
+
   function openGmail(to, su, body) {
     var u = 'https://mail.google.com/mail/?view=cm&fs=1'
       + '&to=' + encodeURIComponent(to || '')
@@ -198,16 +206,20 @@
           (function (idx) {
             var m = arr[idx] || {};
             var subj = m.s || ('Re: ' + ((arr[0] && arr[0].s) || ''));
-            var body = (m.b || '') + (sig ? ('\n\n' + sig) : '');
+            var raw = String(m.b || '');
+            /* most stored bodies already end with the signature: never print it twice */
+            var body = raw + (sig && raw.indexOf('Reply stop to opt out.') < 0 ? ('\n\n' + sig) : '');
             var g = document.createElement('button');
             g.type = 'button';
             g.className = 'gm';
             g.textContent = 'افتح في Gmail';
-            g.title = cc.email ? ('إلى ' + cc.email) : 'مفيش إيميل لهذه الشركة';
+            var to = goodEmail(cc.email);
+            g.title = to ? ('إلى ' + to) : 'مفيش إيميل مؤكد لهذه الشركة';
             g.onclick = function (ev) {
               ev.stopPropagation();
-              if (!cc.email || cc.email === '—') { alert('مفيش إيميل منشور لهذه الشركة — القناة لينكد إن أو نموذج الموقع.'); return; }
-              openGmail(cc.email, subj, body);
+              var t = goodEmail(cc.email);
+              if (!t) { alert('مفيش إيميل مؤكد لهذه الشركة — القناة لينكد إن أو نموذج الموقع.'); return; }
+              openGmail(t, subj, body);
             };
             h.appendChild(g);
           })(k);
