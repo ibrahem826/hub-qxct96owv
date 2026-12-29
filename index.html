@@ -288,11 +288,11 @@ body.dashing main{padding-bottom:20px}
 #v-buy .sec{margin:18px 0 8px;font-size:15px;font-weight:700;color:var(--ink)}
 #v-buy .sub1{margin:0 0 10px}
 /* segmented switcher at the top of the buying tab */
-.buyseg{position:relative;display:flex;gap:4px;margin:0 0 16px;padding:4px;border:1px solid var(--line2);
+.buyseg{position:relative;display:flex;justify-content:space-between;gap:4px;margin:0 0 16px;padding:4px;border:1px solid var(--line2);
   border-radius:14px;background:#fff;box-shadow:0 1px 2px rgba(18,35,58,.05);max-width:520px}
 #buySegInd{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:11px;background:var(--ink);
   transition:transform 380ms cubic-bezier(.16,.84,.3,1),width 380ms cubic-bezier(.16,.84,.3,1);z-index:0}
-.bseg{position:relative;z-index:1;flex:1 1 0;min-width:0;height:38px;padding:0 8px;border:0;background:transparent;border-radius:11px;
+.bseg{position:relative;z-index:1;flex:0 1 auto;min-width:0;height:38px;padding:0 10px;border:0;background:transparent;border-radius:11px;
   font:inherit;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;
   justify-content:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bseg.on{color:#fff}
@@ -731,7 +731,7 @@ button:active{transform:scale(.97)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-30ad";
+  var APP_BUILD="2026-12-30ae";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
