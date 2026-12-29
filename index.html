@@ -680,7 +680,7 @@ button:active{transform:scale(.97)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-29cs";
+  var APP_BUILD="2026-12-29ct";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -1069,11 +1069,32 @@ button:active{transform:scale(.97)}
     if(exp) return {t:"نشط", c:"g"};
     return {t:"—", c:""};
   }
-  function rdapName(host){
-    return fetch(RDAP+encodeURIComponent(host),{headers:{Accept:"application/rdap+json"}}).then(function(r){
-      if(r.status===404) return {ok:true, avail:true, host:host};
-      if(r.status===429) return {ok:false, host:host, err:"الريجستري رفض الطلب مؤقتًا (429) — جرّب بعد شوية"};
-      if(!r.ok) return {ok:false, host:host, err:"HTTP "+r.status};
+  var RDAP_MAP={
+    com:"https://rdap.verisign.com/com/v1/domain/",
+    net:"https://rdap.verisign.com/net/v1/domain/",
+    org:"https://rdap.publicinterestregistry.org/rdap/domain/",
+    app:"https://pubapi.registry.google/rdap/domain/",
+    dev:"https://pubapi.registry.google/rdap/domain/",
+    xyz:"https://rdap.centralnic.com/xyz/domain/",
+    online:"https://rdap.centralnic.com/online/domain/",
+    site:"https://rdap.centralnic.com/site/domain/",
+    store:"https://rdap.centralnic.com/store/domain/",
+    shop:"https://rdap.centralnic.com/shop/domain/",
+    info:"https://rdap.identitydigital.services/rdap/domain/"
+  };
+  function rdapEndpoints(host){
+    var tld=String(host).split(".").pop();
+    var list=[];
+    if(RDAP_MAP[tld]) list.push(RDAP_MAP[tld]);
+    list.push(RDAP); /* rdap.org as the fallback bootstrap */
+    return list;
+  }
+  function rdapOnce(base,host){
+    return fetch(base+encodeURIComponent(host),{headers:{Accept:"application/rdap+json"}}).then(function(r){
+      if(r.status===404) return {ok:true, avail:true, host:host, source:base+host};
+      if(r.status===429) return {ok:false, host:host, code:429, err:"الريجستري رفض الطلب مؤقتًا (429) — جرّب بعد شوية"};
+      if(r.status===403) return {ok:false, host:host, code:403, err:"الريجستري رفض الطلب (403) — جرّب بعد شوية"};
+      if(!r.ok) return {ok:false, host:host, code:r.status, err:"HTTP "+r.status};
       return r.json().then(function(j){
         var exp="";
         (j.events||[]).forEach(function(e){ if(String(e.eventAction||"").toLowerCase()==="expiration") exp=dayStr(e.eventDate) });
@@ -1085,9 +1106,16 @@ button:active{transform:scale(.97)}
             if(!reg && en.handle) reg=en.handle;
           }
         });
-        return {ok:true, avail:false, host:host, exp:exp, registrar:reg, statuses:(j.status||[]), source:RDAP+host};
+        return {ok:true, avail:false, host:host, exp:exp, registrar:reg, statuses:(j.status||[]), source:base+host};
       });
-    }).catch(function(){ return {ok:false, host:host, err:"تعذّر الاتصال — الشبكة أو CORS"} });
+    }).catch(function(e){ return {ok:false, host:host, code:0, err:"تعذّر الطلب من المتصفح (شبكة أو CORS)"} });
+  }
+  function rdapName(host){
+    var eps=rdapEndpoints(host);
+    return rdapOnce(eps[0],host).then(function(r){
+      if(r.ok || eps.length<2) return r;
+      return new Promise(function(res){ setTimeout(res,900) }).then(function(){ return rdapOnce(eps[1],host) });
+    });
   }
   function watchCard(name,r){
     var st=stageOf(r);
@@ -1189,7 +1217,7 @@ button:active{transform:scale(.97)}
           if(r.ok){ if(r.avail) av++; else reg++ } else fail++;
           results+=chkCard(b+"."+t,r);
           paint();
-          return new Promise(function(res){ setTimeout(res,320) });
+          return new Promise(function(res){ setTimeout(res,700) });
         });
       });
     });
