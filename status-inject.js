@@ -216,8 +216,29 @@
     }
   }
 
+  /* The shell's top bar already shows the domain, so the dashboard's own title block
+     ("— ملف البيع (V4)" + the metadata line) is redundant. The verdict sentence some
+     dashboards carry is kept: it is the one thing on that line that is not metadata. */
+  function tidyHeader() {
+    var h1 = document.querySelector('header h1');
+    if (h1) h1.style.display = 'none';
+    var p = document.querySelector('header > p');
+    if (!p) return;
+    var txt = p.textContent || '';
+    var k = txt.indexOf('حكم صريح');
+    if (k >= 0) {
+      p.textContent = txt.slice(k).trim();
+      p.style.fontSize = '12px';
+      p.style.color = 'var(--muted)';
+      p.style.margin = '2px 0 0';
+    } else {
+      p.style.display = 'none';
+    }
+  }
+
   function boot() {
     style();
+    tidyHeader();
     paint();
     var md = document.getElementById('md');
     if (md) {
