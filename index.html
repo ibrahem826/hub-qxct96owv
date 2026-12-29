@@ -415,7 +415,7 @@ body.dashing #frame{height:calc(100vh - 196px);min-height:380px}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-29aa";
+  var APP_BUILD="2026-12-29ab";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{
     fetch("build.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
@@ -583,7 +583,9 @@ body.dashing #frame{height:calc(100vh - 196px);min-height:380px}
         '<td>'+esc(c.t||"")+'</td><td>'+esc(c.c||"")+'</td>'+
         '<td><b>'+num(c.a)+'$</b><div class="dim">Floor '+num(c.f)+'$</div></td>'+
         '<td>'+esc(c.dm||"—")+'</td>'+
-        '<td class="ltr">'+esc(c.e||"—")+' '+(c.et==="✅"?'<span class="pill ok">منشور</span>':'<span class="pill wip">غير مؤكد</span>')+'</td></tr>';
+        (function(){var em=(c.e||"").trim();var ph=!em||em==="غير مؤكد"||em==="—";
+          return '<td class="ltr">'+(ph?'<span style="color:var(--muted,#8a8a8a)">غير مؤكد</span>':'<span dir="ltr">'+esc(em)+'</span>')
+            +(c.et==="✅"?' <span class="pill ok">منشور</span>':'')+'</td></tr>';})();
     }).join("")||'<tr><td colspan="8" class="dim">لا توجد شركة مطابقة.</td></tr>';
     el("coCount").textContent=rows.length+" شركة من "+allCompanies().length;
     el("coSub").textContent="كل الشركات من كل الدومينات في جدول واحد — "+allCompanies().length+" شركة.";
