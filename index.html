@@ -280,14 +280,26 @@ body.dashing main{padding-bottom:20px}
 html{scrollbar-gutter:stable}
 body{scrollbar-gutter:stable}
 /* ===== motion system: one set of tokens, every element's motion serves its job ===== */
-:root{--m-fast:120ms;--m-mid:220ms;--m-slow:700ms;--m-ease:cubic-bezier(.22,.61,.36,1);--m-gap:45ms;--m-rise:10px}
-@keyframes m-pagein{from{opacity:.35}to{opacity:1}}
+:root{--m-fast:200ms;--m-mid:460ms;--m-slow:800ms;--m-ease:cubic-bezier(.16,.84,.3,1);--m-gap:65ms;--m-rise:26px}
+@keyframes m-pagein{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes m-pulse{0%{transform:scale(1)}40%{transform:scale(1.14)}100%{transform:scale(1)}}
+@keyframes m-sheen{0%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
 .view:not([hidden]){animation:m-pagein var(--m-fast) var(--m-ease) both}
-button{transition:transform 90ms var(--m-ease)}
+button{transition:transform 120ms var(--m-ease),box-shadow 200ms var(--m-ease)}
 button:active{transform:scale(.97)}
-.m-prep{opacity:0;transform:translateY(var(--m-rise))}
-.m-in{opacity:1;transform:translateY(0);transition:opacity var(--m-mid) var(--m-ease),transform var(--m-mid) var(--m-ease)}
+.m-prep{opacity:0;transform:translateY(var(--m-rise)) scale(.96)}
+.m-in{opacity:1;transform:translateY(0) scale(1);transition:opacity var(--m-mid) var(--m-ease),transform var(--m-mid) var(--m-ease)}
+.m-hero{opacity:0;transform:translateY(18px)}
+.m-hero.m-in{opacity:1;transform:none}
+.sheen{position:relative;overflow:hidden}
+.sheen::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.30),transparent);transform:translateX(-120%);
+  animation:m-sheen 900ms var(--m-ease) 260ms 1 both}
+@media (hover:hover) and (pointer:fine){
+  .dcard,.lrow,.stat{transition:transform 220ms var(--m-ease),box-shadow 220ms var(--m-ease)}
+  .dcard:hover,.lrow:hover,.stat:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(18,35,58,.10)}
+  .dcard:hover .act button,.dcard:hover button{transform:translateY(-1px)}
+}
 #bell.m-new svg.i{animation:m-pulse 520ms var(--m-ease) 1;transform-origin:50% 42%}
 #tabInd{position:absolute;top:0;left:0;height:3px;width:0;border-radius:3px;background:var(--ink);opacity:0;pointer-events:none;transition:transform var(--m-mid) var(--m-ease),opacity var(--m-fast) var(--m-ease)}
 #tabInd.on{opacity:1}
@@ -298,6 +310,7 @@ button:active{transform:scale(.97)}
   #tabInd{display:none}
 }
 </style>
+<link rel="stylesheet" href="/motion.css?v=1">
 </head><body>
 
 <div class="gate" id="gate">
@@ -498,7 +511,7 @@ button:active{transform:scale(.97)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-29bp";
+  var APP_BUILD="2026-12-29br";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -564,7 +577,7 @@ button:active{transform:scale(.97)}
   }
   function setRoute(h){ try{ if(location.hash!==h) history.replaceState(null,"",h) }catch(e){ location.hash=h } }
 
-  /* ---------- motion system (pilot scope: home + AetherLinkAi dashboard) ---------- */
+  /* ---------- motion system: every element's motion serves its job ---------- */
   var CUR_DASH="";
   var MOTION=(function(){
     var RM=false; try{ RM=matchMedia("(prefers-reduced-motion: reduce)").matches }catch(e){}
@@ -572,8 +585,15 @@ button:active{transform:scale(.97)}
     try{
       if("IntersectionObserver" in window && !RM){
         io=new IntersectionObserver(function(es){
-          es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("m-in"); try{io.unobserve(en.target)}catch(e){} } });
-        },{rootMargin:"0px 0px -6% 0px",threshold:.04});
+          var n=0;
+          es.forEach(function(en){
+            if(!en.isIntersecting) return;
+            var el=en.target;
+            el.style.transitionDelay=((n++)*65)+"ms";
+            el.classList.add("m-in");
+            try{ io.unobserve(el) }catch(e){}
+          });
+        },{rootMargin:"0px 0px -12% 0px",threshold:.06});
       }
     }catch(e){}
     function stagger(list){
@@ -582,21 +602,20 @@ button:active{transform:scale(.97)}
       els.forEach(function(e,i){
         if(!e || e.__m) return; e.__m=1;
         e.classList.add("m-prep");
-        e.style.transitionDelay=(i<14? i*45 : 0)+"ms";
-        if(io) io.observe(e); else setTimeout(function(){ e.classList.add("m-in") },40+i*45);
+        if(io) io.observe(e); else setTimeout(function(){ e.classList.add("m-in") },60+(i%10)*65);
       });
-      if(els.length) setTimeout(function(){ els.forEach(function(e){ if(!e.classList.contains("m-in")) e.classList.add("m-in") }) },1500);
+      if(els.length) setTimeout(function(){ els.forEach(function(e){ if(!e.classList.contains("m-in")) e.classList.add("m-in") }) },2200);
     }
     function countUp(root){
       if(RM) return;
       var vs=(root||document).querySelectorAll(".stat .v");
       Array.prototype.forEach.call(vs,function(v){
         var box=v.closest(".stats"); var key=box?(box.id||"x"):"x";
-        if(!key || done[key]) return; 
+        if(!key || done[key]) return;
         var m=(v.textContent||"").match(/^(\d+)/); if(!m) return;
         var target=+m[1]; if(!target) return;
         var sm=v.querySelector("small"), smH=sm?sm.outerHTML:"";
-        var t0=performance.now(), dur=700;
+        var t0=performance.now(), dur=800;
         function step(t){
           var p=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-p,3);
           v.innerHTML=Math.round(target*e)+(smH?" "+smH:"");
@@ -625,22 +644,42 @@ button:active{transform:scale(.97)}
       if(any && !RM){ b.classList.remove("m-new"); void b.offsetWidth; b.classList.add("m-new") }
       else b.classList.remove("m-new");
     }
+    function hero(){
+      if(RM) return;
+      var v=document.querySelector(".view:not([hidden])"); if(!v) return;
+      [].slice.call(v.querySelectorAll(".hero,.h1,h1")).forEach(function(h){
+        if(h.__hero) return; h.__hero=1;
+        h.classList.add("m-hero");
+        setTimeout(function(){ h.classList.add("m-in") },60);
+      });
+    }
+    function sheen(){
+      if(RM) return;
+      [].slice.call(document.querySelectorAll(".btn-primary,.hero button,.dcard .act button")).slice(0,6).forEach(function(b){
+        if(b.__sh) return; b.__sh=1; b.classList.add("sheen");
+      });
+    }
     function dash(){
       try{
         var doc=el("frame").contentDocument; if(!doc||!doc.body) return;
         if(doc.__motion) return; doc.__motion=1;
         var st=doc.createElement("style");
-        st.textContent="@media (max-width:700px){#rows tr{opacity:0;transform:translateY(10px)}#rows tr.m-in{opacity:1;transform:none;transition:opacity 220ms cubic-bezier(.22,.61,.36,1),transform 220ms cubic-bezier(.22,.61,.36,1)}}"
-          +"@media (prefers-reduced-motion:reduce){#rows tr{opacity:1!important;transform:none!important;transition:none!important}}";
+        st.textContent="@keyframes m-rise2{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}"
+          +"#rows tr{opacity:0;transform:translateY(22px) scale(.97)}"
+          +"#rows tr.m-in{opacity:1;transform:none;transition:opacity 460ms cubic-bezier(.16,.84,.3,1),transform 460ms cubic-bezier(.16,.84,.3,1)}"
+          +".stats>*{opacity:0;transform:translateY(18px)}"
+          +".stats>*.m-in{opacity:1;transform:none;transition:opacity 460ms cubic-bezier(.16,.84,.3,1),transform 460ms cubic-bezier(.16,.84,.3,1)}"
+          +"header h1,header p{opacity:0;transform:translateY(12px);transition:opacity 460ms cubic-bezier(.16,.84,.3,1),transform 460ms cubic-bezier(.16,.84,.3,1)}"
+          +"header h1.m-in,header p.m-in{opacity:1;transform:none}"
+          +"@media (prefers-reduced-motion:reduce){#rows tr,.stats>*{opacity:1!important;transform:none!important;transition:none!important}header h1,header p{opacity:1!important;transform:none!important;transition:none!important}}";
         (doc.head||doc.documentElement).appendChild(st);
-        var rows=doc.querySelectorAll("#rows tr");
-        var mob=false; try{ mob=doc.defaultView.matchMedia("(max-width:700px)").matches }catch(e){}
-        if(mob){
-          Array.prototype.forEach.call(rows,function(tr,i){ tr.style.transitionDelay=(Math.min(i,14)*45)+"ms"; setTimeout(function(){ tr.classList.add("m-in") },50+i*45) });
-          setTimeout(function(){ Array.prototype.forEach.call(rows,function(tr){ tr.classList.add("m-in") }) },1600);
-        }else{
-          Array.prototype.forEach.call(rows,function(tr){ tr.classList.add("m-in") });
-        }
+        var seen=function(list,step,delay){
+          [].slice.call(list).forEach(function(e,i){ e.style.transitionDelay=(Math.min(i,24)*step)+"ms"; setTimeout(function(){ e.classList.add("m-in") }, delay) });
+          setTimeout(function(){ [].slice.call(list).forEach(function(e){ e.classList.add("m-in") }) }, 2000);
+        };
+        seen(doc.querySelectorAll("header h1,header p"),0,80);
+        seen(doc.querySelectorAll(".stats>*"),65,140);
+        seen(doc.querySelectorAll("#rows tr"),65,220);
       }catch(e){}
     }
     function refresh(){
@@ -648,8 +687,10 @@ button:active{transform:scale(.97)}
       var hv=document.querySelector(".view:not([hidden])");
       if(hv) stagger(hv.querySelectorAll(".dcard"));
       var hl=el("homeList"); if(hl) stagger(hl.children);
+      stagger(document.querySelectorAll(".view:not([hidden]) .stat"));
+      stagger([].slice.call(document.querySelectorAll(".view:not([hidden]) .tw tbody tr")).slice(0,24));
       countUp(document);
-      tabbar(); bell();
+      hero(); tabbar(); bell(); sheen();
     }
     return {refresh:refresh,stagger:stagger,countUp:countUp,tabbar:tabbar,bell:bell,dash:dash,rm:RM};
   })();
@@ -888,7 +929,7 @@ button:active{transform:scale(.97)}
           par.insertBefore(w,t); w.appendChild(t);
         });
       }catch(e){}
-      try{ if(CUR_DASH==="AetherLinkAi.com") MOTION.dash() }catch(e){}
+      try{ MOTION.dash() }catch(e){}
       try{ dashCards(d) }catch(e){}
       try{
         var pv=d.defaultView;
