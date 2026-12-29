@@ -1,7 +1,7 @@
 /* بوابة الدومينات — service worker
    network-first for the app shell and data, cache-first for icons.
    Cache name is tied to the build so a new deploy drops the old cache. */
-var VER='2026-12-30ag';
+var VER='2026-12-30ah';
 var CACHE='hub-'+VER;
 var STATIC=['/manifest.json','/icons/icon-192-v4.png','/icons/icon-512-v4.png','/icons/icon-maskable-512-v4.png'];
 
@@ -23,7 +23,9 @@ self.addEventListener('fetch',function(e){
 
   var networkFirst = req.mode==='navigate' || url.pathname==='/' || /\.html$/.test(url.pathname) ||
                      url.pathname==='/hub-data.js' || url.pathname==='/build.json' || url.pathname==='/manifest.json' ||
-                     url.pathname==='/notifications.json' || url.pathname==='/closeouts.json' || url.pathname==='/strength.json';
+                     url.pathname==='/strength.json';
+  /* notifications.json and closeouts.json are gone on purpose: that data now lives inside the
+     encrypted bundle, and nothing here should ever cache or fetch it. */
 
   if(networkFirst){
     e.respondWith(
@@ -49,41 +51,19 @@ self.addEventListener('fetch',function(e){
 });
 
 /* ---------- notifications ---------- */
-var NURL='/notifications.json', NSTATE='hub-notif-state';
-function nStateGet(){ return caches.open(NSTATE).then(function(c){ return c.match('/__lastseen') })
-  .then(function(r){ return r?r.text():null }).catch(function(){ return null }) }
-function nStateSet(id){ return caches.open(NSTATE).then(function(c){
-  return c.put('/__lastseen', new Response(String(id),{headers:{'content-type':'text/plain'}})) }).catch(function(){}) }
-
-function checkNotifications(){
-  return fetch(NURL+'?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.json() }).then(function(j){
-    var items=((j&&j.items)||[]).filter(function(i){ return i&&i.id });
-    items.sort(function(a,b){ return String(b.ts||'').localeCompare(String(a.ts||'')) });
-    if(!items.length) return;
-    return nStateGet().then(function(last){
-      if(!last) return nStateSet(items[0].id);
-      if(last===items[0].id) return;
-      var idx=-1;
-      for(var i=0;i<items.length;i++){ if(items[i].id===last){ idx=i; break } }
-      var fresh = idx>0 ? items.slice(0,idx) : (idx===-1 ? items.slice(0,1) : []);
-      fresh=fresh.slice(0,3).reverse();
-      var chain=Promise.resolve();
-      fresh.forEach(function(it){
-        chain=chain.then(function(){
-          return self.registration.showNotification(it.title||'تنبيه جديد',{
-            body:String(it.body||'').slice(0,180), tag:it.id, lang:'ar', dir:'rtl',
-            icon:'/icons/icon-192-v4.png', badge:'/icons/favicon-32-v4.png',
-            data:{ url:(it.url&&/^https?:/i.test(it.url))?it.url:'/' } });
-        });
-      });
-      return chain.then(function(){ return nStateSet(items[0].id) });
-    });
-  }).catch(function(){});
-}
-
-self.addEventListener('periodicsync',function(e){ if(e.tag==='hub-notifications') e.waitUntil(checkNotifications()); });
-self.addEventListener('sync',function(e){ if(e.tag==='hub-notifications') e.waitUntil(checkNotifications()); });
-self.addEventListener('message',function(e){ if(e.data&&e.data.type==='check-notifications') e.waitUntil(checkNotifications()); });
+/* the list is private (it carries company names and Ask/Floor), so the unlocked page sends
+   the fresh items here; the worker never fetches a notification file on its own. */
+self.addEventListener('message',function(e){
+  var d=e.data||{};
+  if(d.type!=='show-notifs' || !Array.isArray(d.items)) return;
+  var items=d.items.slice(0,3);
+  e.waitUntil(Promise.all(items.map(function(it){
+    return self.registration.showNotification(it.title||'تنبيه جديد',{
+      body:String(it.body||'').slice(0,180), tag:it.id, lang:'ar', dir:'rtl',
+      icon:'/icons/icon-192-v4.png', badge:'/icons/favicon-32-v4.png',
+      data:{ url:(it.url&&/^https?:/i.test(it.url))?it.url:'/' } });
+  })).catch(function(){}));
+});
 self.addEventListener('notificationclick',function(e){
   e.notification.close();
   var u=(e.notification.data&&e.notification.data.url)||'/';
