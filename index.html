@@ -192,6 +192,11 @@ body.dashing #frame{height:calc(100vh - 196px);min-height:380px}
   #frame{height:calc(100vh - 210px)}
   body.dashing #frame{height:calc(100vh - 168px)}
 }
+@media(min-width:600px) and (max-width:899px){
+  main{max-width:760px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
 @media(max-width:899px){
   .hint{display:block}
   .tw table{min-width:720px}
