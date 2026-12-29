@@ -1,7 +1,7 @@
 /* بوابة الدومينات — service worker
    network-first for the app shell and data, cache-first for icons.
    Cache name is tied to the build so a new deploy drops the old cache. */
-var VER='2026-12-29h';
+var VER='2026-12-29j';
 var CACHE='hub-'+VER;
 var STATIC=['/manifest.json','/icons/icon-192.png','/icons/icon-512.png','/icons/icon-maskable-512.png'];
 
