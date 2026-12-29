@@ -284,6 +284,35 @@ body.dashing main{padding-bottom:20px}
 #v-reports .tw td:nth-child(7){grid-row:5}
 #v-companies .tw td:nth-child(9){grid-row:8;justify-content:flex-start}
 #v-companies .tw td:nth-child(9):before{content:none}
+/* ---------- domain strength / listing / share page ---------- */
+.meta2{display:grid;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.meta2 .m2{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px}
+.meta2 .k{font-size:11px;color:var(--muted);font-weight:600}
+.meta2 .v{font-size:12.5px;font-weight:700;color:var(--ink)}
+.meta2 .at{font-size:10.5px;color:var(--muted);margin-inline-start:auto}
+.sharebtn{height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line2);background:#fff;
+  color:var(--text);font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.sharebtn:hover{background:var(--paper)}
+.dcard .act{display:flex;gap:8px}
+.dcard .act button[data-open]{flex:1 1 auto}
+#v-page .pwrap{display:grid;gap:12px;max-width:860px}
+#v-page .pcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+#v-page .pname{font-size:26px;font-weight:800;color:var(--ink);letter-spacing:-.4px;line-height:1.2;word-break:break-word}
+#v-page .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+#v-page .pnum{background:var(--paper);border-radius:12px;padding:10px 12px}
+#v-page .pnum .k{font-size:11px;color:var(--muted);font-weight:600}
+#v-page .pnum .v{font-size:19px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;margin-top:2px}
+#v-page .pnum .at{font-size:10.5px;color:var(--muted);margin-top:2px}
+#v-page .prow{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:12.5px}
+#v-page .prow:first-of-type{border-top:0}
+#v-page .prow .k{color:var(--muted)}
+#v-page .pacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+@media print{
+  .side,.tabbar,.topbar,#pageActions,.stbar{display:none!important}
+  body{background:#fff}
+  #v-page .pcard{border:1px solid #ddd;box-shadow:none}
+  main{max-width:none;padding:0}
+}
 /* ---------- sending status ---------- */
 .stchip{display:inline-flex;align-items:center;gap:6px;height:27px;padding:0 10px;border-radius:9px;
   border:1px solid var(--line2);background:#fff;color:var(--text);font:inherit;font-size:11.5px;font-weight:600;
@@ -528,6 +557,16 @@ button:active{transform:scale(.97)}
         <p class="count" id="coCount" style="margin-top:10px"></p>
       </section>
 
+      <!-- DOMAIN SHARE PAGE -->
+      <section class="view" id="v-page" hidden>
+        <div id="pageActions" class="pacts" style="margin-bottom:12px">
+          <button class="btn-ghost" type="button" id="pgBack">رجوع للدومينات</button>
+          <button class="btn-ghost" type="button" id="pgCopy">نسخ اللينك</button>
+          <button class="btn-ghost" type="button" id="pgPrint">طباعة / PDF</button>
+        </div>
+        <div class="pwrap" id="pgBody"></div>
+      </section>
+
       <!-- REPORTS -->
       <section class="view" id="v-reports" hidden>
         <h1 class="h1">التقارير</h1>
@@ -586,7 +625,7 @@ button:active{transform:scale(.97)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-29ck";
+  var APP_BUILD="2026-12-29cm";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -787,7 +826,7 @@ button:active{transform:scale(.97)}
 
   function go(v){
     view=v;
-    ["home","domains","companies","reports","account","dash"].forEach(function(k){ el("v-"+k).hidden=(k!==v) });
+    ["home","domains","companies","reports","account","dash","page"].forEach(function(k){ el("v-"+k).hidden=(k!==v) });
     if(v!=="dash") document.body.classList.remove("dashing");
     el("tabbar").innerHTML=navHTML(); el("sidenav").innerHTML=sideHTML();
     window.scrollTo(0,0);
@@ -798,6 +837,8 @@ button:active{transform:scale(.97)}
   }
   function applyRoute(){
     var h=location.hash||"";
+    var mp=h.match(/^#\/p\/(.+)$/);
+    if(mp){ var nm=decodeURIComponent(mp[1]); renderPage(nm); go("page"); document.title="الدومين — "+nm; return }
     var m=h.match(/^#\/d\/(.+)$/);
     if(m){ try{ openDash(decodeURIComponent(m[1])); return }catch(e){} }
     var v=(h.match(/^#\/([a-z]+)$/)||[])[1];
@@ -873,9 +914,14 @@ button:active{transform:scale(.97)}
           '<div><div class="k">'+ICON.building+'عدد الشركات</div><div class="v'+(n?"":" dim")+'">'+(n? n+" شركة":"—")+'</div></div>'+
           '<div><div class="k">'+ICON.cal+'آخر تحديث</div><div class="v'+(upd?"":" dim")+'">'+(upd||"—")+'</div></div>'+
         '</div>'+
+        '<div class="meta2">'+
+          '<div class="m2"><span class="k">قوة الاسم</span><span class="v">'+strengthText(d)+'</span><span class="at">آخر فحص: '+(d.extAt||"—")+'</span></div>'+
+          '<div class="m2"><span class="k">الليستنج</span><span class="v">'+listingText(d)+'</span><span class="at">آخر فحص: '+(d.lstAt||"—")+'</span></div>'+
+        '</div>'+
         '<div class="act">'+(ready
           ? '<button type="button" data-open="'+esc(d.d)+'">افتح الداش بورد '+ICON.arrow+'</button>'
-          : '<div class="disabled">'+ICON.clock+'لسه قيد الإنشاء</div>')+'</div>'+
+          : '<div class="disabled">'+ICON.clock+'لسه قيد الإنشاء</div>')+
+        '<button type="button" class="sharebtn" data-page="'+esc(d.d)+'">شارك</button></div>'+
       '</div>';
     }).join("")||'<div class="empty">لا يوجد دومين مطابق.</div>';
     el("count").textContent=arr.length+" من "+payload.domains.length+" دومين";
@@ -941,6 +987,56 @@ button:active{transform:scale(.97)}
     };
     fr.readAsText(file);
   }
+  /* ---------- domain numbers: every figure carries its date, or it is not shown ---------- */
+  function strengthText(d){
+    if(typeof d.ext==="number" && d.extAt){
+      var t=num(d.ext)+" امتداد";
+      if(typeof d.extLive==="number") t+=" · "+num(d.extLive)+" شغّال";
+      return t;
+    }
+    return "—";
+  }
+  function strengthLine(d){
+    if(typeof d.ext==="number" && d.extAt && typeof d.extLive==="number"){
+      return "الاسم متسجّل في "+num(d.ext)+" امتداد و"+num(d.extLive)+" منهم مواقع شغالة";
+    }
+    return "";
+  }
+  function listingText(d){
+    var t=d.lst||"—";
+    if(d.ask) t+=" · Ask "+num(d.ask)+"$";
+    if(d.floor) t+=" · Floor "+num(d.floor)+"$";
+    return t;
+  }
+  function renderPage(name){
+    var d=payload.domains.filter(function(x){return x.d===name})[0];
+    if(!d){ el("pgBody").innerHTML='<div class="pcard">الدومين مش موجود.</div>'; return }
+    var cos=(payload.cos&&payload.cos[d.d])||[];
+    var tiers={1:0,2:0,3:0};
+    cos.forEach(function(c){ var n=(String(c.t||"").match(/(\d)/)||[,0])[1]; if(tiers[n]!=null) tiers[n]++ });
+    var ok=cos.filter(function(c){return c.et==="✅"}).length;
+    var rows=
+      '<div class="prow"><span class="k">حالة الداش بورد</span><span>'+(d.s==="ready"?"جاهزة":"قيد الإنشاء")+'</span></div>'+
+      '<div class="prow"><span class="k">عدد الشركات المستهدفة</span><span>'+cos.length+'</span></div>'+
+      '<div class="prow"><span class="k">التوزيع على الطبقات</span><span>الطبقة 1: '+tiers[1]+' · الطبقة 2: '+tiers[2]+' · الطبقة 3: '+tiers[3]+'</span></div>'+
+      '<div class="prow"><span class="k">إيميلات منشورة</span><span>'+ok+' من '+cos.length+'</span></div>'+
+      '<div class="prow"><span class="k">آخر تحديث للملف</span><span>'+(fmtDate(d.u)||"—")+'</span></div>';
+    el("pgBody").innerHTML=
+      '<div class="pcard">'+
+        '<div class="pname ltr">'+esc(d.d)+'</div>'+
+        '<div class="sub" style="color:var(--muted);font-size:12.5px;margin-top:4px">صفحة الدومين — أرقام بمصادرها وتواريخها</div>'+
+        '<div class="pgrid">'+
+          '<div class="pnum"><div class="k">الامتدادات المسجّلة</div><div class="v">'+(typeof d.ext==="number"&&d.extAt?num(d.ext):"—")+'</div><div class="at">آخر فحص: '+(d.extAt||"—")+'</div></div>'+
+          '<div class="pnum"><div class="k">منها مواقع شغّالة</div><div class="v">'+(typeof d.extLive==="number"&&d.extAt?num(d.extLive):"—")+'</div><div class="at">آخر فحص: '+(d.extAt||"—")+'</div></div>'+
+          '<div class="pnum"><div class="k">Ask</div><div class="v">'+(d.ask?num(d.ask)+"$":"—")+'</div><div class="at">'+(d.ask?"من ملف البيع":"مش متسجّل")+'</div></div>'+
+          '<div class="pnum"><div class="k">Floor</div><div class="v">'+(d.floor?num(d.floor)+"$":"—")+'</div><div class="at">'+(d.floor?"من ملف البيع":"مش متسجّل")+'</div></div>'+
+          '<div class="pnum"><div class="k">حالة الليستنج</div><div class="v" style="font-size:15px">'+(d.lst||"—")+'</div><div class="at">آخر فحص: '+(d.lstAt||"—")+'</div></div>'+
+        '</div>'+
+      '</div>'+
+      '<div class="pcard">'+rows+'</div>'+
+      '<div class="pcard"><div class="sub" style="color:var(--muted);font-size:11.5px;line-height:1.8">كل رقم في الصفحة دي جاي من فحص مسجّل بتاريخه. الأرقام اللي مش متفحوصة بتظهر «—» ومش بنخترعها.</div></div>';
+  }
+
   function renderCompanies(){
     var q=(el("cq").value||"").trim().toLowerCase();
     var rows=allCompanies().filter(function(r){
@@ -1099,7 +1195,7 @@ button:active{transform:scale(.97)}
         if(!d.__stInject){
           d.__stInject=1;
           try{ d.defaultView.__DOM=CUR_DASH }catch(e){}
-          var sj=d.createElement("script"); sj.src="/status-inject.js?v=3"; (d.head||d.documentElement).appendChild(sj);
+          var sj=d.createElement("script"); sj.src="/status-inject.js?v=4"; (d.head||d.documentElement).appendChild(sj);
         }
       }catch(e){}
       try{ MOTION.dash() }catch(e){}
@@ -1207,12 +1303,21 @@ button:active{transform:scale(.97)}
     var g=e.target.closest("[data-go]"); if(g){ go(g.getAttribute("data-go")); return }
     var o=e.target.closest("[data-open]"); if(o){ openDash(o.getAttribute("data-open")); return }
     var c=e.target.closest("#chips .chip");
+    if(c && c.getAttribute("data-page")){ location.hash="#/p/"+encodeURIComponent(c.getAttribute("data-page")); return }
     if(c){ filter=c.getAttribute("data-f"); document.querySelectorAll("#chips .chip").forEach(function(x){x.classList.toggle("on",x===c)}); render(); return }
     var t=e.target.closest("#coChips .chip");
     if(t){ tierF=t.getAttribute("data-t"); document.querySelectorAll("#coChips .chip").forEach(function(x){x.classList.toggle("on",x===t)}); renderCompanies(); return }
   });
   el("logout").addEventListener("click",doLogout);
   el("logoutSide").addEventListener("click",doLogout);
+  el("pgBack").addEventListener("click",function(){ location.hash="#/domains" });
+  el("pgCopy").addEventListener("click",function(){
+    var u=location.origin+location.pathname+"#/p/"+encodeURIComponent((location.hash.match(/^#\/p\/(.+)$/)||[,""])[1]);
+    var b=el("pgCopy"); var done=function(){ b.textContent="اتنسخ"; setTimeout(function(){ b.textContent="نسخ اللينك" },1500) };
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(u).then(done).catch(done) }
+    else{ var t=document.createElement("textarea"); t.value=u; document.body.appendChild(t); t.select(); try{document.execCommand("copy")}catch(e){} t.remove(); done() }
+  });
+  el("pgPrint").addEventListener("click",function(){ try{ window.print() }catch(e){} });
   el("stExport").addEventListener("click",stExport);
   el("stImport").addEventListener("click",function(){ el("stFile").click() });
   el("stFile").addEventListener("change",function(e){ var f=e.target.files&&e.target.files[0]; if(f) stImport(f); e.target.value="" });
