@@ -416,7 +416,7 @@ body.dashing #frame{height:calc(100vh - 196px);min-height:380px}
     }).catch(function(){});
   }catch(e){}
   var data=window.__HUB__||null;
-  var payload=null, currentUser="", view="domains", filter="all", tierF="all", recExp=0, recPersist=true;
+  var payload=null, DEK=null, CHUNKS={}, currentUser="", view="domains", filter="all", tierF="all", recExp=0, recPersist=true;
   var MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
   function el(id){ return document.getElementById(id) }
   function fmtDate(s){ if(!s) return ""; var p=String(s).split("-"); if(p.length<3) return s;
@@ -609,6 +609,31 @@ body.dashing #frame{height:calc(100vh - 196px);min-height:380px}
     el("acExp").textContent=recExp? new Date(recExp).toLocaleDateString("ar-EG",{day:"numeric",month:"long",year:"numeric"}) : "—";
   }
 
+  function chunkFor(name){ return (payload && payload.dashmap) ? payload.dashmap[name] : null }
+  function decryptChunk(c){
+    if(!DEK) return Promise.reject(new Error("no key"));
+    return crypto.subtle.decrypt({name:"AES-GCM",iv:b64d(c.iv)},DEK,b64d(c.ct)).then(function(buf){
+      if(!c.gz) return JSON.parse(new TextDecoder().decode(buf));
+      var st=new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"));
+      return new Response(st).text().then(function(t){ return JSON.parse(t) });
+    });
+  }
+  function loadChunk(n){
+    if(CHUNKS[n]) return Promise.resolve(CHUNKS[n]);
+    var have=window.__DASHC__||{};
+    if(have[n]) return decryptChunk(have[n]).then(function(o){ CHUNKS[n]=o; return o });
+    return new Promise(function(res,rej){
+      var sc=document.createElement("script");
+      sc.src="/dash-"+n+".js?v="+encodeURIComponent(APP_BUILD);
+      sc.onload=function(){
+        var st=window.__DASHC__||{};
+        if(!st[n]){ rej(new Error("empty chunk")); return }
+        decryptChunk(st[n]).then(function(o){ CHUNKS[n]=o; res(o) }).catch(rej);
+      };
+      sc.onerror=function(){ rej(new Error("chunk failed")) };
+      document.head.appendChild(sc);
+    });
+  }
   function openDash(name){
     var d=payload.domains.filter(function(x){return x.d===name})[0];
     if(!d) return;
@@ -616,8 +641,13 @@ body.dashing #frame{height:calc(100vh - 196px);min-height:380px}
     var n=(d.n==null?0:+d.n), upd=fmtDate(d.u);
     el("dmeta").textContent=(n? n+" شركة":"")+(upd? (n?" · ":"")+"آخر تحديث "+upd : "");
     document.body.classList.add("dashing");
-    el("frame").srcdoc=(payload.dash&&payload.dash[d.d])||"";
     go("dash");
+    var idx=chunkFor(d.d);
+    if(idx==null){ el("frame").srcdoc=(payload.dash&&payload.dash[d.d])||""; return }
+    el("frame").srcdoc='<div style="font:14px system-ui;padding:28px;color:#7a7466">جارٍ تحميل الداش بورد…</div>';
+    loadChunk(idx).then(function(map){ el("frame").srcdoc=map[d.d]||"" }).catch(function(){
+      el("frame").srcdoc='<div style="font:14px system-ui;padding:28px;color:#8f2626">تعذّر تحميل الداش بورد — تحقق من الاتصال وأعد المحاولة.</div>';
+    });
   }
   function closeDash(){ document.body.classList.remove("dashing"); el("frame").srcdoc=""; go("domains") }
 
@@ -647,7 +677,7 @@ body.dashing #frame{height:calc(100vh - 196px);min-height:380px}
     if(!user||!pw){ err.textContent="اسم المستخدم أو كلمة المرور غير صحيحة."; return }
     btn.disabled=true; btn.innerHTML='<span class="spin"></span>جارٍ التحقق…';
     kek(pw,user.salt).then(function(k){ return unwrap(k,user) }).then(function(raw){
-      return dekFrom(raw).then(function(dek){ return decryptContent(dek).then(function(p){ return {p:p,raw:raw,u:user.u} }) });
+      return dekFrom(raw).then(function(dek){ DEK=dek; return decryptContent(dek).then(function(p){ return {p:p,raw:raw,u:user.u} }) });
     }).then(function(res){
       btn.disabled=false; btn.textContent="دخول"; el("p").value="";
       var persist=!el("remember")||el("remember").checked;
@@ -688,7 +718,7 @@ body.dashing #frame{height:calc(100vh - 196px);min-height:380px}
   if(rec && rec.dek && data && data.users){
     if(rec.exp && Date.now()>rec.exp){ clearSession() }
     else{
-      dekFrom(b64d(rec.dek)).then(decryptContent).then(function(p){
+      dekFrom(b64d(rec.dek)).then(function(k){ DEK=k; return decryptContent(k) }).then(function(p){
         var persist=true; try{ persist=!!localStorage.getItem(SKEY) }catch(e){}
         recExp=Date.now()+TTL; recPersist=persist;
         writeRec({v:1,u:rec.u||"",dek:rec.dek,exp:recExp},persist);
