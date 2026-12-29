@@ -680,7 +680,7 @@ button:active{transform:scale(.97)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-29cr";
+  var APP_BUILD="2026-12-29cs";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -1132,28 +1132,67 @@ button:active{transform:scale(.97)}
       '<div class="wrow"><span class="k">المصدر</span><span class="ltr" style="font-size:11px">'+RDAP+esc(host)+'</span></div>'+
       '<div class="wrow"><span class="k">آخر فحص</span><span>'+new Date().toISOString().slice(0,10)+'</span></div></div>';
   }
+  var TLDS=["com","net","org","co","io","ai","app","dev","xyz","online","site","store","info","me","shop"];
+  function similarCompanies(b){
+    if(!b || b.length<4) return [];
+    var out=[], all=allCompanies();
+    all.forEach(function(r){
+      var n=String(r.c.n||"").toLowerCase().replace(/[^a-z0-9]/g,"");
+      if(n.length<4) return;
+      if(n.indexOf(b)>=0 || b.indexOf(n)>=0) out.push(r);
+    });
+    return out;
+  }
+  function chkSummary(b,reg,av,fail,done,total){
+    return '<div class="wcard"><div class="wh"><span class="wn">ملخّص فحص '+esc(b)+'</span>'+
+      '<span class="stage '+(fail&&!done?"a":"n")+'">'+done+' من '+total+'</span></div>'+
+      '<div class="wrow"><span class="k">متسجّل</span><span>'+reg+'</span></div>'+
+      '<div class="wrow"><span class="k">متاح</span><span>'+av+'</span></div>'+
+      '<div class="wrow"><span class="k">فشل فحصه</span><span>'+fail+'</span></div>'+
+      '<div class="wrow"><span class="k">المصدر</span><span class="ltr" style="font-size:11px">rdap.org (RDAP)</span></div>'+
+      '<div class="wrow"><span class="k">تاريخ الفحص</span><span>'+new Date().toISOString().slice(0,10)+'</span></div></div>';
+  }
   function checkName(){
-    var b=baseName(el("chkName").value);
-    if(!b){ el("chkOut").innerHTML='<div class="wcard"><div class="wn">اكتب اسم الأول</div></div>'; return }
-    var tlds=["com","net","co","io","ai"], out=el("chkOut");
-    out.innerHTML='<div class="wcard"><div class="wn">بيفحص…</div><div class="wrow"><span class="k">'+esc(b)+' على '+tlds.join(" · ")+'</span></div></div>';
-    var html="";
+    var b=baseName(el("chkName").value).replace(/[^a-z0-9-]/g,"");
+    var out=el("chkOut");
+    if(!b){ out.innerHTML='<div class="wcard"><div class="wn">اكتب الاسم الأول</div></div>'; return }
+    var total=TLDS.length, reg=0, av=0, fail=0, done=0;
+    var head="";
     var pf=payload.domains.filter(function(d){ return baseName(d.d)===b });
     if(pf.length){
       pf.forEach(function(d){
         var cos=(payload.cos&&payload.cos[d.d])||[];
         var tiers={1:0,2:0,3:0}; cos.forEach(function(c){ var n=(String(c.t||"").match(/(\d)/)||[,0])[1]; if(tiers[n]!=null) tiers[n]++ });
-        html+='<div class="wcard"><div class="wh"><span class="wn ltr">'+esc(d.d)+'</span><span class="stage n">في محفظتك</span></div>'+
+        head+='<div class="wcard"><div class="wh"><span class="wn ltr">'+esc(d.d)+'</span><span class="stage n">في محفظتك</span></div>'+
           '<div class="wrow"><span class="k">عدد الشركات المستهدفة</span><span>'+cos.length+'</span></div>'+
           '<div class="wrow"><span class="k">التوزيع على الطبقات</span><span>الطبقة 1: '+tiers[1]+' · الطبقة 2: '+tiers[2]+' · الطبقة 3: '+tiers[3]+'</span></div>'+
-          '<div class="wrow"><span class="k">Ask / Floor</span><span>'+(d.ask?num(d.ask)+"$":"—")+' / '+(d.floor?num(d.floor)+"$":"—")+'</span></div></div>';
+          '<div class="wrow"><span class="k">Ask / Floor</span><span>'+(d.ask?num(d.ask)+"$":"—")+' / '+(d.floor?num(d.floor)+"$":"—")+'</span></div>'+
+          '<div class="wrow"><span class="k">المصدر</span><span>ملف البيع في الهَب · آخر تحديث '+fmtDate(d.u)+'</span></div></div>';
       });
+    } else {
+      var sim=similarCompanies(b);
+      head+='<div class="wcard"><div class="wh"><span class="wn">شركات قريبة في قايمتنا</span>'+
+        '<span class="stage n">مؤشر من قايمتنا — مش بحث مشترين</span></div>'+
+        '<div class="wrow"><span class="k">عدد الشركات القريبة</span><span>'+sim.length+'</span></div>'+
+        '<div class="wrow"><span class="k">أمثلة</span><span>'+ (sim.length? sim.slice(0,3).map(function(r){return esc(r.c.n)}).join(" · ") : "—") +'</span></div>'+
+        '<div class="wrow"><span class="k">المصدر</span><span>قايمة الشركات الموثّقة في الهَب ('+allCompanies().length+' شركة) · تشابه نصي بسيط</span></div>'+
+        '<div class="wrow"><span class="k">آخر تحديث للقايمة</span><span>'+new Date().toISOString().slice(0,10)+'</span></div></div>';
     }
+    var results="";
+    var paint=function(){ out.innerHTML=chkSummary(b,reg,av,fail,done,total)+head+results };
+    paint();
     var chain=Promise.resolve();
-    tlds.forEach(function(t){
-      chain=chain.then(function(){ return rdapName(b+"."+t).then(function(r){ html+=chkCard(b+"."+t,r); out.innerHTML=html; return new Promise(function(res){ setTimeout(res,350) }) }) });
+    TLDS.forEach(function(t){
+      chain=chain.then(function(){
+        return rdapName(b+"."+t).then(function(r){
+          done++;
+          if(r.ok){ if(r.avail) av++; else reg++ } else fail++;
+          results+=chkCard(b+"."+t,r);
+          paint();
+          return new Promise(function(res){ setTimeout(res,320) });
+        });
+      });
     });
-    chain.then(function(){ out.innerHTML=html||'<div class="wcard"><div class="wn">مفيش نتايج</div></div>' });
   }
   /* ---------- domain numbers: every figure carries its date, or it is not shown ---------- */
   function strengthText(d){
