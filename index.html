@@ -511,7 +511,7 @@ button:active{transform:scale(.97)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-29br";
+  var APP_BUILD="2026-12-29bs";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -604,7 +604,7 @@ button:active{transform:scale(.97)}
         e.classList.add("m-prep");
         if(io) io.observe(e); else setTimeout(function(){ e.classList.add("m-in") },60+(i%10)*65);
       });
-      if(els.length) setTimeout(function(){ els.forEach(function(e){ if(!e.classList.contains("m-in")) e.classList.add("m-in") }) },2200);
+      if(els.length) setTimeout(function(){ els.forEach(function(e){ if(!e.classList.contains("m-in")) e.classList.add("m-in") }) },5000);
     }
     function countUp(root){
       if(RM) return;
@@ -704,6 +704,7 @@ button:active{transform:scale(.97)}
     try{ document.body.scrollTop=0; document.documentElement.scrollTop=0; }catch(e){}
     if(v!=="dash") setRoute("#/"+v);
     try{ MOTION.tabbar(); MOTION.bell() }catch(e){}
+    try{ MOTION.refresh() }catch(e){}
   }
   function applyRoute(){
     var h=location.hash||"";
