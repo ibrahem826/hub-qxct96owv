@@ -1,0 +1,40 @@
+/* ===== stronger motion layer (loaded after the inline styles, so it wins) ===== */
+:root{
+  --m-fast:200ms;
+  --m-mid:460ms;
+  --m-slow:800ms;
+  --m-ease:cubic-bezier(.16,.84,.3,1);
+  --m-gap:65ms;
+  --m-rise:26px;
+}
+@keyframes m-pagein2{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes m-sheen2{0%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+
+.view:not([hidden]){animation:m-pagein2 200ms cubic-bezier(.16,.84,.3,1) both}
+
+.m-prep{opacity:0;transform:translateY(26px) scale(.96)}
+.m-in{opacity:1;transform:translateY(0) scale(1);
+  transition:opacity 460ms cubic-bezier(.16,.84,.3,1),transform 460ms cubic-bezier(.16,.84,.3,1)}
+
+button{transition:transform 120ms cubic-bezier(.16,.84,.3,1),box-shadow 220ms cubic-bezier(.16,.84,.3,1)}
+
+/* primary buttons get a single soft sheen when hovered */
+.btn-primary,.hero button,.dcard .act button{position:relative;overflow:hidden}
+.btn-primary::after,.hero button::after,.dcard .act button::after{
+  content:"";position:absolute;top:0;bottom:0;left:0;width:45%;pointer-events:none;opacity:0;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.30),transparent);
+  transform:translateX(-130%)}
+.btn-primary:hover::after,.hero button:hover::after,.dcard .act button:hover::after{
+  opacity:1;animation:m-sheen2 900ms cubic-bezier(.16,.84,.3,1) 1 both}
+
+@media (hover:hover) and (pointer:fine){
+  .dcard,.lrow,.stat{transition:transform 220ms cubic-bezier(.16,.84,.3,1),box-shadow 220ms cubic-bezier(.16,.84,.3,1)}
+  .dcard:hover,.lrow:hover,.stat:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(18,35,58,.10)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .view:not([hidden]){animation:none!important}
+  .m-prep,.m-in{opacity:1!important;transform:none!important;transition:none!important}
+  .btn-primary::after,.hero button::after,.dcard .act button::after{display:none!important}
+  .dcard:hover,.lrow:hover,.stat:hover{transform:none!important;box-shadow:none!important}
+}
