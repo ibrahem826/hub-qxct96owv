@@ -45,6 +45,8 @@ button,input{font-family:inherit}
   background:#fbfcfd;color:var(--text);font-size:14.5px;transition:border-color .16s,box-shadow .16s,background .16s}
 .field input::placeholder{color:#a6aeb9}
 .field input:focus{outline:0;background:#fff;border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
+.remember{display:flex;align-items:center;gap:9px;margin:2px 0 4px;font-size:12.5px;color:#5b6573;cursor:pointer;user-select:none}
+.remember input{width:16px;height:16px;accent-color:#1a2c44;cursor:pointer;flex:0 0 auto}
 .btn-primary{width:100%;height:47px;margin-top:8px;border:0;border-radius:11px;cursor:pointer;
   background:linear-gradient(180deg,var(--ink2),var(--ink));color:#fff;font-size:14.5px;font-weight:700;letter-spacing:.01em;
   display:flex;align-items:center;justify-content:center;gap:9px;
@@ -170,6 +172,7 @@ body.dashing #frame{height:calc(100vh - 178px);min-height:420px}
       <label for="p">كلمة المرور</label>
       <input id="p" type="password" autocomplete="current-password" placeholder="كلمة المرور">
     </div>
+    <label class="remember"><input type="checkbox" id="remember" checked><span>خلّيني مسجّل دخول على الجهاز</span></label>
     <button id="go" class="btn-primary" type="submit">دخول</button>
     <div class="err" id="err" role="alert"></div>
     <div class="gfoot"><span>جلسة آمنة على هذا الجهاز</span><span>v2</span></div>
@@ -222,7 +225,7 @@ body.dashing #frame{height:calc(100vh - 178px);min-height:420px}
 <script src="hub-data.js"></script>
 <script>
 (function(){
-  var STORE="hub_dek_v2", STORE_USER="hub_user_v2";
+  var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   var data=window.__HUB__||null;
   var payload=null, currentUser="";
 
@@ -251,8 +254,27 @@ body.dashing #frame{height:calc(100vh - 178px);min-height:420px}
       return JSON.parse(new TextDecoder().decode(buf));
     });
   }
-  function saveSession(raw){ try{ localStorage.setItem(STORE,b64e(raw)) }catch(e){} }
-  function clearSession(){ try{ localStorage.removeItem(STORE); localStorage.removeItem(STORE_USER) }catch(e){} }
+  function readRec(){
+    try{
+      var s=localStorage.getItem(SKEY)||sessionStorage.getItem(SKEY);
+      if(s) return JSON.parse(s);
+    }catch(e){}
+    try{
+      var d=localStorage.getItem("hub_dek_v2");
+      if(d) return {v:1,u:localStorage.getItem("hub_user_v2")||"",dek:d,exp:0,migrated:true};
+    }catch(e){}
+    return null;
+  }
+  function writeRec(rec,persist){
+    var s=JSON.stringify(rec);
+    try{
+      if(persist){ localStorage.setItem(SKEY,s); sessionStorage.removeItem(SKEY); }
+      else { sessionStorage.setItem(SKEY,s); localStorage.removeItem(SKEY); }
+    }catch(e){}
+  }
+  function clearSession(){
+    try{ localStorage.removeItem(SKEY); sessionStorage.removeItem(SKEY); localStorage.removeItem("hub_dek_v2"); localStorage.removeItem("hub_user_v2"); }catch(e){}
+  }
 
   function show(){ el("gate").hidden=true; el("app").hidden=false }
   function hide(){ el("gate").hidden=false; el("app").hidden=true }
@@ -316,7 +338,6 @@ body.dashing #frame{height:calc(100vh - 178px);min-height:420px}
 
   function unlocked(p,user){
     payload=p; currentUser=user||"";
-    try{ localStorage.setItem(STORE_USER,currentUser) }catch(e){}
     el("who").innerHTML=currentUser? 'مرحبًا <b></b>' : '';
     if(currentUser) el("who").querySelector("b").textContent=currentUser;
     show(); renderStats(); render();
@@ -336,7 +357,8 @@ body.dashing #frame{height:calc(100vh - 178px);min-height:420px}
     }).then(function(res){
       btn.disabled=false; btn.textContent="دخول";
       el("p").value="";
-      saveSession(res.raw);
+      var persist=!el("remember")||el("remember").checked;
+      writeRec({v:1,u:res.u,dek:b64e(res.raw),exp:Date.now()+TTL},persist);
       unlocked(res.p,res.u);
     }).catch(function(){
       btn.disabled=false; btn.textContent="دخول";
@@ -355,12 +377,18 @@ body.dashing #frame{height:calc(100vh - 178px);min-height:420px}
     if(e.key==="Escape" && !el("dashView").hidden && payload) closeDash();
   });
 
-  var saved=null; try{ saved=localStorage.getItem(STORE) }catch(e){}
-  if(saved && data && data.users){
-    dekFrom(b64d(saved)).then(decryptContent).then(function(p){
-      var who=""; try{ who=localStorage.getItem(STORE_USER)||"" }catch(e){}
-      unlocked(p,who);
-    }).catch(function(){ clearSession() });
+  var rec=readRec();
+  if(rec && rec.dek && data && data.users){
+    if(rec.exp && Date.now()>rec.exp){
+      clearSession();
+    }else{
+      dekFrom(b64d(rec.dek)).then(decryptContent).then(function(p){
+        var persist=true;
+        try{ persist=!!localStorage.getItem(SKEY) }catch(e){}
+        writeRec({v:1,u:rec.u||"",dek:rec.dek,exp:Date.now()+TTL},persist);
+        unlocked(p,rec.u||"");
+      }).catch(function(){ clearSession() });
+    }
   }
 })();
 </script>
