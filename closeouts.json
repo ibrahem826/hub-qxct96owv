@@ -1,1 +1,14 @@
-{"updated":"","items":[]}
+{
+  "updated": "2026-12-29",
+  "checked_at": "2026-12-29T20:47:04Z",
+  "source_status": { "Dynadot": "verified", "DropCatch": "not part of this API check" },
+  "items": [
+    {"name":"BarbellPlan.com","source":"Dynadot","price":5.0,"renewal":11.62,"total":16.62,"tier":"Day 3","ends_at":"2026-12-29T21:16:09Z","length":11,"words":2,"has_hyphen":false,"has_number":false,"checked_at":"2026-12-29T20:47:04Z","checkedAt":"2026-12-29","why":"Clear name for strength coaches selling lifting plans, a barbell workout app, or a program library."},
+    {"name":"BundleGrid.com","source":"Dynadot","price":5.0,"renewal":11.62,"total":16.62,"tier":"Day 3","ends_at":"2026-12-29T22:30:00Z","length":10,"words":2,"has_hyphen":false,"has_number":false,"checked_at":"2026-12-29T20:47:04Z","checkedAt":"2026-12-29","why":"Short brand for Shopify bundle apps, e-commerce merchandising software, or a product-bundle catalog."},
+    {"name":"FoodieAds.com","source":"Dynadot","price":15.0,"renewal":11.62,"total":26.62,"tier":"Day 2","ends_at":"2026-12-31T20:43:25Z","length":9,"words":2,"has_hyphen":false,"has_number":false,"checked_at":"2026-12-29T20:47:04Z","checkedAt":"2026-12-29","why":"Easy-to-say name for a restaurant marketing agency, a food creator ad network, or sponsored food listings."},
+    {"name":"MyopiaLab.com","source":"Dynadot","price":15.0,"renewal":11.62,"total":26.62,"tier":"Day 2","ends_at":"2026-12-30T20:47:48Z","length":9,"words":2,"has_hyphen":false,"has_number":false,"checked_at":"2026-12-29T20:47:04Z","checkedAt":"2026-12-29","why":"Descriptive name for an optometry group, a myopia education site, or a vision research project."}
+  ],
+  "currency": "USD",
+  "source_url": "https://www.dynadot.com/market/expired-closeout",
+  "notes": "For Dynadot, price is the listing fee, renewal is mandatory, and total is the two combined. Hide rows at ends_at even if the next check has not run."
+}
