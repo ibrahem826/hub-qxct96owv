@@ -33,8 +33,10 @@ button{transition:transform 120ms cubic-bezier(.16,.84,.3,1),box-shadow 220ms cu
 }
 
 @media (prefers-reduced-motion:reduce){
+  /* softened, not killed: shorter and smaller so there is still visible motion */
   .view:not([hidden]){animation:none!important}
-  .m-prep,.m-in{opacity:1!important;transform:none!important;transition:none!important}
+  .m-prep{opacity:0;transform:translateY(8px) scale(1)}
+  .m-in{opacity:1;transform:none;transition:opacity 200ms var(--m-ease),transform 200ms var(--m-ease)}
   .btn-primary::after,.hero button::after,.dcard .act button::after{display:none!important}
   .dcard:hover,.lrow:hover,.stat:hover{transform:none!important;box-shadow:none!important}
 }
