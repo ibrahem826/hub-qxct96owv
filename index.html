@@ -282,6 +282,21 @@ body.dashing main{padding-bottom:20px}
 #v-reports .tw td:nth-child(5){grid-row:3}
 #v-reports .tw td:nth-child(6){grid-row:4}
 #v-reports .tw td:nth-child(7){grid-row:5}
+#v-companies .tw td:nth-child(9){grid-row:8;justify-content:flex-start}
+#v-companies .tw td:nth-child(9):before{content:none}
+/* ---------- sending status ---------- */
+.stchip{display:inline-flex;align-items:center;gap:6px;height:27px;padding:0 10px;border-radius:9px;
+  border:1px solid var(--line2);background:#fff;color:var(--text);font:inherit;font-size:11.5px;font-weight:600;
+  cursor:pointer;line-height:1;white-space:nowrap}
+.stchip:before{content:"";width:7px;height:7px;border-radius:50%;background:#b9b2a4;flex:0 0 auto}
+.stchip.s1:before{background:#3b6fb0}.stchip.s2:before{background:#8a6a2f}.stchip.s3:before{background:#a9854b}
+.stchip.s4:before{background:#c08a2e}.stchip.s5:before{background:#1f6b45}.stchip.s6:before{background:#8f2626}
+.stchip.s1{border-color:#c9d8ea;background:#f2f6fb}.stchip.s5{border-color:#bfe0cf;background:#f1f9f4}
+.stchip.s6{border-color:#eccccc;background:#fbf3f3}
+.stbar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.stbar .stchip{height:30px}
+.stbar .stchip.on{border-color:var(--gold);background:var(--gold-soft);box-shadow:inset 0 0 0 1px var(--gold)}
+.stn{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:700}
 
 .iconbtn{position:relative;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;
   border:1px solid var(--line2);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer;padding:0;flex:0 0 auto}
@@ -496,6 +511,7 @@ button:active{transform:scale(.97)}
               <svg class="i" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
             </button>
           </div>
+          <div class="stbar" id="coStatus" style="margin:10px 0 0"></div>
           <div class="chips" id="coChips">
             <button class="chip on" data-t="all" type="button">كل الطبقات</button>
             <button class="chip" data-t="Tier 1" type="button">الطبقة 1</button>
@@ -536,6 +552,12 @@ button:active{transform:scale(.97)}
           <div class="kv"><span class="k">تنتهي في</span><span class="v" id="acExp">—</span></div>
           <div class="kv"><span class="k">التشفير</span><span class="v">AES-GCM 256 · PBKDF2</span></div>
           <div class="kv"><span class="k">إصدار الواجهة</span><span class="v ltr" id="acBuild">—</span></div>
+          <div style="display:flex;gap:8px;margin:14px 0 4px;flex-wrap:wrap">
+            <button class="btn-ghost" type="button" id="stExport">تصدير الحالات (JSON)</button>
+            <button class="btn-ghost" type="button" id="stImport">استيراد حالات</button>
+            <input id="stFile" type="file" accept="application/json,.json" hidden>
+          </div>
+          <p class="sub1" style="margin:0 0 12px">الحالات محفوظة على الجهاز ده بس. صدّرها واستوردها على الجهاز التاني لنقلها.</p>
           <button class="danger" type="button" id="logoutAcct">خروج من هذا الجهاز</button>
         </div>
       </section>
@@ -564,7 +586,7 @@ button:active{transform:scale(.97)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-29ch";
+  var APP_BUILD="2026-12-29ci";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -865,11 +887,66 @@ button:active{transform:scale(.97)}
     Object.keys(cos).forEach(function(dom){ var list=cos[dom]||[]; list.forEach(function(c,i){ out.push({dom:dom,c:c,rank:i+1,total:list.length}) }) });
     return out;
   }
+  /* ---------- sending status: localStorage on this device, JSON export/import to move it ---------- */
+  var STKEY="hub_status_v1", stF=-1;
+  var STATUS_LABELS=["لم يُرسل","أُرسل","متابعة 1","متابعة 2","متابعة 3","رد","رفض"];
+  function stAll(){ try{ return JSON.parse(localStorage.getItem(STKEY)||"{}") }catch(e){ return {} } }
+  function stSave(o){ try{ localStorage.setItem(STKEY,JSON.stringify(o)) }catch(e){} }
+  function stOf(dom,name){ var o=stAll(), v=o[dom+"|"+name]; return (v&&typeof v.s==="number")?v.s:0 }
+  function stPut(dom,name,s){ var o=stAll(); o[dom+"|"+name]={s:s,t:Date.now()}; stSave(o);
+    try{ var d=el("frame").contentDocument; if(d&&d.defaultView) d.defaultView.dispatchEvent(new CustomEvent("hubstatus")) }catch(e){}
+    document.dispatchEvent(new CustomEvent("hubstatus")); }
+  window.__hubStatus={get:stOf,put:stPut,all:stAll,labels:STATUS_LABELS};
+  function stChip(dom,name,after){
+    var s=stOf(dom,name), b=document.createElement("button");
+    b.type="button"; b.className="stchip s"+s; b.textContent=STATUS_LABELS[s];
+    b.title="الحالة: اضغط للتغيير";
+    b.onclick=function(ev){ ev.stopPropagation(); stPut(dom,name,(stOf(dom,name)+1)%STATUS_LABELS.length); if(after) after() };
+    return b;
+  }
+  function stCounts(){ var out=[0,0,0,0,0,0,0], all=allCompanies();
+    all.forEach(function(r){ out[stOf(r.dom,r.c.n)]++ }); return {c:out,total:all.length} }
+  function stBar(hostId,after){
+    var host=el(hostId); if(!host) return;
+    var k=stCounts(), html="";
+    for(var i=0;i<STATUS_LABELS.length;i++) html+='<button type="button" class="stchip s'+i+(stF===i?' on':'')+'" data-stf="'+i+'">'+STATUS_LABELS[i]+' <span class="stn">'+k.c[i]+'</span></button>';
+    html+='<button type="button" class="stchip'+(stF===-1?' on':'')+'" data-stf="-1">الكل <span class="stn">'+k.total+'</span></button>';
+    host.innerHTML=html;
+    Array.prototype.forEach.call(host.querySelectorAll("[data-stf]"),function(b){
+      b.onclick=function(){ var v=+b.getAttribute("data-stf"); stF=(stF===v)?-1:v; if(after) after() };
+    });
+  }
+  function stExport(){
+    var data={v:1,exported:new Date().toISOString(),items:stAll()};
+    var blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+    var a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+    a.download="hub-status-"+new Date().toISOString().slice(0,10)+".json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href) },3000);
+  }
+  function stImport(file){
+    var fr=new FileReader();
+    fr.onload=function(){
+      try{
+        var j=JSON.parse(fr.result), items=j.items||j||{}, cur=stAll(), n=0;
+        Object.keys(items).forEach(function(k){
+          var v=items[k]; if(!v||typeof v.s!=="number") return;
+          var c=cur[k];
+          if(!c || !c.t || !v.t || v.t>=c.t){ cur[k]={s:v.s,t:v.t||Date.now()}; n++ }
+        });
+        stSave(cur); renderCompanies(); stBar("coStatus",function(){ renderCompanies() });
+        try{ var d=el("frame").contentDocument; if(d&&d.defaultView) d.defaultView.dispatchEvent(new CustomEvent("hubstatus")) }catch(e){}
+        alert("اتقرأ "+n+" حالة.");
+      }catch(e){ alert("الملف مش JSON صالح.") }
+    };
+    fr.readAsText(file);
+  }
   function renderCompanies(){
     var q=(el("cq").value||"").trim().toLowerCase();
     var rows=allCompanies().filter(function(r){
       var c=r.c;
       if(tierF!=="all" && c.t!==tierF) return false;
+      if(stF>=0 && stOf(r.dom,c.n)!==stF) return false;
       if(!q) return true;
       var s=(c.n+" "+c.dm+" "+c.e+" "+r.dom+" "+(c.st||"")+" "+c.c).toLowerCase();
       return s.indexOf(q)>=0;
@@ -886,8 +963,18 @@ button:active{transform:scale(.97)}
         '<td data-l="موقع الشركة">'+site+'</td>'+
         '<td data-l="صانع القرار">'+esc(c.dm||"—")+(c.r?'<span class="dim"> · '+esc(c.r)+'</span>':'')+'</td>'+
         '<td data-l="الإيميل" class="ltr">'+(ph?'<span class="dim">غير مؤكد</span>':'<span dir="ltr">'+esc(em)+'</span>')+
-          (c.et==="✅"?' <span class="pill ok">منشور</span>':'')+'</td></tr>';
+          (c.et==="✅"?' <span class="pill ok">منشور</span>':'')+'</td>'+
+        '<td data-l="الحالة" class="stcell"></td></tr>';
     }).join("")||'<tr><td colspan="8" class="dim">لا توجد شركة مطابقة.</td></tr>';
+    (function(){
+      Array.prototype.forEach.call(el("coBody").querySelectorAll("tr"),function(tr){
+        var cell=tr.querySelector(".stcell"); if(!cell) return;
+        var co=tr.querySelector(".co"), dm=tr.querySelector('[data-l="الدومين المعروض"]');
+        if(!co) return;
+        cell.appendChild(stChip((dm?dm.textContent:"").trim(), co.textContent.trim(), function(){ renderCompanies() }));
+      });
+      stBar("coStatus",function(){ renderCompanies() });
+    })();
     el("coCount").textContent=rows.length+" شركة من "+allCompanies().length;
     el("coSub").textContent="كل الشركات من كل الدومينات في مكان واحد — "+allCompanies().length+" شركة.";
   }
@@ -1008,6 +1095,13 @@ button:active{transform:scale(.97)}
       try{
         if(!d.__cairo){ d.__cairo=1; var lk=d.createElement("link"); lk.rel="stylesheet"; lk.href="/fonts/cairo.css?v=1"; (d.head||d.documentElement).appendChild(lk) }
       }catch(e){}
+      try{
+        if(!d.__stInject){
+          d.__stInject=1;
+          try{ d.defaultView.__DOM=CUR_DASH }catch(e){}
+          var sj=d.createElement("script"); sj.src="/status-inject.js?v=1"; (d.head||d.documentElement).appendChild(sj);
+        }
+      }catch(e){}
       try{ MOTION.dash() }catch(e){}
       try{ dashCards(d) }catch(e){}
       try{
@@ -1119,6 +1213,9 @@ button:active{transform:scale(.97)}
   });
   el("logout").addEventListener("click",doLogout);
   el("logoutSide").addEventListener("click",doLogout);
+  el("stExport").addEventListener("click",stExport);
+  el("stImport").addEventListener("click",function(){ el("stFile").click() });
+  el("stFile").addEventListener("change",function(e){ var f=e.target.files&&e.target.files[0]; if(f) stImport(f); e.target.value="" });
   el("logoutAcct").addEventListener("click",doLogout);
   el("back").addEventListener("click",closeDash);
 
