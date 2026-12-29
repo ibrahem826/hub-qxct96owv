@@ -701,7 +701,7 @@ button:active{transform:scale(.97)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-29cz";
+  var APP_BUILD="2026-12-30aa";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -1268,6 +1268,8 @@ button:active{transform:scale(.97)}
     }).then(function(j){
       var arr=Array.isArray(j)?j:(j.items||j.domains||j.names||[]);
       CLOSE.updated=j.updated||j.updatedAt||j.checkedAt||"";
+      CLOSE.status=j.status||"";
+      CLOSE.checkedAt=j.checked_at||j.checkedAt||"";
       CLOSE.items=(arr||[]).map(function(x){
         var n=coName(x); if(!n) return null;
         var disp=String(x.name||x.domain||x.d||"").trim();
@@ -1356,8 +1358,12 @@ button:active{transform:scale(.97)}
     var cnt=el("closeCount");
     if(cnt) cnt.innerHTML='عدد الدومينات: '+eligible+(items.length!==eligible?' <span class="muted">· ظاهر دلوقتي: '+items.length+'</span>':'');
     if(!items.length){
-      host.innerHTML='<div class="wcard"><div class="wn">مفيش أسماء كويسة دلوقتي</div><div class="wrow"><span class="k">'+
-        (CLOSE.items.length?"الفلاتر مخفية كل الأسماء — جرّب توسيعها":"ملف /closeouts.json فاضي أو لسه مجاش")+'</span></div></div>';
+      var why = CLOSE.items.length
+        ? "الفلاتر مخفية كل الأسماء — جرّب توسيعها"
+        : (CLOSE.status==="no_qualified_candidates"
+            ? "آخر فحص: "+(CLOSE.checkedAt?String(CLOSE.checkedAt).slice(0,10):"—")+" — مفيش اسم عدّى معيار البيع في الفحص ده"
+            : "ملف /closeouts.json فاضي أو لسه مجاش");
+      host.innerHTML='<div class="wcard"><div class="wn">مفيش اسم مستوفي المعيار دلوقتي</div><div class="wrow"><span class="k">'+why+'</span></div></div>';
       return;
     }
     host.innerHTML=items.map(function(i){
