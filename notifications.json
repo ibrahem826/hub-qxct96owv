@@ -1,0 +1,41 @@
+{
+ "updated": "2026-12-29T09:55:00Z",
+ "items": [
+  {
+   "id": "2026-12-29-build-as",
+   "ts": "2026-12-29T09:55:00Z",
+   "type": "general",
+   "domain": "",
+   "title": "تحديث البوابة: 32 دومين · 223 شركة",
+   "body": "كل الدومينات اتفحصت في السجل (RDAP) وكلها مسجّلة. الأيقونة بقت مفرغة على شفافية، والجرس بقى شغال.",
+   "url": ""
+  },
+  {
+   "id": "2026-12-29-maxlearnings-maxlearn",
+   "ts": "2026-12-29T07:40:00Z",
+   "type": "new_company",
+   "domain": "MaxLearnings.com",
+   "title": "مطابقة Tier 1: MaxLearn على MaxLearnings.com",
+   "body": "MaxLearn (maxlearn.com) منصة microlearning بالـAI للتدريب المؤسسي — الاسم = الدومين بدون لاحقة الجمع. Ask 2,200$ / Floor 1,000$.",
+   "url": "https://maxlearn.com/"
+  },
+  {
+   "id": "2026-12-29-theconnectai-connectai",
+   "ts": "2026-12-29T07:10:00Z",
+   "type": "new_company",
+   "domain": "TheConnectAi.com",
+   "title": "مطابقة Tier 1: ConnectAI على TheConnectAi.com",
+   "body": "ConnectAI (getconnect.ai) تبني وكلاء محادثة بالـAI للبيع والدعم — الاسم هو الدومين بدون «The». Ask 2,400$ / Floor 1,000$.",
+   "url": "https://getconnect.ai/"
+  },
+  {
+   "id": "2026-12-29-nitsai-nits-solutions",
+   "ts": "2026-12-29T06:40:00Z",
+   "type": "new_company",
+   "domain": "NitsAi.com",
+   "title": "أقوى مطابقة: NITS Solutions على NitsAi.com",
+   "body": "Tier 1 — شركة أمريكية (Novi, Michigan) بمنصة AI لعمليات ما بعد البيع في السيارات، ودومينها nits.ai = نفس حروف الدومين المعروض. Ask 4,000$ / Floor 1,800$.",
+   "url": "https://nits.ai/"
+  }
+ ]
+}
