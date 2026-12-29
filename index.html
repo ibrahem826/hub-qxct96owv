@@ -33,6 +33,12 @@ button,input,select{font-family:inherit}
 .ltr{direction:ltr;unicode-bidi:isolate}
 svg.i{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
 
+/* ---------- splash: shown until the session check resolves ---------- */
+.splash{position:fixed;inset:0;z-index:95;display:grid;place-items:center;background:var(--paper)}
+.splash .mark{opacity:.4;animation:splashPulse 1.5s ease-in-out infinite}
+@keyframes splashPulse{0%,100%{opacity:.26}50%{opacity:.62}}
+@media (prefers-reduced-motion:reduce){.splash .mark{animation:none;opacity:.45}}
+
 /* ---------- gate ---------- */
 .gate{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:22px;
   background:radial-gradient(120% 90% at 50% -10%,#1b2f49 0%,#0e1a2b 55%,#0a1421 100%);overflow:auto;z-index:80}
@@ -313,7 +319,9 @@ button:active{transform:scale(.97)}
 <link rel="stylesheet" href="/motion.css?v=1">
 </head><body>
 
-<div class="gate" id="gate">
+<div id="splash" class="splash" role="status" aria-live="polite" aria-label="جارٍ التحقق من الجلسة"><img class="mark" src="/icons/mark-192-v4.png" srcset="/icons/mark-96-v4.png 96w, /icons/mark-192-v4.png 192w" sizes="44px" alt="" width="44" height="44" decoding="async"></div>
+
+<div class="gate" id="gate" hidden>
   <form class="gcard" id="loginForm" autocomplete="on" novalidate>
     <img class="mark" src="/icons/mark-192-v4.png" srcset="/icons/mark-96-v4.png 96w, /icons/mark-192-v4.png 192w" sizes="44px" alt="" width="44" height="44" decoding="async">
     <h1>بوابة الدومينات</h1>
@@ -511,7 +519,7 @@ button:active{transform:scale(.97)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-29bt";
+  var APP_BUILD="2026-12-29bu";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -993,14 +1001,16 @@ button:active{transform:scale(.97)}
     try{ recPersist=!!localStorage.getItem(SKEY) }catch(e){}
     if(el("acBuild")) el("acBuild").textContent=APP_BUILD;
     if(el("buildline")) el("buildline").textContent=APP_BUILD;
-    el("gate").hidden=true; el("app").hidden=false;
+    showSplashOff(); el("gate").hidden=true; el("app").hidden=false;
     renderStats(); render(); renderCompanies(); renderHome(); renderReports(); renderAccount(); nBoot(); applyRoute();
     function pinTop(){ try{ document.body.scrollTop=0; document.documentElement.scrollTop=0; window.scrollTo(0,0) }catch(e){} }
     pinTop();
     setTimeout(pinTop,0); setTimeout(pinTop,120); setTimeout(pinTop,400);
     try{ window.addEventListener("load",function(){ setTimeout(pinTop,30) }); }catch(e){}
   }
-  function hideApp(){ el("gate").hidden=false; el("app").hidden=true }
+  function showSplashOff(){ var sp=el("splash"); if(sp) sp.hidden=true }
+  function showGate(){ showSplashOff(); el("gate").hidden=false; el("app").hidden=true }
+  function hideApp(){ showGate() }
   function doLogout(){ clearSession(); payload=null; closeDash(); hideApp(); el("p").value=""; el("err").textContent=""; el("u").value="" }
 
   el("loginForm").addEventListener("submit",function(ev){
@@ -1161,16 +1171,16 @@ button:active{transform:scale(.97)}
 
   var rec=readRec();
   if(rec && rec.dek && data && data.users){
-    if(rec.exp && Date.now()>rec.exp){ clearSession() }
+    if(rec.exp && Date.now()>rec.exp){ clearSession(); showGate() }
     else{
       dekFrom(b64d(rec.dek)).then(function(k){ DEK=k; return decryptContent(k) }).then(function(p){
         var persist=true; try{ persist=!!localStorage.getItem(SKEY) }catch(e){}
         recExp=Date.now()+TTL; recPersist=persist;
         writeRec({v:1,u:rec.u||"",dek:rec.dek,exp:recExp},persist);
         unlocked(p,rec.u||"");
-      }).catch(function(){ clearSession() });
+      }).catch(function(){ clearSession(); showGate() });
     }
-  }
+  } else { showGate() }
 })();
 </script>
 </body></html>
