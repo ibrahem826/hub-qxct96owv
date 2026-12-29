@@ -1,0 +1,655 @@
+{
+  "generated_at": "2026-12-29T21:57:10+00:00",
+  "checked_at_range_utc": {
+    "from": "2026-12-29T21:45:49+00:00",
+    "to": "2026-12-29T21:50:05+00:00"
+  },
+  "extensions_set": [
+    "com",
+    "net",
+    "org",
+    "io",
+    "ai",
+    "co",
+    "app",
+    "dev",
+    "xyz",
+    "store",
+    "shop",
+    "site",
+    "online",
+    "tech",
+    "info"
+  ],
+  "notes": [
+    "extensions_checked counts extensions that returned a definitive answer (registered or not registered). Extensions listed in extensions_failed_list returned HTTP 429 from the .shop registry (GoDaddy Registry) and are counted neither as registered nor available.",
+    "live_sites counts live websites that use the exact name (case-insensitive; hyphen variants counted as the same name), verified by fetching the page. Excluded: the portfolio's own domains (for-sale landers / Atom listings), parking pages, Cloudflare challenge pages that could not be read, directories, social profiles and articles that merely mention the name.",
+    "related_live_sites lists live sites with a similar but different name; they are not included in live_sites."
+  ],
+  "domains": [
+    {
+      "domain": "StylishBarber.com",
+      "extensions_registered": 1,
+      "extensions_checked": 14,
+      "live_sites": 2,
+      "checked_at": "2026-12-29T21:46:06+00:00",
+      "sources": [
+        "https://rdap.verisign.com/com/v1/domain/stylishbarber.com",
+        "https://rdap.verisign.com/net/v1/domain/stylishbarber.net",
+        "https://rdap.publicinterestregistry.org/rdap/domain/stylishbarber.org",
+        "https://rdap.identitydigital.services/rdap/domain/stylishbarber.io",
+        "https://rdap.identitydigital.services/rdap/domain/stylishbarber.ai",
+        "whois://whois.registry.co/stylishbarber.co",
+        "https://pubapi.registry.google/rdap/domain/stylishbarber.app",
+        "https://pubapi.registry.google/rdap/domain/stylishbarber.dev",
+        "https://rdap.centralnic.com/xyz/domain/stylishbarber.xyz",
+        "https://rdap.radix.host/rdap/domain/stylishbarber.store",
+        "https://rdap.radix.host/rdap/domain/stylishbarber.site",
+        "https://rdap.radix.host/rdap/domain/stylishbarber.online",
+        "https://rdap.radix.host/rdap/domain/stylishbarber.tech",
+        "https://rdap.identitydigital.services/rdap/domain/stylishbarber.info",
+        "https://stylishbarber.se/",
+        "https://www.stylish-barber.com/"
+      ],
+      "extensions_registered_list": [
+        "com"
+      ],
+      "extensions_available_list": [
+        "net",
+        "org",
+        "io",
+        "ai",
+        "co",
+        "app",
+        "dev",
+        "xyz",
+        "store",
+        "site",
+        "online",
+        "tech",
+        "info"
+      ],
+      "extensions_failed_list": [
+        "shop"
+      ],
+      "live_sites_detail": [
+        {
+          "url": "https://stylishbarber.se/",
+          "what": "Stylish Frisörsalong & barberare Kävlinge (Sweden)"
+        },
+        {
+          "url": "https://www.stylish-barber.com/",
+          "what": "Stylish Barber | Book Your Style Appointment Today"
+        }
+      ],
+      "related_live_sites": [
+        {
+          "url": "https://stylishbarbers.com/",
+          "what": "Stylish Cuts Barbershop, Oak Lawn IL (different name: Stylish Barbers)"
+        },
+        {
+          "url": "https://stylishbarbershop.ca/",
+          "what": "Stylish Barber Shop Inc, Kitchener-Waterloo (different name: Stylish Barbershop)"
+        },
+        {
+          "url": "https://torontostylishbarbershop.com/",
+          "what": "Toronto Stylish Barber Shop (different name)"
+        }
+      ],
+      "own_domain_status": "serves a redirect to its own /lander (for-sale lander), not a real site",
+      "method": "RDAP (com/net via Verisign, org via PIR, io/ai/info via Identity Digital, app/dev via Google Registry, xyz via CentralNic, store/site/online/tech via Radix, shop via GoDaddy Registry); .co via registry WHOIS (whois.registry.co, no RDAP). Live sites: DNS + HTTP probe of the 15 extensions plus ~48 extra ccTLDs plus web search results, each page fetched and inspected."
+    },
+    {
+      "domain": "Mexls.com",
+      "extensions_registered": 1,
+      "extensions_checked": 14,
+      "live_sites": 0,
+      "checked_at": "2026-12-29T21:46:24+00:00",
+      "sources": [
+        "https://rdap.verisign.com/com/v1/domain/mexls.com",
+        "https://rdap.verisign.com/net/v1/domain/mexls.net",
+        "https://rdap.publicinterestregistry.org/rdap/domain/mexls.org",
+        "https://rdap.identitydigital.services/rdap/domain/mexls.io",
+        "https://rdap.identitydigital.services/rdap/domain/mexls.ai",
+        "whois://whois.registry.co/mexls.co",
+        "https://pubapi.registry.google/rdap/domain/mexls.app",
+        "https://pubapi.registry.google/rdap/domain/mexls.dev",
+        "https://rdap.centralnic.com/xyz/domain/mexls.xyz",
+        "https://rdap.radix.host/rdap/domain/mexls.store",
+        "https://rdap.radix.host/rdap/domain/mexls.site",
+        "https://rdap.radix.host/rdap/domain/mexls.online",
+        "https://rdap.radix.host/rdap/domain/mexls.tech",
+        "https://rdap.identitydigital.services/rdap/domain/mexls.info"
+      ],
+      "extensions_registered_list": [
+        "com"
+      ],
+      "extensions_available_list": [
+        "net",
+        "org",
+        "io",
+        "ai",
+        "co",
+        "app",
+        "dev",
+        "xyz",
+        "store",
+        "site",
+        "online",
+        "tech",
+        "info"
+      ],
+      "extensions_failed_list": [
+        "shop"
+      ],
+      "live_sites_detail": [],
+      "related_live_sites": [
+        {
+          "url": "https://www.mexl.co.uk/",
+          "what": "MEXL Logistics (name: MEXL, not Mexls)"
+        }
+      ],
+      "own_domain_status": "serves a redirect to its own /lander (for-sale lander), not a real site",
+      "method": "RDAP (com/net via Verisign, org via PIR, io/ai/info via Identity Digital, app/dev via Google Registry, xyz via CentralNic, store/site/online/tech via Radix, shop via GoDaddy Registry); .co via registry WHOIS (whois.registry.co, no RDAP). Live sites: DNS + HTTP probe of the 15 extensions plus ~48 extra ccTLDs plus web search results, each page fetched and inspected."
+    },
+    {
+      "domain": "GoldXBT.com",
+      "extensions_registered": 1,
+      "extensions_checked": 14,
+      "live_sites": 0,
+      "checked_at": "2026-12-29T21:46:41+00:00",
+      "sources": [
+        "https://rdap.verisign.com/com/v1/domain/goldxbt.com",
+        "https://rdap.verisign.com/net/v1/domain/goldxbt.net",
+        "https://rdap.publicinterestregistry.org/rdap/domain/goldxbt.org",
+        "https://rdap.identitydigital.services/rdap/domain/goldxbt.io",
+        "https://rdap.identitydigital.services/rdap/domain/goldxbt.ai",
+        "whois://whois.registry.co/goldxbt.co",
+        "https://pubapi.registry.google/rdap/domain/goldxbt.app",
+        "https://pubapi.registry.google/rdap/domain/goldxbt.dev",
+        "https://rdap.centralnic.com/xyz/domain/goldxbt.xyz",
+        "https://rdap.radix.host/rdap/domain/goldxbt.store",
+        "https://rdap.radix.host/rdap/domain/goldxbt.site",
+        "https://rdap.radix.host/rdap/domain/goldxbt.online",
+        "https://rdap.radix.host/rdap/domain/goldxbt.tech",
+        "https://rdap.identitydigital.services/rdap/domain/goldxbt.info"
+      ],
+      "extensions_registered_list": [
+        "com"
+      ],
+      "extensions_available_list": [
+        "net",
+        "org",
+        "io",
+        "ai",
+        "co",
+        "app",
+        "dev",
+        "xyz",
+        "store",
+        "site",
+        "online",
+        "tech",
+        "info"
+      ],
+      "extensions_failed_list": [
+        "shop"
+      ],
+      "live_sites_detail": [],
+      "related_live_sites": [
+        {
+          "url": "https://goldxbot.store/",
+          "what": "GoldXBot trading robots (name: GoldXBot)"
+        },
+        {
+          "url": "https://goldonbase.xyz/",
+          "what": "BaseGold / goldonbase.xyz (mentions a GoldXBT agent)"
+        }
+      ],
+      "own_domain_status": "serves a redirect to its own /lander (for-sale lander), not a real site",
+      "method": "RDAP (com/net via Verisign, org via PIR, io/ai/info via Identity Digital, app/dev via Google Registry, xyz via CentralNic, store/site/online/tech via Radix, shop via GoDaddy Registry); .co via registry WHOIS (whois.registry.co, no RDAP). Live sites: DNS + HTTP probe of the 15 extensions plus ~48 extra ccTLDs plus web search results, each page fetched and inspected."
+    },
+    {
+      "domain": "Onixn.com",
+      "extensions_registered": 1,
+      "extensions_checked": 14,
+      "live_sites": 0,
+      "checked_at": "2026-12-29T21:46:59+00:00",
+      "sources": [
+        "https://rdap.verisign.com/com/v1/domain/onixn.com",
+        "https://rdap.verisign.com/net/v1/domain/onixn.net",
+        "https://rdap.publicinterestregistry.org/rdap/domain/onixn.org",
+        "https://rdap.identitydigital.services/rdap/domain/onixn.io",
+        "https://rdap.identitydigital.services/rdap/domain/onixn.ai",
+        "whois://whois.registry.co/onixn.co",
+        "https://pubapi.registry.google/rdap/domain/onixn.app",
+        "https://pubapi.registry.google/rdap/domain/onixn.dev",
+        "https://rdap.centralnic.com/xyz/domain/onixn.xyz",
+        "https://rdap.radix.host/rdap/domain/onixn.store",
+        "https://rdap.radix.host/rdap/domain/onixn.site",
+        "https://rdap.radix.host/rdap/domain/onixn.online",
+        "https://rdap.radix.host/rdap/domain/onixn.tech",
+        "https://rdap.identitydigital.services/rdap/domain/onixn.info"
+      ],
+      "extensions_registered_list": [
+        "com"
+      ],
+      "extensions_available_list": [
+        "net",
+        "org",
+        "io",
+        "ai",
+        "co",
+        "app",
+        "dev",
+        "xyz",
+        "store",
+        "site",
+        "online",
+        "tech",
+        "info"
+      ],
+      "extensions_failed_list": [
+        "shop"
+      ],
+      "live_sites_detail": [],
+      "related_live_sites": [
+        {
+          "url": "https://onix.life/",
+          "what": "Onix health AI (name: Onix)"
+        }
+      ],
+      "own_domain_status": "serves a redirect to its own /lander (for-sale lander), not a real site",
+      "method": "RDAP (com/net via Verisign, org via PIR, io/ai/info via Identity Digital, app/dev via Google Registry, xyz via CentralNic, store/site/online/tech via Radix, shop via GoDaddy Registry); .co via registry WHOIS (whois.registry.co, no RDAP). Live sites: DNS + HTTP probe of the 15 extensions plus ~48 extra ccTLDs plus web search results, each page fetched and inspected."
+    },
+    {
+      "domain": "OrimX.com",
+      "extensions_registered": 1,
+      "extensions_checked": 14,
+      "live_sites": 0,
+      "checked_at": "2026-12-29T21:47:24+00:00",
+      "sources": [
+        "https://rdap.verisign.com/com/v1/domain/orimx.com",
+        "https://rdap.verisign.com/net/v1/domain/orimx.net",
+        "https://rdap.publicinterestregistry.org/rdap/domain/orimx.org",
+        "https://rdap.identitydigital.services/rdap/domain/orimx.io",
+        "https://rdap.identitydigital.services/rdap/domain/orimx.ai",
+        "whois://whois.registry.co/orimx.co",
+        "https://pubapi.registry.google/rdap/domain/orimx.app",
+        "https://pubapi.registry.google/rdap/domain/orimx.dev",
+        "https://rdap.centralnic.com/xyz/domain/orimx.xyz",
+        "https://rdap.radix.host/rdap/domain/orimx.store",
+        "https://rdap.radix.host/rdap/domain/orimx.site",
+        "https://rdap.radix.host/rdap/domain/orimx.online",
+        "https://rdap.radix.host/rdap/domain/orimx.tech",
+        "https://rdap.identitydigital.services/rdap/domain/orimx.info"
+      ],
+      "extensions_registered_list": [
+        "com"
+      ],
+      "extensions_available_list": [
+        "net",
+        "org",
+        "io",
+        "ai",
+        "co",
+        "app",
+        "dev",
+        "xyz",
+        "store",
+        "site",
+        "online",
+        "tech",
+        "info"
+      ],
+      "extensions_failed_list": [
+        "shop"
+      ],
+      "live_sites_detail": [],
+      "related_live_sites": [
+        {
+          "url": "https://orimex.app/",
+          "what": "Orimex AI (name: Orimex)"
+        }
+      ],
+      "own_domain_status": "serves a redirect to its own /lander (for-sale lander), not a real site",
+      "method": "RDAP (com/net via Verisign, org via PIR, io/ai/info via Identity Digital, app/dev via Google Registry, xyz via CentralNic, store/site/online/tech via Radix, shop via GoDaddy Registry); .co via registry WHOIS (whois.registry.co, no RDAP). Live sites: DNS + HTTP probe of the 15 extensions plus ~48 extra ccTLDs plus web search results, each page fetched and inspected."
+    },
+    {
+      "domain": "NitsAi.com",
+      "extensions_registered": 1,
+      "extensions_checked": 15,
+      "live_sites": 0,
+      "checked_at": "2026-12-29T21:47:32+00:00",
+      "sources": [
+        "https://rdap.verisign.com/com/v1/domain/nitsai.com",
+        "https://rdap.verisign.com/net/v1/domain/nitsai.net",
+        "https://rdap.publicinterestregistry.org/rdap/domain/nitsai.org",
+        "https://rdap.identitydigital.services/rdap/domain/nitsai.io",
+        "https://rdap.identitydigital.services/rdap/domain/nitsai.ai",
+        "whois://whois.registry.co/nitsai.co",
+        "https://pubapi.registry.google/rdap/domain/nitsai.app",
+        "https://pubapi.registry.google/rdap/domain/nitsai.dev",
+        "https://rdap.centralnic.com/xyz/domain/nitsai.xyz",
+        "https://rdap.radix.host/rdap/domain/nitsai.store",
+        "https://rdap.gmoregistry.net/rdap/domain/nitsai.shop",
+        "https://rdap.radix.host/rdap/domain/nitsai.site",
+        "https://rdap.radix.host/rdap/domain/nitsai.online",
+        "https://rdap.radix.host/rdap/domain/nitsai.tech",
+        "https://rdap.identitydigital.services/rdap/domain/nitsai.info"
+      ],
+      "extensions_registered_list": [
+        "com"
+      ],
+      "extensions_available_list": [
+        "net",
+        "org",
+        "io",
+        "ai",
+        "co",
+        "app",
+        "dev",
+        "xyz",
+        "store",
+        "shop",
+        "site",
+        "online",
+        "tech",
+        "info"
+      ],
+      "extensions_failed_list": [],
+      "live_sites_detail": [],
+      "related_live_sites": [
+        {
+          "url": "https://nits.ai/",
+          "what": "NITS Solutions (name: NITS)"
+        }
+      ],
+      "own_domain_status": "serves a redirect to its own /lander (for-sale lander), not a real site",
+      "method": "RDAP (com/net via Verisign, org via PIR, io/ai/info via Identity Digital, app/dev via Google Registry, xyz via CentralNic, store/site/online/tech via Radix, shop via GoDaddy Registry); .co via registry WHOIS (whois.registry.co, no RDAP). Live sites: DNS + HTTP probe of the 15 extensions plus ~48 extra ccTLDs plus web search results, each page fetched and inspected."
+    },
+    {
+      "domain": "HaloxAi.com",
+      "extensions_registered": 1,
+      "extensions_checked": 14,
+      "live_sites": 0,
+      "checked_at": "2026-12-29T21:47:49+00:00",
+      "sources": [
+        "https://rdap.verisign.com/com/v1/domain/haloxai.com",
+        "https://rdap.verisign.com/net/v1/domain/haloxai.net",
+        "https://rdap.publicinterestregistry.org/rdap/domain/haloxai.org",
+        "https://rdap.identitydigital.services/rdap/domain/haloxai.io",
+        "https://rdap.identitydigital.services/rdap/domain/haloxai.ai",
+        "whois://whois.registry.co/haloxai.co",
+        "https://pubapi.registry.google/rdap/domain/haloxai.app",
+        "https://pubapi.registry.google/rdap/domain/haloxai.dev",
+        "https://rdap.centralnic.com/xyz/domain/haloxai.xyz",
+        "https://rdap.radix.host/rdap/domain/haloxai.store",
+        "https://rdap.radix.host/rdap/domain/haloxai.site",
+        "https://rdap.radix.host/rdap/domain/haloxai.online",
+        "https://rdap.radix.host/rdap/domain/haloxai.tech",
+        "https://rdap.identitydigital.services/rdap/domain/haloxai.info"
+      ],
+      "extensions_registered_list": [
+        "com"
+      ],
+      "extensions_available_list": [
+        "net",
+        "org",
+        "io",
+        "ai",
+        "co",
+        "app",
+        "dev",
+        "xyz",
+        "store",
+        "site",
+        "online",
+        "tech",
+        "info"
+      ],
+      "extensions_failed_list": [
+        "shop"
+      ],
+      "live_sites_detail": [],
+      "related_live_sites": [
+        {
+          "url": "https://haloxlabs.ai/en",
+          "what": "HaloX SEO/GEO platform (name: HaloX)"
+        }
+      ],
+      "own_domain_status": "redirects to atom.com/name/HaloxAI listing",
+      "method": "RDAP (com/net via Verisign, org via PIR, io/ai/info via Identity Digital, app/dev via Google Registry, xyz via CentralNic, store/site/online/tech via Radix, shop via GoDaddy Registry); .co via registry WHOIS (whois.registry.co, no RDAP). Live sites: DNS + HTTP probe of the 15 extensions plus ~48 extra ccTLDs plus web search results, each page fetched and inspected."
+    },
+    {
+      "domain": "Loozio.com",
+      "extensions_registered": 1,
+      "extensions_checked": 14,
+      "live_sites": 0,
+      "checked_at": "2026-12-29T21:48:07+00:00",
+      "sources": [
+        "https://rdap.verisign.com/com/v1/domain/loozio.com",
+        "https://rdap.verisign.com/net/v1/domain/loozio.net",
+        "https://rdap.publicinterestregistry.org/rdap/domain/loozio.org",
+        "https://rdap.identitydigital.services/rdap/domain/loozio.io",
+        "https://rdap.identitydigital.services/rdap/domain/loozio.ai",
+        "whois://whois.registry.co/loozio.co",
+        "https://pubapi.registry.google/rdap/domain/loozio.app",
+        "https://pubapi.registry.google/rdap/domain/loozio.dev",
+        "https://rdap.centralnic.com/xyz/domain/loozio.xyz",
+        "https://rdap.radix.host/rdap/domain/loozio.store",
+        "https://rdap.radix.host/rdap/domain/loozio.site",
+        "https://rdap.radix.host/rdap/domain/loozio.online",
+        "https://rdap.radix.host/rdap/domain/loozio.tech",
+        "https://rdap.identitydigital.services/rdap/domain/loozio.info"
+      ],
+      "extensions_registered_list": [
+        "com"
+      ],
+      "extensions_available_list": [
+        "net",
+        "org",
+        "io",
+        "ai",
+        "co",
+        "app",
+        "dev",
+        "xyz",
+        "store",
+        "site",
+        "online",
+        "tech",
+        "info"
+      ],
+      "extensions_failed_list": [
+        "shop"
+      ],
+      "live_sites_detail": [],
+      "related_live_sites": [
+        {
+          "url": "https://louzio.com/",
+          "what": "Louzio store, Algeria (name: Louzio)"
+        }
+      ],
+      "own_domain_status": "redirects to atom.com/name/Loozio listing",
+      "method": "RDAP (com/net via Verisign, org via PIR, io/ai/info via Identity Digital, app/dev via Google Registry, xyz via CentralNic, store/site/online/tech via Radix, shop via GoDaddy Registry); .co via registry WHOIS (whois.registry.co, no RDAP). Live sites: DNS + HTTP probe of the 15 extensions plus ~48 extra ccTLDs plus web search results, each page fetched and inspected."
+    },
+    {
+      "domain": "Driora.com",
+      "extensions_registered": 4,
+      "extensions_checked": 14,
+      "live_sites": 2,
+      "checked_at": "2026-12-29T21:49:30+00:00",
+      "sources": [
+        "https://rdap.verisign.com/com/v1/domain/driora.com",
+        "https://rdap.verisign.com/net/v1/domain/driora.net",
+        "https://rdap.publicinterestregistry.org/rdap/domain/driora.org",
+        "https://rdap.identitydigital.services/rdap/domain/driora.io",
+        "https://rdap.identitydigital.services/rdap/domain/driora.ai",
+        "whois://whois.registry.co/driora.co",
+        "https://pubapi.registry.google/rdap/domain/driora.app",
+        "https://pubapi.registry.google/rdap/domain/driora.dev",
+        "https://rdap.centralnic.com/xyz/domain/driora.xyz",
+        "https://rdap.radix.host/rdap/domain/driora.store",
+        "https://rdap.radix.host/rdap/domain/driora.site",
+        "https://rdap.radix.host/rdap/domain/driora.online",
+        "https://rdap.radix.host/rdap/domain/driora.tech",
+        "https://rdap.identitydigital.services/rdap/domain/driora.info",
+        "https://driora.app/",
+        "https://drioracareers.com/"
+      ],
+      "extensions_registered_list": [
+        "com",
+        "co",
+        "app",
+        "tech"
+      ],
+      "extensions_available_list": [
+        "net",
+        "org",
+        "io",
+        "ai",
+        "dev",
+        "xyz",
+        "store",
+        "site",
+        "online",
+        "info"
+      ],
+      "extensions_failed_list": [
+        "shop"
+      ],
+      "live_sites_detail": [
+        {
+          "url": "https://driora.app/",
+          "what": "Driora - Make English feel like yours"
+        },
+        {
+          "url": "https://drioracareers.com/",
+          "what": "Driora: Navigate Your Career with Clarity"
+        }
+      ],
+      "related_live_sites": [],
+      "own_domain_status": "redirects to atom.com/name/Driora listing",
+      "method": "RDAP (com/net via Verisign, org via PIR, io/ai/info via Identity Digital, app/dev via Google Registry, xyz via CentralNic, store/site/online/tech via Radix, shop via GoDaddy Registry); .co via registry WHOIS (whois.registry.co, no RDAP). Live sites: DNS + HTTP probe of the 15 extensions plus ~48 extra ccTLDs plus web search results, each page fetched and inspected."
+    },
+    {
+      "domain": "InnFX.com",
+      "extensions_registered": 1,
+      "extensions_checked": 14,
+      "live_sites": 0,
+      "checked_at": "2026-12-29T21:49:47+00:00",
+      "sources": [
+        "https://rdap.verisign.com/com/v1/domain/innfx.com",
+        "https://rdap.verisign.com/net/v1/domain/innfx.net",
+        "https://rdap.publicinterestregistry.org/rdap/domain/innfx.org",
+        "https://rdap.identitydigital.services/rdap/domain/innfx.io",
+        "https://rdap.identitydigital.services/rdap/domain/innfx.ai",
+        "whois://whois.registry.co/innfx.co",
+        "https://pubapi.registry.google/rdap/domain/innfx.app",
+        "https://pubapi.registry.google/rdap/domain/innfx.dev",
+        "https://rdap.centralnic.com/xyz/domain/innfx.xyz",
+        "https://rdap.radix.host/rdap/domain/innfx.store",
+        "https://rdap.radix.host/rdap/domain/innfx.site",
+        "https://rdap.radix.host/rdap/domain/innfx.online",
+        "https://rdap.radix.host/rdap/domain/innfx.tech",
+        "https://rdap.identitydigital.services/rdap/domain/innfx.info"
+      ],
+      "extensions_registered_list": [
+        "com"
+      ],
+      "extensions_available_list": [
+        "net",
+        "org",
+        "io",
+        "ai",
+        "co",
+        "app",
+        "dev",
+        "xyz",
+        "store",
+        "site",
+        "online",
+        "tech",
+        "info"
+      ],
+      "extensions_failed_list": [
+        "shop"
+      ],
+      "live_sites_detail": [],
+      "related_live_sites": [
+        {
+          "url": "https://infinifx.io/",
+          "what": "InfiniFX payments"
+        },
+        {
+          "url": "https://innofx.ca/en",
+          "what": "innoFX"
+        },
+        {
+          "url": "https://innflux.xyz/",
+          "what": "Innflux"
+        },
+        {
+          "url": "https://innfinn.com/",
+          "what": "Innfin"
+        }
+      ],
+      "own_domain_status": "redirects to atom.com/name/InnFX listing",
+      "method": "RDAP (com/net via Verisign, org via PIR, io/ai/info via Identity Digital, app/dev via Google Registry, xyz via CentralNic, store/site/online/tech via Radix, shop via GoDaddy Registry); .co via registry WHOIS (whois.registry.co, no RDAP). Live sites: DNS + HTTP probe of the 15 extensions plus ~48 extra ccTLDs plus web search results, each page fetched and inspected."
+    },
+    {
+      "domain": "AsTranslator.com",
+      "extensions_registered": 1,
+      "extensions_checked": 14,
+      "live_sites": 0,
+      "checked_at": "2026-12-29T21:50:05+00:00",
+      "sources": [
+        "https://rdap.verisign.com/com/v1/domain/astranslator.com",
+        "https://rdap.verisign.com/net/v1/domain/astranslator.net",
+        "https://rdap.publicinterestregistry.org/rdap/domain/astranslator.org",
+        "https://rdap.identitydigital.services/rdap/domain/astranslator.io",
+        "https://rdap.identitydigital.services/rdap/domain/astranslator.ai",
+        "whois://whois.registry.co/astranslator.co",
+        "https://pubapi.registry.google/rdap/domain/astranslator.app",
+        "https://pubapi.registry.google/rdap/domain/astranslator.dev",
+        "https://rdap.centralnic.com/xyz/domain/astranslator.xyz",
+        "https://rdap.radix.host/rdap/domain/astranslator.store",
+        "https://rdap.radix.host/rdap/domain/astranslator.site",
+        "https://rdap.radix.host/rdap/domain/astranslator.online",
+        "https://rdap.radix.host/rdap/domain/astranslator.tech",
+        "https://rdap.identitydigital.services/rdap/domain/astranslator.info"
+      ],
+      "extensions_registered_list": [
+        "com"
+      ],
+      "extensions_available_list": [
+        "net",
+        "org",
+        "io",
+        "ai",
+        "co",
+        "app",
+        "dev",
+        "xyz",
+        "store",
+        "site",
+        "online",
+        "tech",
+        "info"
+      ],
+      "extensions_failed_list": [
+        "shop"
+      ],
+      "live_sites_detail": [],
+      "related_live_sites": [
+        {
+          "url": "https://anythingtranslate.com/",
+          "what": "AnythingTranslate (different name)"
+        }
+      ],
+      "own_domain_status": "serves a redirect to its own /lander (for-sale lander), not a real site",
+      "method": "RDAP (com/net via Verisign, org via PIR, io/ai/info via Identity Digital, app/dev via Google Registry, xyz via CentralNic, store/site/online/tech via Radix, shop via GoDaddy Registry); .co via registry WHOIS (whois.registry.co, no RDAP). Live sites: DNS + HTTP probe of the 15 extensions plus ~48 extra ccTLDs plus web search results, each page fetched and inspected."
+    }
+  ]
+}
