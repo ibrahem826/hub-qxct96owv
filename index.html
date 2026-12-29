@@ -319,6 +319,16 @@ body.dashing main{padding-bottom:20px}
   font-size:12px;color:var(--text);padding:0 8px;display:inline-flex;align-items:center;gap:6px}
 .cobar label input{accent-color:var(--gold)}
 .cobar select{cursor:pointer}
+.cocount{font-size:12.5px;font-weight:700;color:var(--ink);margin:0 0 10px}
+.cocount .muted{font-weight:600}
+#closeList .cl{padding:11px 14px}
+#closeList .cl.on{padding:14px 15px}
+.clhead{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;user-select:none}
+.clhead .wn{font-size:16px;font-weight:800;color:var(--ink);letter-spacing:-.2px;line-height:1.3;word-break:break-word}
+.clhead .chev{color:var(--muted);font-size:12px;transition:transform .18s ease}
+.cl.on .clhead .chev{transform:rotate(180deg)}
+.clbody{display:none;margin-top:10px}
+.cl.on .clbody{display:block}
 /* ---------- domain strength / listing / share page ---------- */
 .meta2{display:grid;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
 .meta2 .m2{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px}
@@ -619,6 +629,7 @@ button:active{transform:scale(.97)}
         <h3 class="sec">الكلوز أوت</h3>
         <p class="sub1" style="margin:0 0 8px">أسماء الكلوز أوت اللي بتراقبها الأداة — الملف بيتقرأ من <span class="ltr">/closeouts.json</span>، فأي تحديث فيه بيظهر هنا من غير تعديل كود.</p>
         <div class="cobar" id="coBar"></div>
+        <div class="cocount" id="closeCount"></div>
         <div class="wgrid" id="closeList"></div>
       </section>
 
@@ -690,7 +701,7 @@ button:active{transform:scale(.97)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-29cy";
+  var APP_BUILD="2026-12-29cz";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -1339,6 +1350,11 @@ button:active{transform:scale(.97)}
       if(f.sort==="len") return coLen(a.n)-coLen(b.n);
       return coLen(b.n)-coLen(a.n);
     });
+    var eligible=CLOSE.items.filter(function(i){
+      return !(i.ends && new Date(i.ends).getTime() && new Date(i.ends).getTime()<now);
+    }).length;
+    var cnt=el("closeCount");
+    if(cnt) cnt.innerHTML='عدد الدومينات: '+eligible+(items.length!==eligible?' <span class="muted">· ظاهر دلوقتي: '+items.length+'</span>':'');
     if(!items.length){
       host.innerHTML='<div class="wcard"><div class="wn">مفيش أسماء كويسة دلوقتي</div><div class="wrow"><span class="k">'+
         (CLOSE.items.length?"الفلاتر مخفية كل الأسماء — جرّب توسيعها":"ملف /closeouts.json فاضي أو لسه مجاش")+'</span></div></div>';
@@ -1349,8 +1365,9 @@ button:active{transform:scale(.97)}
       if(i.ends){ var ms=new Date(i.ends).getTime()-now;
         if(ms>0){ var hh=Math.floor(ms/36e5), mm=Math.floor((ms%36e5)/6e4);
           left=(hh>24? (Math.floor(hh/24)+" يوم") : (hh? hh+" ساعة " : "")+mm+" دقيقة") } }
-      return '<div class="wcard"><div class="wh"><span class="wn ltr">'+esc(i.disp||i.n)+'</span>'+
-        '<span class="stage '+(i.price==null?"":"g")+'">'+(i.price==null?"سعر غير متاح":num(i.price)+"$")+'</span>'+
+      return '<div class="wcard cl"><div class="clhead"><span class="wn ltr">'+esc(i.disp||i.n)+'</span><span class="chev">▾</span></div>'+
+        '<div class="clbody">'+
+        '<div class="wh" style="margin-bottom:2px"><span class="stage '+(i.price==null?"":"g")+'">'+(i.price==null?"سعر غير متاح":num(i.price)+"$")+'</span>'+
         (i.tier?'<span class="stage a">'+esc(i.tier)+'</span>':'')+'</div>'+
         (i.price==null?"":'<div class="wrow"><span class="k">السعر الكلي (رسوم + تجديد)</span><span>'+num(i.price)+'$'+
           (i.renewal!=null?' <span class="muted" style="font-size:11px">(تجديد '+num(i.renewal)+'$)</span>':'')+'</span></div>')+
@@ -1370,7 +1387,8 @@ button:active{transform:scale(.97)}
               (b.why?'<div class="muted" style="font-size:11.5px">'+esc(b.why)+'</div>':'')+'</div>';
           }).join("")+'</div></div>':'')+
         (i.note?'<div class="wrow" style="display:block"><span class="k">ملاحظة السوق</span><div class="muted" style="margin-top:2px;font-size:11.5px">'+esc(i.note)+'</div></div>':'')+
-        '<div class="wrow"><span class="k">آخر فحص</span><span>'+(i.checked?esc(String(i.checked).slice(0,10)):"—")+'</span></div></div>';
+        '<div class="wrow"><span class="k">آخر فحص</span><span>'+(i.checked?esc(String(i.checked).slice(0,10)):"—")+'</span></div>'+
+        '</div></div>';
     }).join("");
   }
 
@@ -1689,6 +1707,8 @@ button:active{transform:scale(.97)}
   document.addEventListener("click",function(e){
     var g=e.target.closest("[data-go]"); if(g){ go(g.getAttribute("data-go")); return }
     var o=e.target.closest("[data-open]"); if(o){ openDash(o.getAttribute("data-open")); return }
+    var cl=e.target.closest("#closeList .clhead");
+    if(cl){ cl.parentNode.classList.toggle("on"); return }
     var pg=e.target.closest("[data-page]");
     if(pg){ location.hash="#/p/"+encodeURIComponent(pg.getAttribute("data-page")); return }
     var c=e.target.closest("#chips .chip");
