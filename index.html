@@ -274,6 +274,9 @@ body.dashing main{padding-bottom:20px}
 .nbtn:hover{background:#1c3450}
 .nhint{font-size:10.5px;color:var(--muted);line-height:1.5}
 
+/* keep the page width identical when scroll is locked (no 15px reflow jump) */
+html{scrollbar-gutter:stable}
+body{scrollbar-gutter:stable}
 /* ===== motion system: one set of tokens, every element's motion serves its job ===== */
 :root{--m-fast:120ms;--m-mid:220ms;--m-slow:700ms;--m-ease:cubic-bezier(.22,.61,.36,1);--m-gap:45ms;--m-rise:10px}
 @keyframes m-pagein{from{opacity:.35}to{opacity:1}}
@@ -493,7 +496,7 @@ button:active{transform:scale(.97)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-29bj";
+  var APP_BUILD="2026-12-29bk";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -867,6 +870,10 @@ button:active{transform:scale(.97)}
         }
       }catch(e){}
     }
+    try{
+      var ov=d.getElementById("ov");
+      if(ov && ov.className && /\b(open|closing)\b/.test(ov.className)) return;
+    }catch(e){}
     h=Math.max(d.body.scrollHeight||0, d.documentElement.scrollHeight||0);
     if(h>40) f.style.height=h+"px";
   }
