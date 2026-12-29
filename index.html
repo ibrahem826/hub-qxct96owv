@@ -70,6 +70,9 @@ img.mark{background:none;border:0;padding:0;object-fit:contain;object-position:c
 .topbar{position:sticky;top:0;z-index:20;background:rgba(250,247,241,.92);backdrop-filter:saturate(150%) blur(10px);border-bottom:1px solid var(--line)}
 .tbwrap{max-width:1080px;margin:0 auto;padding:0 18px;min-height:64px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
 .brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand[data-go]{cursor:pointer;border-radius:12px;transition:opacity .15s ease}
+.brand[data-go]:hover{opacity:.78}
+.brand[data-go]:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .topbar .brand{flex:1 1 auto}
 .brand>div:last-child{min-width:0;overflow:hidden}
 .brand .mark{width:40px;height:40px;border-radius:0;font-size:10.5px;letter-spacing:.12em}
@@ -285,7 +288,7 @@ body.dashing main{padding-bottom:20px}
 
 <div id="app" hidden class="shell">
   <aside class="side">
-    <div class="brand" style="padding:0 6px 18px">
+    <div class="brand" data-go="home" role="link" tabindex="0" title="الصفحة الرئيسية" style="padding:0 6px 18px;cursor:pointer">
       <img class="mark" src="/icons/mark-192-v4.png" srcset="/icons/mark-96-v4.png 96w, /icons/mark-192-v4.png 192w" sizes="44px" alt="" width="44" height="44" decoding="async">
       <div><div class="t">بوابة الدومينات</div><div class="s">لوحة مبيعات الدومينات</div></div>
       <button id="bellS" class="iconbtn" type="button" aria-label="التنبيهات" aria-haspopup="dialog" aria-expanded="false">
@@ -303,7 +306,7 @@ body.dashing main{padding-bottom:20px}
   <div class="main">
     <header class="topbar">
       <div class="tbwrap">
-        <div class="brand">
+        <div class="brand" data-go="home" role="link" tabindex="0" title="الصفحة الرئيسية">
           <img class="mark" src="/icons/mark-192-v4.png" srcset="/icons/mark-96-v4.png 96w, /icons/mark-192-v4.png 192w" sizes="44px" alt="" width="44" height="44" decoding="async">
           <div><div class="t">بوابة الدومينات</div><div class="s">لوحة مبيعات الدومينات</div></div>
         </div>
@@ -467,12 +470,12 @@ body.dashing main{padding-bottom:20px}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-29az";
+  var APP_BUILD="2026-12-29ba";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{
     fetch("build.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
       if(j&&j.build&&j.build!==APP_BUILD&&location.search.indexOf("b="+j.build)<0){
-        location.replace(location.pathname+"?b="+encodeURIComponent(j.build));
+        location.replace(location.pathname+"?b="+encodeURIComponent(j.build)+location.hash);
       }
     }).catch(function(){});
   }catch(e){}
@@ -530,12 +533,22 @@ body.dashing main{padding-bottom:20px}
       return '<button class="chip'+(view===n[0]?" on":"")+'" data-go="'+n[0]+'" type="button" style="justify-content:flex-start;width:100%;height:40px">'+n[2]+'<span>'+n[1]+'</span></button>';
     }).join("");
   }
+  function setRoute(h){ try{ if(location.hash!==h) history.replaceState(null,"",h) }catch(e){ location.hash=h } }
   function go(v){
     view=v;
     ["home","domains","companies","reports","account","dash"].forEach(function(k){ el("v-"+k).hidden=(k!==v) });
     if(v!=="dash") document.body.classList.remove("dashing");
     el("tabbar").innerHTML=navHTML(); el("sidenav").innerHTML=sideHTML();
     window.scrollTo({top:0,behavior:"instant"});
+    if(v!=="dash") setRoute("#/"+v);
+  }
+  function applyRoute(){
+    var h=location.hash||"";
+    var m=h.match(/^#\/d\/(.+)$/);
+    if(m){ try{ openDash(decodeURIComponent(m[1])); return }catch(e){} }
+    var v=(h.match(/^#\/([a-z]+)$/)||[])[1];
+    if(v && ["home","domains","companies","reports","account"].indexOf(v)>=0){ go(v); return }
+    go("domains");
   }
 
   function totals(){
@@ -733,6 +746,7 @@ body.dashing main{padding-bottom:20px}
     el("dmeta").textContent=(n? n+" شركة":"")+(upd? (n?" · ":"")+"آخر تحديث "+upd : "");
     document.body.classList.add("dashing");
     go("dash");
+    setRoute("#/d/"+encodeURIComponent(name));
     var idx=chunkFor(d.d);
     el("frame").onload=fitDash;
     if(idx==null){ el("frame").srcdoc=(payload.dash&&payload.dash[d.d])||""; fitDash(); return }
@@ -741,12 +755,12 @@ body.dashing main{padding-bottom:20px}
       el("frame").srcdoc='<div style="font:14px system-ui;padding:28px;color:#8f2626">تعذّر تحميل الداش بورد — تحقق من الاتصال وأعد المحاولة.</div>';
     });
   }
-  function closeDash(){ document.body.classList.remove("dashing"); el("frame").srcdoc=""; go("domains") }
+  function closeDash(){ document.body.classList.remove("dashing"); el("frame").srcdoc=""; go("domains"); setRoute("#/domains") }
 
   function unlocked(p,user){
     payload=p; currentUser=user||"";
     if(payload.build && payload.build!==APP_BUILD && location.search.indexOf("b="+payload.build)<0){
-      location.replace(location.pathname+"?b="+encodeURIComponent(payload.build));
+      location.replace(location.pathname+"?b="+encodeURIComponent(payload.build)+location.hash);
       return;
     }
     (payload.domains||[]).forEach(function(d){ d.n=parseInt(String(d.n==null?0:d.n).replace(/[^\d]/g,''),10)||0 });
@@ -756,7 +770,7 @@ body.dashing main{padding-bottom:20px}
     if(el("acBuild")) el("acBuild").textContent=APP_BUILD;
     if(el("buildline")) el("buildline").textContent=APP_BUILD;
     el("gate").hidden=true; el("app").hidden=false;
-    go("domains"); renderStats(); render(); renderCompanies(); renderHome(); renderReports(); renderAccount(); nBoot();
+    renderStats(); render(); renderCompanies(); renderHome(); renderReports(); renderAccount(); nBoot(); applyRoute();
   }
   function hideApp(){ el("gate").hidden=false; el("app").hidden=true }
   function doLogout(){ clearSession(); payload=null; closeDash(); hideApp(); el("p").value=""; el("err").textContent=""; el("u").value="" }
@@ -902,6 +916,7 @@ body.dashing main{padding-bottom:20px}
   window.addEventListener("resize",function(){ var p=el("npanel"); if(p&&!p.hidden) nPos() });
   window.addEventListener("scroll",function(){ var p=el("npanel"); if(p&&!p.hidden) nPos() },{passive:true});
   document.addEventListener("keydown",function(e){ if(e.key==="Escape"){ var p=el("npanel"); if(p&&!p.hidden) nClose() } });
+  window.addEventListener("hashchange",function(){ if(payload) applyRoute(); });
 
   if("serviceWorker" in navigator){
     window.addEventListener("load",function(){ navigator.serviceWorker.register("/sw.js").catch(function(){}); });
