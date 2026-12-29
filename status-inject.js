@@ -182,29 +182,33 @@
         head.style.alignItems = 'center';
         head.style.gap = '10px';
       }
-      var c = msgsFor(name);
-      if (!c) continue;
-      var arr = (typeof window.msgsOf === 'function') ? window.msgsOf(c) : [];
-      var blocks = acc.querySelectorAll('.m');
-      for (var k = 0; k < blocks.length; k++) {
-        var h = blocks[k].querySelector('.mh');
-        if (!h || h.querySelector('.gm')) continue;
-        (function (idx) {
-          var m = arr[idx] || {};
-          var subj = m.s || ('Re: ' + ((arr[0] && arr[0].s) || ''));
-          var g = document.createElement('button');
-          g.type = 'button';
-          g.className = 'gm';
-          g.textContent = 'افتح في Gmail';
-          g.title = c.email ? ('إلى ' + c.email) : 'مفيش إيميل لهذه الشركة';
-          g.onclick = function (ev) {
-            ev.stopPropagation();
-            if (!c.email || c.email === '—') { alert('مفيش إيميل منشور لهذه الشركة — القناة لينكد إن أو نموذج الموقع.'); return; }
-            openGmail(c.email, subj, m.b || '');
-          };
-          h.appendChild(g);
-        })(k);
-      }
+      (function (cc) {
+        if (!cc) return;
+        var arr = (typeof window.msgsOf === 'function') ? window.msgsOf(cc) : [];
+        var sig = '';
+        try { if (typeof SIG !== 'undefined' && SIG) sig = SIG } catch (e) {}
+        var blocks = acc.querySelectorAll('.m');
+        for (var k = 0; k < blocks.length; k++) {
+          var h = blocks[k].querySelector('.mh');
+          if (!h || h.querySelector('.gm')) continue;
+          (function (idx) {
+            var m = arr[idx] || {};
+            var subj = m.s || ('Re: ' + ((arr[0] && arr[0].s) || ''));
+            var body = (m.b || '') + (sig ? ('\n\n' + sig) : '');
+            var g = document.createElement('button');
+            g.type = 'button';
+            g.className = 'gm';
+            g.textContent = 'افتح في Gmail';
+            g.title = cc.email ? ('إلى ' + cc.email) : 'مفيش إيميل لهذه الشركة';
+            g.onclick = function (ev) {
+              ev.stopPropagation();
+              if (!cc.email || cc.email === '—') { alert('مفيش إيميل منشور لهذه الشركة — القناة لينكد إن أو نموذج الموقع.'); return; }
+              openGmail(cc.email, subj, body);
+            };
+            h.appendChild(g);
+          })(k);
+        }
+      })(msgsFor(name));
     }
   }
 
