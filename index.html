@@ -731,7 +731,7 @@ button:active{transform:scale(.97)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-30af";
+  var APP_BUILD="2026-12-30ag";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -742,7 +742,7 @@ button:active{transform:scale(.97)}
     }).catch(function(){});
   }catch(e){}
   var data=window.__HUB__||null;
-  var payload=null, DEK=null, CHUNKS={}, currentUser="", view="domains", filter="all", tierF="all", recExp=0, recPersist=true;
+  var payload=null, DEK=null, CHUNKS={}, currentUser="", view="domains", filter="all", tierF="all", recExp=0, recPersist=true, PGN="";
   var MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
   function el(id){ return document.getElementById(id) }
   function fmtDate(s){ if(!s) return ""; var p=String(s).split("-"); if(p.length<3) return s;
@@ -1063,7 +1063,7 @@ button:active{transform:scale(.97)}
           '<div><div class="k">'+ICON.cal+'آخر تحديث</div><div class="v'+(upd?"":" dim")+'">'+(upd||"—")+'</div></div>'+
         '</div>'+
         '<div class="meta2">'+
-          '<div class="m2"><span class="k">قوة الاسم</span><span class="v">'+strengthText(d)+'</span><span class="at">آخر فحص: '+(d.extAt||"—")+'</span></div>'+
+          '<div class="m2"><span class="k">قوة الاسم</span><span class="v">'+strengthText(d)+'</span><span class="at">آخر فحص: '+(strDate(d)||"—")+'</span></div>'+
           '<div class="m2"><span class="k">الليستنج</span><span class="v">'+listingText(d)+'</span><span class="at">آخر فحص: '+(d.lstAt||"—")+'</span></div>'+
         '</div>'+
         '<div class="act">'+(ready
@@ -1473,20 +1473,104 @@ button:active{transform:scale(.97)}
     }).join("");
   }
 
-  /* ---------- domain numbers: every figure carries its date, or it is not shown ---------- */
-  function strengthText(d){
-    if(typeof d.ext==="number" && d.extAt){
-      var t=num(d.ext)+" امتداد";
-      if(typeof d.extLive==="number") t+=" · "+num(d.extLive)+" شغّال";
-      return t;
-    }
-    return "—";
+  /* ---------- domain strength: every figure carries its check date, or it shows "—" ---------- */
+  var STR={map:{},at:"",gen:"",notes:[]};
+  function strOf(name){ return STR.map[String(name||"").toLowerCase()]||null }
+  function fmtISO(s){ return s? fmtDate(String(s).slice(0,10)) : "" }
+  function strAt(){ return fmtISO(STR.at) }
+  function strDate(d){ var s=strOf(d.d); if(!s) return ""; return fmtISO(s.checked_at)||strAt() }
+  function loadStrength(){
+    fetch("/strength.json?t="+Date.now(),{cache:"no-store"}).then(function(r){
+      if(!r.ok) throw new Error("HTTP "+r.status);
+      return r.json();
+    }).then(function(j){
+      STR.gen=j.generated_at||"";
+      STR.notes=(j.notes||[]);
+      STR.at=(j.checked_at_range_utc&&j.checked_at_range_utc.to)||j.generated_at||"";
+      STR.map={};
+      (j.domains||[]).forEach(function(x){ if(x&&x.domain) STR.map[String(x.domain).toLowerCase()]=x });
+      try{ render() }catch(e){}
+      try{ if(view==="page"&&PGN) renderPage(PGN) }catch(e){}
+    }).catch(function(){ try{ render() }catch(e){} });
   }
-  function strengthLine(d){
-    if(typeof d.ext==="number" && d.extAt && typeof d.extLive==="number"){
-      return "الاسم متسجّل في "+num(d.ext)+" امتداد و"+num(d.extLive)+" منهم مواقع شغالة";
+  function strengthText(d){
+    var s=strOf(d.d);
+    if(!s) return "—";
+    var reg=s.extensions_registered, chk=s.extensions_checked, live=s.live_sites;
+    if(typeof reg!=="number"||typeof chk!=="number") return "—";
+    var t=num(reg)+" من "+num(chk)+" امتداد";
+    if(typeof live==="number") t+=" · "+num(live)+" موقع حي";
+    return t;
+  }
+  function strengthV(d,which){
+    var s=strOf(d.d);
+    if(!s) return "—";
+    if(which==="reg"){
+      if(typeof s.extensions_registered!=="number"||typeof s.extensions_checked!=="number") return "—";
+      return num(s.extensions_registered)+'<span style="font-size:12px;color:var(--muted);font-weight:600"> من '+num(s.extensions_checked)+'</span>';
     }
-    return "";
+    return (typeof s.live_sites==="number")? num(s.live_sites) : "—";
+  }
+  /* the sales claim only appears when a real number supports it */
+  function strengthClaim(d,s,at){
+    var reg=(typeof s.extensions_registered==="number")?s.extensions_registered:0;
+    var chk=(typeof s.extensions_checked==="number")?s.extensions_checked:0;
+    var live=(typeof s.live_sites==="number")?s.live_sites:0;
+    var strong = live>=1 || reg>=3;
+    if(!strong){
+      return '<div class="prow" style="display:block"><span class="k">سطر البيع</span><div class="muted" style="margin-top:3px;font-size:11.5px;line-height:1.7">'+
+        'مش ظاهر — الأرقام الحالية ضعيفة (امتدادات مسجّلة '+num(reg)+' من '+num(chk)+'، مواقع حية '+num(live)+')، ومفيش ادعاء من غير رقم قوي.</div></div>';
+    }
+    var liveAr = live===1?'موقع واحد شغال بالاسم ده':(live===2?'موقعين شغالين بالاسم ده':num(live)+' مواقع شغالة بالاسم ده');
+    var regAr = reg===1?'امتداد واحد':(reg===2?'امتدادين':num(reg)+' امتدادات');
+    var t='«'+esc(d.d)+'» ';
+    if(live>=1 && reg>=3) t+='الاسم متداول فعلاً: '+num(reg)+' امتدادات محجوزة و'+liveAr;
+    else if(live>=1) t+='الاسم متداول فعلاً: '+liveAr;
+    else t+='الاسم محجوز في '+regAr;
+    t+=' (فحص '+at+').';
+    return '<div class="prow" style="display:block"><span class="k">سطر البيع</span><div style="margin-top:3px;font-size:12.5px;line-height:1.75">'+t+'</div></div>';
+  }
+  function strengthCard(d){
+    var s=strOf(d.d);
+    if(!s) return '<div class="pcard"><div class="pname" style="font-size:15px">قوة الاسم</div>'+
+      '<div class="prow" style="margin-top:6px"><span class="k">الحالة</span><span class="muted">لسه مفيش فحص مسجّل للدومين ده — الأرقام بتظهر «—» لحد ما يتفحص</span></div></div>';
+    var at=fmtISO(s.checked_at)||strAt()||"—";
+    var regL=(s.extensions_registered_list||[]).map(function(e){ return "."+e }).join(" · ")||"—";
+    var failL=(s.extensions_failed_list||[]);
+    var lives=(s.live_sites_detail||[]);
+    var rel=(s.related_live_sites||[]);
+    var own=String(s.own_domain_status||"");
+    var ownAr = own.indexOf("atom.com")>=0 ? "بيحوّل على ليستنج Atom" : (own.indexOf("lander")>=0 ? "بيحوّل على صفحة البيع بتاعته (lander) — مش موقع حقيقي" : own);
+    return '<div class="pcard">'+
+      '<div class="pname" style="font-size:15px">قوة الاسم</div>'+
+      '<div class="pgrid">'+
+        '<div class="pnum"><div class="k">امتدادات مسجّلة</div><div class="v">'+strengthV(d,"reg")+'</div><div class="at">آخر فحص: '+at+'</div></div>'+
+        '<div class="pnum"><div class="k">مواقع حية بالاسم</div><div class="v">'+strengthV(d,"live")+'</div><div class="at">آخر فحص: '+at+'</div></div>'+
+      '</div>'+
+      '<div class="prow" style="margin-top:10px"><span class="k">الامتدادات المسجّلة</span><span class="ltr">'+regL+'</span></div>'+
+      (failL.length?'<div class="prow" style="display:block"><span class="k">فشل فحصه</span><div class="muted" style="margin-top:2px;font-size:11.5px">'+
+        failL.map(function(e){ return "."+e }).join(" · ")+' — الريجستري رجّع 429، فمش محسوب لا مسجّل ولا متاح</div></div>':'')+
+      (lives.length? lives.map(function(x){
+          return '<div class="prow" style="display:block"><span class="k">موقع حي</span><div style="margin-top:2px">'+
+            '<a href="'+esc(x.url||"#")+'" target="_blank" rel="noopener" class="ltr">'+esc(String(x.url||"").replace(/^https?:\/\//,"").replace(/\/$/,""))+'</a>'+
+            (x.what?'<div class="muted" style="font-size:11px;margin-top:1px">'+esc(x.what)+'</div>':'')+'</div></div>';
+        }).join("")
+        : '<div class="prow"><span class="k">مواقع حية بالاسم</span><span class="muted">مفيش موقع حي بالاسم في الفحص ده</span></div>')+
+      (rel.length?'<div class="prow" style="display:block"><span class="k">أسماء قريبة (مش محسوبة)</span><div class="muted" style="margin-top:2px;font-size:11.5px;line-height:1.7">'+
+        rel.map(function(x){ return esc(x.what||x.url||"") }).join(" · ")+'</div></div>':'')+
+      (ownAr?'<div class="prow" style="display:block"><span class="k">حالة الدومين نفسه</span><div class="muted" style="margin-top:2px;font-size:11.5px">'+esc(ownAr)+'</div></div>':'')+
+      '<div class="prow" style="display:block"><span class="k">طريقة الفحص</span><div class="muted" style="margin-top:2px;font-size:11px;line-height:1.7">'+
+        'RDAP لكل امتداد + فحص HTTP للمواقع، والمصادر مسجّلة في strength.json — بتاريخ '+at+'</div></div>'+
+      strengthClaim(d,s,at)+
+    '</div>';
+  }
+  function revealCards(box){
+    if(!box||buyRM()) return;
+    var cards=[].slice.call(box.querySelectorAll(".pcard"));
+    cards.forEach(function(c){ c.classList.remove("m-in"); c.classList.add("m-prep"); c.style.transitionDelay="" });
+    void box.offsetWidth;
+    cards.forEach(function(c,i){ c.style.transitionDelay=(Math.min(i,8)*65)+"ms"; c.classList.add("m-in") });
+    setTimeout(function(){ cards.forEach(function(c){ c.classList.add("m-in") }) },1200);
   }
   function listingText(d){
     var t=d.lst||"—";
@@ -1495,6 +1579,7 @@ button:active{transform:scale(.97)}
     return t;
   }
   function renderPage(name){
+    PGN=name;
     var d=payload.domains.filter(function(x){return x.d===name})[0];
     if(!d){ el("pgBody").innerHTML='<div class="pcard">الدومين مش موجود.</div>'; return }
     var cos=(payload.cos&&payload.cos[d.d])||[];
@@ -1512,15 +1597,17 @@ button:active{transform:scale(.97)}
         '<div class="pname ltr">'+esc(d.d)+'</div>'+
         '<div class="sub" style="color:var(--muted);font-size:12.5px;margin-top:4px">صفحة الدومين — أرقام بمصادرها وتواريخها</div>'+
         '<div class="pgrid">'+
-          '<div class="pnum"><div class="k">الامتدادات المسجّلة</div><div class="v">'+(typeof d.ext==="number"&&d.extAt?num(d.ext):"—")+'</div><div class="at">آخر فحص: '+(d.extAt||"—")+'</div></div>'+
-          '<div class="pnum"><div class="k">منها مواقع شغّالة</div><div class="v">'+(typeof d.extLive==="number"&&d.extAt?num(d.extLive):"—")+'</div><div class="at">آخر فحص: '+(d.extAt||"—")+'</div></div>'+
+          '<div class="pnum"><div class="k">امتدادات مسجّلة</div><div class="v">'+strengthV(d,"reg")+'</div><div class="at">آخر فحص: '+(strDate(d)||"—")+'</div></div>'+
+          '<div class="pnum"><div class="k">مواقع حية بالاسم</div><div class="v">'+strengthV(d,"live")+'</div><div class="at">آخر فحص: '+(strDate(d)||"—")+'</div></div>'+
           '<div class="pnum"><div class="k">Ask</div><div class="v">'+(d.ask?num(d.ask)+"$":"—")+'</div><div class="at">'+(d.ask?"من ملف البيع":"مش متسجّل")+'</div></div>'+
           '<div class="pnum"><div class="k">Floor</div><div class="v">'+(d.floor?num(d.floor)+"$":"—")+'</div><div class="at">'+(d.floor?"من ملف البيع":"مش متسجّل")+'</div></div>'+
           '<div class="pnum"><div class="k">حالة الليستنج</div><div class="v" style="font-size:15px">'+(d.lst||"—")+'</div><div class="at">آخر فحص: '+(d.lstAt||"—")+'</div></div>'+
         '</div>'+
       '</div>'+
+      strengthCard(d)+
       '<div class="pcard">'+rows+'</div>'+
       '<div class="pcard"><div class="sub" style="color:var(--muted);font-size:11.5px;line-height:1.8">كل رقم في الصفحة دي جاي من فحص مسجّل بتاريخه. الأرقام اللي مش متفحوصة بتظهر «—» ومش بنخترعها.</div></div>';
+    try{ revealCards(el("pgBody")) }catch(e){}
   }
 
   function renderCompanies(){
@@ -1753,7 +1840,7 @@ button:active{transform:scale(.97)}
     if(el("acBuild")) el("acBuild").textContent=APP_BUILD;
     if(el("buildline")) el("buildline").textContent=APP_BUILD;
     showSplashOff(); el("gate").hidden=true; el("app").hidden=false;
-    renderStats(); render(); renderCompanies(); renderHome(); renderReports(); renderAccount(); renderWatch(); loadCloseouts(); nBoot(); applyRoute();
+    renderStats(); render(); renderCompanies(); renderHome(); renderReports(); renderAccount(); renderWatch(); loadCloseouts(); loadStrength(); nBoot(); applyRoute();
     function pinTop(){ try{ document.body.scrollTop=0; document.documentElement.scrollTop=0; window.scrollTo(0,0) }catch(e){} }
     pinTop();
     setTimeout(pinTop,0); setTimeout(pinTop,120); setTimeout(pinTop,400);
