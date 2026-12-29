@@ -16,7 +16,7 @@
   --r:16px;
 }
 *{box-sizing:border-box}
-html,body{height:100%}
+html,body{height:100%;max-width:100%;overflow-x:hidden}
 body{margin:0;background:var(--paper);color:var(--text);
   font-family:"SF Arabic","SF Pro Text",-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Arabic","Cairo",Tahoma,Arial,sans-serif;
   font-size:14px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -71,7 +71,7 @@ svg.i{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.7;stro
 .btn-ghost{height:34px;padding:0 13px;border:1px solid var(--line2);border-radius:10px;background:#fff;color:var(--text);
   font-size:12.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .btn-ghost:hover{background:#f6f2ea}
-main{max-width:1080px;width:100%;margin:0 auto;padding:20px 18px calc(var(--navh) + env(safe-area-inset-bottom) + 22px)}
+main{max-width:1080px;width:100%;margin:0 auto;padding:20px 18px calc(var(--navh) + 40px + env(safe-area-inset-bottom))}
 .view{animation:fade .26s ease both}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .h1{font-size:22px;font-weight:700;margin:0 0 4px}
@@ -164,14 +164,16 @@ body.dashing #frame{height:calc(100vh - 196px);min-height:380px}
 .kv:last-of-type{border-bottom:0;padding-bottom:0}
 .kv .k{color:var(--muted)}
 .kv .v{font-weight:600}
+.buildline{text-align:center;color:var(--muted);font-size:11px;padding:16px 0 4px;opacity:.75}
 .danger{height:44px;border-radius:11px;border:1px solid #e3c9c9;background:#fdf3f3;color:#8f2626;font-size:13px;font-weight:700;cursor:pointer}
 
 /* bottom nav */
-.tabbar{position:fixed;left:0;right:0;bottom:0;width:100%;z-index:30;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);
-  border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
-  padding:6px 0 calc(6px + env(safe-area-inset-bottom));box-sizing:border-box}
-.tab{background:transparent;border:0;min-width:0;width:100%;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 1px;color:#9a9484;font-size:10.5px;font-weight:600;cursor:pointer;position:relative;border-radius:10px}
-.tab svg{width:20px;height:20px}
+.tabbar{position:fixed;left:0;right:0;bottom:0;width:100%;max-width:100%;z-index:30;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);
+  border-top:1px solid var(--line);display:flex;flex-wrap:nowrap;align-items:stretch;overflow:hidden;
+  padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-sizing:border-box}
+.tab{background:transparent;border:0;flex:1 1 0;min-width:0;max-width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 2px;color:#9a9484;font-size:10.5px;font-weight:600;cursor:pointer;position:relative;border-radius:10px;overflow:hidden}
+.tab span{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(9px,2.7vw,12px);line-height:1.15}
+.tab svg{width:20px;height:20px;flex:0 0 auto}
 .tab.on{color:var(--ink)}
 .tab.on:before{content:"";position:absolute;top:-6px;inset-inline:22%;height:3px;border-radius:3px;background:var(--ink)}
 .tab.on svg{stroke-width:2}
@@ -193,8 +195,8 @@ body.dashing #frame{height:calc(100vh - 196px);min-height:380px}
   body.dashing #frame{height:calc(100vh - 168px)}
 }
 @media(max-width:380px){
-  .tab{font-size:9.5px;gap:2px;padding:5px 0}
-  .tab span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tab{gap:2px;padding:5px 1px}
+  .tab span{font-size:9px}
   .tab svg{width:18px;height:18px}
 }
 @media(min-width:600px) and (max-width:899px){
@@ -365,6 +367,7 @@ body.dashing #frame{height:calc(100vh - 196px);min-height:380px}
           <div class="kv"><span class="k">نوع الجلسة</span><span class="v" id="acType">—</span></div>
           <div class="kv"><span class="k">تنتهي في</span><span class="v" id="acExp">—</span></div>
           <div class="kv"><span class="k">التشفير</span><span class="v">AES-GCM 256 · PBKDF2</span></div>
+          <div class="kv"><span class="k">إصدار الواجهة</span><span class="v ltr" id="acBuild">—</span></div>
           <button class="danger" type="button" id="logoutAcct">خروج من هذا الجهاز</button>
         </div>
       </section>
@@ -383,6 +386,7 @@ body.dashing #frame{height:calc(100vh - 196px);min-height:380px}
         </div>
         <iframe id="frame" title="لوحة تحليل الدومين" referrerpolicy="no-referrer"></iframe>
       </section>
+      <div class="buildline">إصدار الواجهة: <span class="ltr" id="buildline">—</span></div>
     </main>
   </div>
 
@@ -392,8 +396,15 @@ body.dashing #frame{height:calc(100vh - 196px);min-height:380px}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-29c";
+  var APP_BUILD="2026-12-29d";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
+  try{
+    fetch("build.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
+      if(j&&j.build&&j.build!==APP_BUILD&&location.search.indexOf("b="+j.build)<0){
+        location.replace(location.pathname+"?b="+encodeURIComponent(j.build));
+      }
+    }).catch(function(){});
+  }catch(e){}
   var data=window.__HUB__||null;
   var payload=null, currentUser="", view="domains", filter="all", tierF="all", recExp=0, recPersist=true;
   var MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
@@ -610,6 +621,8 @@ body.dashing #frame{height:calc(100vh - 196px);min-height:380px}
     if(currentUser){ el("who").innerHTML='مرحبًا <b>'+esc(currentUser)+'</b>'; el("whoSide").innerHTML='مرحبًا <b>'+esc(currentUser)+'</b>' }
     var rec=readRec(); recExp=(rec&&rec.exp)||0;
     try{ recPersist=!!localStorage.getItem(SKEY) }catch(e){}
+    if(el("acBuild")) el("acBuild").textContent=APP_BUILD;
+    if(el("buildline")) el("buildline").textContent=APP_BUILD;
     el("gate").hidden=true; el("app").hidden=false;
     go("domains"); renderStats(); render(); renderCompanies(); renderHome(); renderReports(); renderAccount();
   }
