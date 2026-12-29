@@ -467,7 +467,7 @@ body.dashing main{padding-bottom:20px}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-29ax";
+  var APP_BUILD="2026-12-29ay";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{
     fetch("build.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
@@ -707,9 +707,7 @@ body.dashing main{padding-bottom:20px}
       d.__fitted=true;
       try{
         var st=d.createElement("style");
-        st.textContent="html,body{overflow:visible!important;height:auto!important;max-height:none!important}"+
-          ".tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}"+
-          ".tw table{min-width:680px}";
+        st.textContent="html,body{overflow:visible!important;height:auto!important;max-height:none!important}";
         (d.head||d.documentElement).appendChild(st);
         Array.prototype.forEach.call(d.querySelectorAll("table"),function(t){
           var par=t.parentNode;
