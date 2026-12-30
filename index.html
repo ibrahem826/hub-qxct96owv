@@ -617,6 +617,7 @@ html[data-theme="dark"] .dseg .bseg.on{background:var(--gold);color:#0d131b;bord
 .autobar .flash{font-size:10px;font-weight:800;color:var(--ok);background:var(--ok-bg);border:1px solid var(--ok-line);
   border-radius:7px;padding:1px 6px;opacity:0;transform:translateY(-2px);transition:opacity .25s ease,transform .25s ease}
 .autobar .flash.on{opacity:1;transform:translateY(0)}
+.autobar .briefok{opacity:1;transform:none}
 .autobar .newb{opacity:1;transform:none;cursor:pointer;font-family:inherit;border-color:var(--wip-line);
   background:var(--wip-bg2);color:var(--wip2)}
 /* ---------- potential buyers (domain page) ---------- */
@@ -784,6 +785,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
       <span id="autoTxt">آخر تحديث: —</span>
       <span class="flash" id="autoFlash" hidden>اتحدّث</span>
       <button class="flash newb" id="autoNew" type="button" hidden>في تحديث — اضغط</button>
+      <span class="flash briefok" id="briefFlash" hidden>اتنسخ البريف ✓</span>
     </div>
 
     <main>
@@ -1119,7 +1121,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-30bx";
+  var APP_BUILD="2026-12-30by";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -1604,12 +1606,18 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
   window.__installBrief=function(w){
     try{ var dom=String(CUR_DASH||PGN||""); w.__briefFor=function(name){ return window.__hubBrief(dom,name) }; return true }catch(e){ return false }
   };
+  function briefFlash(){
+    var f=el("briefFlash"); if(!f) return;
+    f.hidden=false; f.classList.add("on");
+    clearTimeout(window.__briefTO);
+    window.__briefTO=setTimeout(function(){ f.classList.remove("on"); setTimeout(function(){ f.hidden=true },420) },2200);
+  }
   window.__hubBrief=function(dom,company){
     var row=buyersRowFor(dom,company)||{company:company,why:"",outreach:{}};
     var txt=bBrief(dom,row);
-    try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt); return true } }catch(e){}
+    try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt); briefFlash(); return true } }catch(e){}
     try{ var t=document.createElement("textarea"); t.value=txt; t.style.position="fixed"; t.style.opacity="0";
-      document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); return true }catch(e){}
+      document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); briefFlash(); return true }catch(e){}
     return false;
   };
   function stChip(dom,name,after){
