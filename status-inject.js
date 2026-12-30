@@ -24,6 +24,12 @@
     + '.stchip.s6{border-color:#eccccc;background:#fbf3f3}'
     + '.stbar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}'
     + '.stbar .stchip{height:30px}'
+    + '.stchip.todo:before{background:#b9b2a4}'
+    + '.stchip.done{border-color:#bfe0cf;background:#f1f9f4;color:#1f6b45}'
+    + '.stchip.done:before{background:#1f6b45}'
+    + '.briefbtn{display:inline-flex;align-items:center;height:27px;padding:0 10px;margin-inline-start:6px;border-radius:9px;'
+    + 'border:1px solid #d9c79b;background:#fbf6ea;color:#6b5320;font:inherit;font-size:11.5px;font-weight:800;cursor:pointer;font-family:inherit}'
+    + '.briefbtn:hover{background:#f6eed9}'
     + '.stbar .stchip.on{border-color:var(--gold);background:var(--gold-soft);box-shadow:inset 0 0 0 1px var(--gold)}'
     + '.stn{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:700}'
     + '.stcell{grid-row:8!important;grid-column:1/-1!important;margin-top:4px;justify-content:flex-start!important}'
@@ -46,15 +52,15 @@
 
   function chip(name, small) {
     var s = P.get(DOM, name);
+    var done = s !== 0;
     var b = document.createElement('button');
     b.type = 'button';
-    b.className = 'stchip s' + s;
-    b.textContent = label(s);
-    b.title = 'الحالة: اضغط للتغيير';
+    b.className = 'stchip ' + (done ? 'done' : 'todo');
+    b.textContent = done ? 'اتكلمت ✓' : 'لسه متكلمتش';
+    b.title = 'حالة التواصل (تسجيل يدوي) — اضغط للتغيير';
     b.onclick = function (ev) {
       ev.stopPropagation();
-      var cur = P.get(DOM, name);
-      P.put(DOM, name, (cur + 1) % LABELS.length);
+      P.put(DOM, name, P.get(DOM, name) === 0 ? 1 : 0);
       paint();
       decorateModal();
     };
@@ -90,11 +96,10 @@
       tw.parentNode.insertBefore(box, tw);
     }
     var k = counts();
+    var doneN = 0; for (var q = 1; q < k.c.length; q++) doneN += k.c[q];
     var html = '';
-    for (var i = 0; i < LABELS.length; i++) {
-      html += '<button type="button" class="stchip s' + i + (filter === i ? ' on' : '') + '" data-stf="' + i + '">'
-        + label(i) + ' <span class="stn">' + k.c[i] + '</span></button>';
-    }
+    html += '<button type="button" class="stchip todo' + (filter === 0 ? ' on' : '') + '" data-stf="0">لسه متكلمتش <span class="stn">' + k.c[0] + '</span></button>';
+    html += '<button type="button" class="stchip done' + (filter === 1 ? ' on' : '') + '" data-stf="1">اتكلمت <span class="stn">' + doneN + '</span></button>';
     html += '<button type="button" class="stchip' + (filter === -1 ? ' on' : '') + '" data-stf="-1">الكل <span class="stn">' + k.total + '</span></button>';
     box.innerHTML = html;
     var btns = box.querySelectorAll('[data-stf]');
@@ -114,7 +119,7 @@
       var co = rows[i].querySelector('.co');
       if (!co) continue;
       var s = P.get(DOM, co.textContent.trim());
-      var show = (filter === -1) || (s === filter);
+      var show = (filter === -1) || (filter === 1 ? s !== 0 : s === 0);
       rows[i].style.display = show ? '' : 'none';
       if (show && !rows[i].classList.contains('m-in')) rows[i].classList.add('m-in');
     }
@@ -136,6 +141,20 @@
       }
       cell.innerHTML = '';
       cell.appendChild(chip(name));
+      var bb = document.createElement('button');
+      bb.type = 'button';
+      bb.className = 'briefbtn';
+      bb.textContent = 'انسخ البريف';
+      bb.title = 'ينسخ بريف كامل جاهز للصق — مفيش إرسال من الموقع';
+      bb.onclick = function (ev) {
+        ev.stopPropagation();
+        var ok = false;
+        try { ok = window.parent.__hubBrief(DOM, name) === true } catch (e) { ok = false }
+        var old = bb.textContent;
+        bb.textContent = ok ? 'اتنسخ ✓' : 'مش متاح';
+        setTimeout(function () { bb.textContent = old }, 2200);
+      };
+      cell.appendChild(bb);
     }
     bar();
     applyFilter();
