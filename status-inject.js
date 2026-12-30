@@ -10,6 +10,7 @@
   var P = window.parent && window.parent.__hubStatus;
   if (!P || !DOM) return;
 
+  try { if (window.parent && window.parent.__installBrief) window.parent.__installBrief(window) } catch (e) {}
   var LABELS = ['لم يُرسل', 'اتبعت', 'متابعة 1', 'متابعة 2', 'متابعة 3', 'رد', 'رفض'];
   var filter = -1; /* -1 = every state */
 
