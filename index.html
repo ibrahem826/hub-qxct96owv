@@ -333,6 +333,20 @@ body.dashing main{padding-bottom:20px}
 .cobar select{cursor:pointer}
 .cocount{font-size:12.5px;font-weight:700;color:var(--ink);margin:0 0 10px}
 .cocount .muted{font-weight:600}
+.extrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;max-width:100%}
+.extchip{display:inline-flex;flex-direction:column;gap:1px;min-width:0;max-width:104px;padding:5px 8px;border-radius:10px;
+  border:1px solid var(--line2);background:#fff;text-decoration:none;line-height:1.2}
+.extchip b{font-size:11.5px;font-weight:800;color:var(--ink);letter-spacing:-.2px}
+.extchip span{font-size:9.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:88px}
+.extchip.on{border-color:#cfe0d2;background:#f7fbf8}
+.extchip.on b{color:#1f6b45}
+.extchip.on:hover{box-shadow:0 4px 12px rgba(18,35,58,.10);transform:translateY(-1px)}
+.extchip.off{background:var(--paper);border-style:dashed}
+.extchip.off b{color:var(--muted)}
+.extchip.fail{border-color:#eccccc;background:#fbf3f3;border-style:dashed}
+.extchip.fail b{color:#8f2626}
+.extchip.fail span{color:#8f2626}
+.extrow .extmore{font-size:10.5px;color:var(--muted);align-self:center;padding:0 2px}
 .revbox{margin:16px 0 0;border:1px dashed var(--line2);border-radius:14px;padding:12px 14px;background:#fff}
 .revbox[hidden]{display:none}
 .revhead{font-size:12.5px;font-weight:700;color:var(--muted);display:flex;align-items:baseline;gap:6px;margin:0 0 6px}
@@ -741,7 +755,7 @@ button:active{transform:scale(.97)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-30aj";
+  var APP_BUILD="2026-12-30am";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -1074,6 +1088,7 @@ button:active{transform:scale(.97)}
         '</div>'+
         '<div class="meta2">'+
           '<div class="m2"><span class="k">قوة الاسم</span><span class="v">'+strengthText(d)+'</span><span class="at">آخر فحص: '+(strDate(d)||"—")+'</span></div>'+
+          extChips(d)+
           '<div class="m2"><span class="k">الليستنج</span><span class="v">'+listingText(d)+'</span><span class="at">آخر فحص: '+(d.lstAt||"—")+'</span></div>'+
         '</div>'+
         '<div class="act">'+(ready
@@ -1551,6 +1566,60 @@ button:active{transform:scale(.97)}
     if(typeof live==="number") t+=" · "+num(live)+" موقع حي";
     return t;
   }
+  /* extensions[] is the new shape: {tld, registered, site_url, site_name, site_status}.
+     older files only carry extensions_registered_list (plain strings) — those still render,
+     just without a link, because no site was checked for them. */
+  function extList(s){
+    if(!s) return [];
+    if(Array.isArray(s.extensions) && s.extensions.length){
+      return s.extensions.map(function(e){
+        return {tld:String(e.tld||"").replace(/^\./,"").toLowerCase(),
+          registered:(e.registered===true),
+          unknown:(e.registered!==true && e.registered!==false),
+          site_url:String(e.site_url||""),
+          site_name:String(e.site_name||""),
+          site_status:String(e.site_status||""),
+          note:String(e.note||"")};
+      }).filter(function(e){ return e.tld });
+    }
+    var old=(s.extensions_registered_list||[]).map(function(t){
+      return {tld:String(t||"").replace(/^\./,"").toLowerCase(),registered:true,site_url:"",site_name:"",site_status:""};
+    }).filter(function(e){ return e.tld });
+    return old;
+  }
+  /* the six status values are fixed by the pipeline: only "live" is a link.
+     parked / empty / dead / for_sale / error / anything else stays inactive. */
+  function extIsLive(e){
+    if(!e||!e.site_url) return false;
+    return String(e.site_status||"").trim().toLowerCase()==="live";
+  }
+  /* a check that failed (registered is unknown, status "error") is not counted and not offered */
+  function extFailed(s){
+    return extList(s).filter(function(e){ return !e.registered && e.unknown && e.site_status==="error" });
+  }
+  function extChips(d){
+    var s=strOf(d.d); if(!s) return "";
+    var all=extList(s), reg=all.filter(function(e){ return e.registered });
+    var failed=extFailed(s);
+    if(!reg.length && !failed.length) return "";
+    var out=reg.map(function(e){
+      var label="."+e.tld;
+      var host=(e.site_url||"").replace(/^https?:\/\//,"").replace(/\/$/,"");
+      var sub=e.site_name?e.site_name:(host||"غير نشط");
+      if(extIsLive(e)){
+        return '<a class="extchip on" href="'+esc(e.site_url)+'" target="_blank" rel="noopener" title="'+esc((e.site_name||host)+" — "+e.site_url)+'">'+
+          '<b>'+esc(label)+'</b><span>'+esc(sub)+'</span></a>';
+      }
+      var why = e.site_url? "مسجّل بس الصفحة مش شغالة" : "مسجّل — مفيش موقع متحقق";
+      return '<span class="extchip off" title="'+esc(label+" · "+why)+'"><b>'+esc(label)+'</b><span>غير نشط</span></span>';
+    }).join("");
+    out+=failed.map(function(e){
+      return '<span class="extchip fail" title="'+esc("."+e.tld+" · فحص الريجستري فشل فمش محسوب مسجّل ولا متاح")+'">'+
+        '<b>.'+esc(e.tld)+'</b><span>فشل</span></span>';
+    }).join("");
+    var unreg=all.filter(function(e){ return !e.registered && !e.unknown }).length;
+    return '<div class="extrow">'+out+(unreg>0?'<span class="extmore">+'+num(unreg)+' غير مسجّل</span>':'')+'</div>';
+  }
   function strengthV(d,which){
     var s=strOf(d.d);
     if(!s) return "—";
@@ -1585,7 +1654,8 @@ button:active{transform:scale(.97)}
       '<div class="prow" style="margin-top:6px"><span class="k">الحالة</span><span class="muted">لسه مفيش فحص مسجّل للدومين ده — الأرقام بتظهر «—» لحد ما يتفحص</span></div></div>';
     var at=fmtISO(s.checked_at)||strAt()||"—";
     var regL=(s.extensions_registered_list||[]).map(function(e){ return "."+e }).join(" · ")||"—";
-    var failL=(s.extensions_failed_list||[]);
+    var failL=(s.extensions_failed_list||[]).slice();
+    extFailed(s).forEach(function(e){ if(failL.indexOf(e.tld)<0) failL.push(e.tld) });
     var lives=(s.live_sites_detail||[]);
     var rel=(s.related_live_sites||[]);
     var own=String(s.own_domain_status||"");
@@ -1596,9 +1666,11 @@ button:active{transform:scale(.97)}
         '<div class="pnum"><div class="k">امتدادات مسجّلة</div><div class="v">'+strengthV(d,"reg")+'</div><div class="at">آخر فحص: '+at+'</div></div>'+
         '<div class="pnum"><div class="k">مواقع حية بالاسم</div><div class="v">'+strengthV(d,"live")+'</div><div class="at">آخر فحص: '+at+'</div></div>'+
       '</div>'+
-      '<div class="prow" style="margin-top:10px"><span class="k">الامتدادات المسجّلة</span><span class="ltr">'+regL+'</span></div>'+
+      '<div class="prow" style="margin-top:10px;display:block"><span class="k">الامتدادات المسجّلة</span>'+
+        (extChips(d)?'<div style="margin-top:2px">'+extChips(d)+'</div>':'<div class="muted" style="margin-top:2px;font-size:11.5px">'+regL+'</div>')+
+      '</div>'+
       (failL.length?'<div class="prow" style="display:block"><span class="k">فشل فحصه</span><div class="muted" style="margin-top:2px;font-size:11.5px">'+
-        failL.map(function(e){ return "."+e }).join(" · ")+' — الريجستري رجّع 429، فمش محسوب لا مسجّل ولا متاح</div></div>':'')+
+        failL.map(function(e){ return "."+e }).join(" · ")+' — فحص الريجستري فشل (429)، فمش محسوب لا مسجّل ولا متاح</div></div>':'')+
       (lives.length? lives.map(function(x){
           return '<div class="prow" style="display:block"><span class="k">موقع حي</span><div style="margin-top:2px">'+
             '<a href="'+esc(x.url||"#")+'" target="_blank" rel="noopener" class="ltr">'+esc(String(x.url||"").replace(/^https?:\/\//,"").replace(/\/$/,""))+'</a>'+
