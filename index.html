@@ -1086,7 +1086,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-30bj";
+  var APP_BUILD="2026-12-30bk";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -1454,6 +1454,14 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
     el("cAll").textContent=t.total; el("cReady").textContent=t.ready; el("cWip").textContent=t.wip;
   }
 
+  function chipsCapped(d){
+    var html=extChips(d); if(!html) return "";
+    var tmp=document.createElement("div"); tmp.innerHTML=html;
+    var items=[].slice.call(tmp.children);
+    if(items.length<=4) return html;
+    var keep=items.slice(0,3).map(function(x){ return x.outerHTML }).join("");
+    return keep+'<span class="extchip extmore"><b>+'+(items.length-3)+'</b></span>';
+  }
   function fitChips(){
     [].slice.call(document.querySelectorAll(".dcard .extrow")).forEach(function(wrap){
       var chips=[].slice.call(wrap.children).filter(function(c){ return !c.classList.contains("extmore") });
@@ -1507,7 +1515,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
         '</div>'+
         '<div class="meta2">'+
           '<div class="m2"><span class="k">قوة الاسم</span><span class="v">'+strengthText(d)+'</span><span class="at">آخر فحص: '+(strDate(d)||"—")+'</span></div>'+
-          '<div class="extrow">'+extChips(d)+'</div>'+
+          '<div class="extrow">'+chipsCapped(d)+'</div>'+
           '<div class="m2"><span class="k">الليستنج</span><span class="v">'+listingText(d)+'</span><span class="at">آخر فحص: '+(d.lstAt||"—")+'</span></div>'+
         '</div>'+
         '<div class="act">'+(ready
@@ -1517,7 +1525,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
       '</div>';
     }).join("")||'<div class="empty">لا يوجد دومين مطابق.</div>';
     el("count").textContent=arr.length+" من "+payload.domains.length+" دومين";
-    try{ fitChips() }catch(e){}
+    /* chips are capped in chipsCapped(); nothing to measure */
     try{ MOTION.refresh() }catch(e){}
   }
 
