@@ -1001,7 +1001,7 @@ html[data-theme="dark"] .linkbtn{color:var(--gold2)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-30aw";
+  var APP_BUILD="2026-12-30ax";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -2465,7 +2465,7 @@ html[data-theme="dark"] .linkbtn{color:var(--gold2)}
       return '<div class="stat"><div class="k">'+p[1]+'</div><div class="v">'+cN(tot[k])+'</div><div class="cs">'+v+'</div></div>';
     }).join("");
     var up=el("campUpd"), stamp=s&&(s.updated_at||s.generated_at);
-    if(up) up.textContent=stamp?("آخر تحديث للملف: "+fmtClock(stamp)):"مفيش ملف أرقام لسه";
+    if(up) up.textContent=stamp?("آخر تحديث للملف: "+fmtClock(stamp)):"آخر تحديث: —";
     var wrap=el("campDayWrap"), emp=el("campEmpty"), dl=el("campDays");
     if(any&&days.length){
       dl.innerHTML=days.slice().sort(function(a,b){ return String(b.date).localeCompare(String(a.date)) }).map(function(d){
