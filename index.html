@@ -1079,7 +1079,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-30bd";
+  var APP_BUILD="2026-12-30be";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -2838,7 +2838,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
         '<span><b>'+num(tot)+'</b> شركة</span>'+
         '<span class="hot"><b>'+num(hot)+'</b> Hot</span>'+
         '<span class="warm"><b>'+num(warm)+'</b> Warm</span>'+
-        '<span><b>'+num(Object.keys(cs).length)+'</b> دول</span>'+
+        '<span><b>'+(Object.keys(cs).length?num(Object.keys(cs).length):"—")+'</b> دول</span>'+
       '</div>'+
       bFilterBar(BDOM.d,b)+
       bGroup(BDOM.d,b,"t1","شبه مطابق للاسم",false,openKey==="t1")+
