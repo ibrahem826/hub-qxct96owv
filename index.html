@@ -156,6 +156,8 @@ html[data-theme="dark"] .theme-btn{color:var(--gold)}
 .extrow{height:79px;overflow:hidden;align-content:flex-start}
 .extchip.extmore{background:var(--soft);border-style:dashed;justify-content:center;align-items:center;max-width:none}
 .extchip.extmore b{font-size:11px;font-weight:800;color:var(--muted2)}
+.extchip.extmore2{background:var(--soft);border-style:dashed;align-items:center;justify-content:center;max-width:none;padding:5px 10px}
+.extchip.extmore2 b{font-size:12px;font-weight:800;color:var(--muted2)}
 @media(min-width:1360px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .act button{width:100%;height:42px;border:0;border-radius:11px;background:var(--btn-bg);color:var(--btn-fg);font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
 .act button:hover{background:var(--ink2)}
@@ -1086,7 +1088,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-30bk";
+  var APP_BUILD="2026-12-30bl";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -1515,7 +1517,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
         '</div>'+
         '<div class="meta2">'+
           '<div class="m2"><span class="k">قوة الاسم</span><span class="v">'+strengthText(d)+'</span><span class="at">آخر فحص: '+(strDate(d)||"—")+'</span></div>'+
-          '<div class="extrow">'+chipsCapped(d)+'</div>'+
+          (extChips(d)||'<div class="extrow"></div>')+
           '<div class="m2"><span class="k">الليستنج</span><span class="v">'+listingText(d)+'</span><span class="at">آخر فحص: '+(d.lstAt||"—")+'</span></div>'+
         '</div>'+
         '<div class="act">'+(ready
@@ -2048,7 +2050,16 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
         '<b>.'+esc(e.tld)+'</b><span>فشل</span></span>';
     }).join("");
     var unreg=all.filter(function(e){ return !e.registered && !e.unknown }).length;
-    return '<div class="extrow">'+out+(unreg>0?'<span class="extmore">+'+num(unreg)+' غير مسجّل</span>':'')+'</div>';
+    var inner=out+(unreg>0?'<span class="extmore">+'+num(unreg)+' غير مسجّل</span>':'');
+    try{
+      var box=document.createElement("div"); box.innerHTML=inner;
+      var items=[].slice.call(box.children);
+      if(items.length>4){
+        inner=items.slice(0,3).map(function(x){ return x.outerHTML }).join("")+
+          '<span class="extchip extmore2" title="'+esc(items.length-3+" امتداد كمان")+'"><b>+'+(items.length-3)+'</b></span>';
+      }
+    }catch(e){}
+    return '<div class="extrow">'+inner+'</div>';
   }
   function strengthV(d,which){
     var s=strOf(d.d);
