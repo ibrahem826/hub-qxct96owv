@@ -1107,7 +1107,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-30bs";
+  var APP_BUILD="2026-12-30bt";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -1571,7 +1571,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
   }
   /* ---------- sending status: localStorage on this device, JSON export/import to move it ---------- */
   var STKEY="hub_status_v1", stF=-1;
-  var STATUS_LABELS=["لم يُرسل","أُرسل","متابعة 1","متابعة 2","متابعة 3","رد","رفض"];
+  var STATUS_LABELS=["لم يُرسل","اتبعت","متابعة 1","متابعة 2","متابعة 3","رد","رفض"];
   function stAll(){ try{ return JSON.parse(localStorage.getItem(STKEY)||"{}") }catch(e){ return {} } }
   function stSave(o){ try{ localStorage.setItem(STKEY,JSON.stringify(o)) }catch(e){} }
   function stOf(dom,name){ var o=stAll(), v=o[dom+"|"+name]; return (v&&typeof v.s==="number")?v.s:0 }
@@ -1582,7 +1582,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
   function stChip(dom,name,after){
     var s=stOf(dom,name), b=document.createElement("button");
     b.type="button"; b.className="stchip s"+s; b.textContent=STATUS_LABELS[s];
-    b.title="الحالة: اضغط للتغيير";
+    b.title="حالة الإرسال (تسجيل يدوي منك) — اضغط للتغيير";
     b.onclick=function(ev){ ev.stopPropagation(); stPut(dom,name,(stOf(dom,name)+1)%STATUS_LABELS.length); if(after) after() };
     return b;
   }
