@@ -594,6 +594,43 @@ html[data-theme="dark"] .linkbtn{color:var(--gold2)}
   font-size:12px;padding:7px 2px;border-top:1px solid var(--line)}
 .cdayh{border-top:0;font-size:11px;color:var(--muted);font-weight:700}
 .cday span:not(:first-child),.cdayh span:not(:first-child){text-align:center;font-variant-numeric:tabular-nums}
+
+/* ---------- potential buyers (domain page) ---------- */
+.bh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.bat{font-size:11px;color:var(--muted)}
+.bnote{font-size:11px;color:var(--muted);margin:6px 0 10px;line-height:1.7}
+.bgrp{border:1px solid var(--line);border-radius:13px;margin-top:8px;overflow:hidden;background:var(--soft2)}
+.bgrp.q{background:transparent;border-style:dashed}
+.bgh{display:flex;align-items:center;gap:8px;width:100%;padding:10px 12px;background:transparent;border:0;font:inherit;
+  cursor:pointer;text-align:right;min-width:0}
+.btag{flex:0 0 auto;font-size:10.5px;font-weight:800;letter-spacing:.04em;padding:2px 7px;border-radius:7px;
+  border:1px solid var(--line2);background:var(--card);color:var(--muted2)}
+.btag.t1{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok)}
+.btag.t2{background:var(--info-bg);border-color:var(--info-line);color:var(--info)}
+.btag.t3{background:var(--soft);border-color:var(--line);color:var(--muted)}
+.bgname{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:700;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bcount{flex:0 0 auto;font-size:11px;font-weight:800;color:var(--muted2);font-variant-numeric:tabular-nums}
+.bchev{flex:0 0 auto;width:15px;height:15px;color:var(--muted);transition:transform .26s cubic-bezier(.16,.84,.3,1)}
+.bgrp.open .bchev{transform:rotate(180deg)}
+.bgb{display:none;border-top:1px solid var(--line);padding:4px 12px 10px}
+.bgrp.open .bgb{display:block}
+.brow{padding:10px 0;border-top:1px dashed var(--line)}
+.brow:first-child{border-top:0}
+.brh{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0}
+.brn{font-size:13px;font-weight:800;color:var(--ink);overflow-wrap:anywhere;min-width:0}
+.btld{font-size:10.5px;font-weight:700;color:var(--muted2);background:var(--card);border:1px solid var(--line2);
+  border-radius:6px;padding:1px 6px;direction:ltr}
+.brsz{font-size:10.5px;color:var(--muted)}
+.brw{font-size:12px;color:var(--ink2);line-height:1.75;margin-top:4px;overflow-wrap:anywhere}
+.brd{font-size:11.5px;color:var(--muted2);margin-top:4px;overflow-wrap:anywhere}
+.brl{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;align-items:center}
+.brl a{font-size:11px;font-weight:700;text-decoration:none;color:var(--ink);background:var(--card);
+  border:1px solid var(--line2);border-radius:8px;padding:3px 9px}
+.brl a:hover{border-color:var(--gold)}
+.brc{font-size:11px;color:var(--muted2);overflow-wrap:anywhere;max-width:100%;direction:ltr}
+.brs{font-size:11px;color:var(--muted);margin-top:5px;overflow-wrap:anywhere}
+.bgrp.q .brn{font-weight:700;color:var(--ink2)}
+.bgrp.q .brw{font-size:11.5px;color:var(--muted2)}
 </style>
 <script>try{var _t=localStorage.getItem("hub_theme_v1")||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light");document.documentElement.setAttribute("data-theme",_t==="dark"?"dark":"light")}catch(e){}</script>
 <link rel="stylesheet" href="/fonts/cairo.css?v=1">
@@ -1001,7 +1038,7 @@ html[data-theme="dark"] .linkbtn{color:var(--gold2)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-30ay";
+  var APP_BUILD="2026-12-30az";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -2038,6 +2075,7 @@ html[data-theme="dark"] .linkbtn{color:var(--gold2)}
         '</div>'+
       '</div>'+
       strengthCard(d)+
+      buyersCard(d)+
       '<div class="pcard">'+rows+'</div>'+
       '<div class="pcard"><div class="sub" style="color:var(--muted);font-size:11.5px;line-height:1.8">كل رقم في الصفحة دي جاي من فحص مسجّل بتاريخه. الأرقام اللي مش متفحوصة بتظهر «—» ومش بنخترعها.</div></div>';
     try{ revealCards(el("pgBody")) }catch(e){}
@@ -2600,12 +2638,83 @@ html[data-theme="dark"] .linkbtn{color:var(--gold2)}
     var cdw=el("campDown"); if(cdw) cdw.addEventListener("click",cDownload);
   }
 
+
+  /* ---------- potential buyers (from the encrypted bundle, never a public file) ---------- */
+  function buyersOf(d){
+    var src=null;
+    try{ src=(payload&&payload.buyers)||window.__buyersFixture||null }catch(e){ src=window.__buyersFixture||null }
+    if(!src||!src.domains) return null;
+    var key=String(d&&d.d||"").toLowerCase();
+    var o=src.domains[key]||src.domains[String(d&&d.d||"")];
+    if(!o) return null;
+    var g={t1:(o.t1||[]).filter(Boolean), t2:(o.t2||[]).filter(Boolean), t3:(o.t3||[]).filter(Boolean)};
+    if(!(g.t1.length+g.t2.length+g.t3.length)) return null;
+    return {at:src.updated_at||src.generated_at||"", g:g};
+  }
+  function bUrl(u){ u=String(u||"").trim(); return /^https?:\/\//i.test(u)?u:"" }
+  function bRow(x,quiet){
+    if(!x||typeof x!=="object") return "";
+    var name=esc(String(x.company||x.name||"").trim()||"—");
+    var tld=String(x.tld||"").trim(); if(tld && tld.charAt(0)!==".") tld="."+tld;
+    var site=bUrl(x.url), li=bUrl(x.dm_linkedin);
+    var contact=String(x.contact||"").trim();
+    var dm=String(x.decision_maker||"").trim(), role=String(x.dm_role||"").trim();
+    var why=String(x.why||"").trim(), sig=String(x.signal||"").trim(), size=String(x.size||"").trim();
+    var links="";
+    if(site) links+='<a href="'+esc(site)+'" target="_blank" rel="noopener">الموقع</a>';
+    if(li) links+='<a href="'+esc(li)+'" target="_blank" rel="noopener">LinkedIn</a>';
+    if(contact) links+='<span class="brc">'+esc(contact)+'</span>';
+    return '<div class="brow">'+
+      '<div class="brh"><span class="brn">'+name+'</span>'+
+        (tld?'<span class="btld">'+esc(tld)+'</span>':'')+
+        (size?'<span class="brsz">'+esc(size)+'</span>':'')+
+      '</div>'+
+      (why?'<div class="brw">'+esc(why)+'</div>':'')+
+      (dm?'<div class="brd">صانع القرار: <b>'+esc(dm)+'</b>'+(role?' <span>— '+esc(role)+'</span>':'')+'</div>':'')+
+      (links?'<div class="brl">'+links+'</div>':'')+
+      (sig?'<div class="brs">إشارة: '+esc(sig)+'</div>':'')+
+    '</div>';
+  }
+  function bGroup(g,key,label,count,quiet,openIt){
+    if(!count) return "";
+    var rows=(g[key]||[]).map(function(x){ return bRow(x,quiet) }).join("");
+    return '<div class="bgrp'+(quiet?' q':'')+(openIt?' open':'')+'" data-bg="'+key+'">'+
+      '<button class="bgh" type="button" aria-expanded="'+(openIt?"true":"false")+'">'+
+        '<span class="btag '+key+'">'+key.toUpperCase()+'</span>'+
+        '<span class="bgname">'+label+'</span>'+
+        '<span class="bcount">'+count+'</span>'+
+        '<svg class="i bchev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>'+
+      '</button>'+
+      '<div class="bgb">'+rows+'</div>'+
+    '</div>';
+  }
+  function buyersCard(d){
+    var b=buyersOf(d); if(!b) return "";
+    var g=b.g, n1=g.t1.length, n2=g.t2.length, n3=g.t3.length;
+    var openKey = n1?"t1":(n2?"t2":"t3");
+    var at=b.at?fmtClock(b.at):"—";
+    return '<div class="pcard">'+
+      '<div class="bh"><div class="pname" style="font-size:15px">المشتريين المحتملين</div>'+
+        '<div class="bat">آخر تحديث: '+esc(at)+'</div></div>'+
+      '<div class="bnote">أسماء شركات مرشحة للاسم ده — عرض بس، مفيش إرسال من هنا. كل صف وراه مصدره.</div>'+
+      bGroup(g,"t1","شبه مطابق للاسم",n1,false,openKey==="t1")+
+      bGroup(g,"t2","الاسم جوه اسم أطول",n2,false,openKey==="t2")+
+      bGroup(g,"t3","نفس المجال — مش مشتري",n3,true,openKey==="t3")+
+    '</div>';
+  }
+  function buyersWire(){
+    if(window.__buyersWired) return; window.__buyersWired=1;
+    document.addEventListener("click",function(e){
+      var h=e.target.closest(".bgh"); if(!h) return;
+      var g=h.parentNode; var on=!g.classList.contains("open");
+      g.classList.toggle("open",on);
+      h.setAttribute("aria-expanded",on?"true":"false");
+    });
+  }
+
   function unlocked(p,user){
     payload=p; currentUser=user||"";
-    if(payload.build && payload.build!==APP_BUILD && location.search.indexOf("b="+payload.build)<0){
-      location.replace(location.pathname+"?b="+encodeURIComponent(payload.build)+location.hash);
-      return;
-    }
+    /* bundle build is frozen; build.json drives the refresh check now */
     (payload.domains||[]).forEach(function(d){ d.n=parseInt(String(d.n==null?0:d.n).replace(/[^\d]/g,''),10)||0 });
     if(currentUser){ el("who").innerHTML='مرحبًا <b>'+esc(currentUser)+'</b>'; el("whoSide").innerHTML='مرحبًا <b>'+esc(currentUser)+'</b>' }
   
@@ -2835,6 +2944,7 @@ html[data-theme="dark"] .linkbtn{color:var(--gold2)}
       }).catch(function(){ clearSession(); showGate() });
     }
   } else { showGate() }
+  try{ buyersWire() }catch(e){}
 })();
 </script>
 </body></html>
