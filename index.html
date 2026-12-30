@@ -519,6 +519,81 @@ html[data-theme="dark"] #buySegInd{background:var(--gold)}
 html[data-theme="dark"] .bseg.on{color:#0d131b}
 html[data-theme="dark"] .mark{filter:brightness(.96)}
 html[data-theme="dark"] .hero,html[data-theme="dark"] .cta{background:linear-gradient(160deg,#1a2532,#111a24)}
+
+/* primary action button (campaign + any plain .solid outside the hero) */
+.solid{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:38px;padding:0 15px;border-radius:11px;
+  border:1px solid var(--gold2);background:var(--gold2);color:var(--ink);font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;
+  white-space:nowrap;transition:transform .18s ease,background .18s ease}
+.solid:hover{transform:translateY(-1px)}
+.solid:active{transform:translateY(0)}
+html[data-theme="dark"] .solid{background:var(--gold);border-color:var(--gold);color:#0d131b}
+html[data-theme="dark"] .solid:hover{background:var(--gold2)}
+#campStats .stat:nth-child(3){grid-column:1/-1}
+#campStats .stat:nth-child(3) .v{font-size:22px}
+/* ---------- campaign: setup + numbers ---------- */
+#campSegInd{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:11px;background:var(--btn-bg);
+  transition:transform 380ms cubic-bezier(.16,.84,.3,1),width 380ms cubic-bezier(.16,.84,.3,1);z-index:0}
+html[data-theme="dark"] #campSegInd{background:var(--gold)}
+html[data-theme="dark"] #campSeg .bseg.on{color:#0d131b}
+.camphead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cacc{display:flex;flex-direction:column;gap:10px;margin:0 0 14px}
+.csec{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(18,35,58,.05)}
+.csec>.chead{display:flex;align-items:center;gap:10px;width:100%;padding:13px 14px;background:transparent;border:0;
+  font:inherit;color:var(--ink);cursor:pointer;text-align:right;min-width:0}
+.csec>.chead .cn{flex:0 0 auto;width:24px;height:24px;border-radius:8px;background:var(--soft);border:1px solid var(--line2);
+  display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--muted2)}
+.csec.open>.chead .cn{background:var(--gold-soft);border-color:var(--gold);color:var(--gold2)}
+.csec>.chead .ct{font-size:13.5px;font-weight:800;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.csec>.chead .cst{flex:0 1 auto;font-size:11px;font-weight:700;color:var(--muted);background:var(--soft2);border:1px solid var(--line);
+  border-radius:8px;padding:3px 8px;max-width:47%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.csec>.chead .cchev{flex:0 0 auto;width:16px;height:16px;color:var(--muted);transition:transform 260ms cubic-bezier(.16,.84,.3,1)}
+.csec.open>.chead .cchev{transform:rotate(180deg)}
+.csec>.cbody{display:none;padding:2px 14px 14px;border-top:1px solid var(--line)}
+.csec.open>.cbody{display:block}
+.clab{display:block;font-size:12px;font-weight:700;color:var(--muted2);margin:12px 0 6px}
+.cta{width:100%;box-sizing:border-box;min-height:84px;resize:vertical;padding:10px 12px;border:1px solid var(--line2);
+  border-radius:12px;background:var(--card);color:var(--text);font:inherit;font-size:13px;line-height:1.7}
+.cta:focus{outline:2px solid var(--gold-soft);outline-offset:1px;border-color:var(--gold)}
+.cmeta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-top:8px}
+.cnote{background:var(--wip-bg2);border:1px solid var(--wip-line);border-radius:12px;padding:9px 12px;font-size:12px;
+  color:var(--wip2);line-height:1.75;margin:12px 0 0}
+.cseg2{display:flex;gap:6px;margin:12px 0 10px;flex-wrap:wrap}
+.cseg2 .bseg{flex:1 1 46%;border:1px solid var(--line2);background:var(--card);border-radius:11px;height:36px;padding:0 10px}
+.cseg2 .bseg.on{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
+html[data-theme="dark"] .cseg2 .bseg.on{background:var(--gold);color:#0d131b;border-color:var(--gold)}
+.clist{max-height:320px;overflow:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;background:var(--soft2)}
+.clrow{display:grid;grid-template-columns:20px minmax(0,1fr);gap:9px;align-items:start;padding:9px 11px;border-bottom:1px solid var(--line);cursor:pointer}
+.clrow:last-child{border-bottom:0}
+.clrow input{margin:2px 0 0;width:16px;height:16px;accent-color:var(--gold)}
+.clrow .cn2{font-size:12.5px;font-weight:700;color:var(--ink);overflow-wrap:anywhere;display:block}
+.clrow .ce2{font-size:11.5px;color:var(--muted2);direction:ltr;text-align:right;overflow-wrap:anywhere;display:block;margin-top:2px}
+.clrow .cd2{font-size:10.5px;color:var(--muted);margin-top:2px;display:block}
+.crow2{display:grid;grid-template-columns:1fr;gap:0}
+@media(min-width:560px){.crow2{grid-template-columns:1fr 1fr;gap:0 14px}}
+.cchips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
+.cprev{background:var(--soft2);border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin:10px 0}
+.cprev .pk{font-size:11px;color:var(--muted);margin-bottom:2px}
+.cprev .pv{font-size:12.5px;color:var(--ink2);line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
+.cprev .pmsg{border-top:1px solid var(--line);padding-top:9px;margin-top:9px}
+.cprev .pmsg:first-child{border-top:0;padding-top:0;margin-top:0}
+.cjson{max-height:220px;overflow:auto;direction:ltr;text-align:left;background:var(--soft2);border:1px solid var(--line);
+  border-radius:12px;padding:10px 12px;font-size:11px;line-height:1.6;color:var(--muted2);margin:10px 0 0;
+  white-space:pre-wrap;overflow-wrap:anywhere;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.chint{font-size:11.5px;color:var(--muted);margin-top:9px;line-height:1.7}
+.stat .cs{font-size:11px;color:var(--muted);margin-top:4px}
+.crowline{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink2)}
+.crowline:first-child{border-top:0}
+.crowline .k{color:var(--muted);flex:0 0 auto}
+.crowline span:last-child{text-align:left;min-width:0;overflow-wrap:anywhere}
+.cempty{background:var(--soft2);border:1px dashed var(--line2);border-radius:12px;padding:14px;font-size:12px;
+  color:var(--muted);text-align:center;line-height:1.8}
+.cerr{color:var(--danger);font-size:12px;margin-top:9px;line-height:1.7}
+.linkbtn{background:transparent;border:0;font:inherit;font-size:11.5px;font-weight:700;color:#8a6a1f;cursor:pointer;padding:0}
+html[data-theme="dark"] .linkbtn{color:var(--gold2)}
+.cdayh,.cday{display:grid;grid-template-columns:minmax(0,1fr) 54px 50px 44px;gap:4px;align-items:center;
+  font-size:12px;padding:7px 2px;border-top:1px solid var(--line)}
+.cdayh{border-top:0;font-size:11px;color:var(--muted);font-weight:700}
+.cday span:not(:first-child),.cdayh span:not(:first-child){text-align:center;font-variant-numeric:tabular-nums}
 </style>
 <script>try{var _t=localStorage.getItem("hub_theme_v1")||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light");document.documentElement.setAttribute("data-theme",_t==="dark"?"dark":"light")}catch(e){}</script>
 <link rel="stylesheet" href="/fonts/cairo.css?v=1">
@@ -605,7 +680,8 @@ html[data-theme="dark"] .hero,html[data-theme="dark"] .cta{background:linear-gra
           <h2 id="heroHi">أهلًا بيك</h2>
           <p>متابعة كل الدومينات والداش بوردات في مكان واحد.</p>
           <div class="row">
-            <button class="solid" type="button" data-go="domains">افتح الدومينات</button>
+            <button class="solid" type="button" data-go="campaign">ابدأ الحملة</button>
+            <button type="button" data-go="domains">افتح الدومينات</button>
             <button type="button" data-go="companies">كل الشركات</button>
             <button type="button" data-go="reports">التقارير</button>
           </div>
@@ -777,6 +853,130 @@ html[data-theme="dark"] .hero,html[data-theme="dark"] .cta{background:linear-gra
         </div>
       </section>
 
+      <!-- CAMPAIGN -->
+      <section class="view" id="v-campaign" hidden>
+        <div class="camphead">
+          <h1 class="h1" style="margin-bottom:4px">الحملة</h1>
+          <button class="btn-ghost" type="button" data-go="home">رجوع</button>
+        </div>
+        <p class="sub1">جهّز الرسايل والجمهور والتوقيت، وبعد كده تابع الأرقام: اتبعت · مرتد · رد.</p>
+
+        <div class="buyseg" id="campSeg" role="tablist" aria-label="أقسام الحملة">
+          <span id="campSegInd" aria-hidden="true"></span>
+          <button class="bseg on" type="button" role="tab" aria-selected="true" data-cs="setup">إعداد الحملة</button>
+          <button class="bseg" type="button" role="tab" aria-selected="false" data-cs="nums">أرقام الحملة</button>
+        </div>
+
+        <!-- pane: setup -->
+        <div class="bpane" id="cp-setup" data-cp="setup">
+          <div class="cacc" id="cacc">
+
+            <section class="csec open" data-s="msg">
+              <button class="chead" type="button" aria-expanded="true">
+                <span class="cn">1</span><span class="ct">الرسايل</span><span class="cst" id="cst-msg">0 من 3</span>
+                <svg class="i cchev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="cbody">
+                <label class="clab" for="campName" style="margin-top:12px">اسم الحملة</label>
+                <input id="campName" type="text" placeholder="مثال: حملة ديسمبر — StylishBarber" autocomplete="off" style="width:100%;box-sizing:border-box">
+                <div class="cnote">بين كل رسالة والتانية <b>3 أيام</b> — الأولية يوم 1، الفولو الأولى يوم 4، الفولو التانية يوم 7.</div>
+                <label class="clab" for="cm1">الرسالة الأولية</label>
+                <textarea class="cta" id="cm1" rows="5" placeholder="نص الرسالة الأولية…"></textarea>
+                <div class="cmeta"><span id="cm1n">0 حرف</span></div>
+                <label class="clab" for="cm2">الفولو الأولى <span style="font-weight:600;color:var(--muted)">· يوم 4</span></label>
+                <textarea class="cta" id="cm2" rows="4" placeholder="نص الفولو الأولى…"></textarea>
+                <div class="cmeta"><span id="cm2n">0 حرف</span></div>
+                <label class="clab" for="cm3">الفولو التانية <span style="font-weight:600;color:var(--muted)">· يوم 7</span></label>
+                <textarea class="cta" id="cm3" rows="4" placeholder="نص الفولو التانية…"></textarea>
+                <div class="cmeta"><span id="cm3n">0 حرف</span><button class="solid" type="button" data-cnext="aud">التالي: الجمهور</button></div>
+              </div>
+            </section>
+
+            <section class="csec" data-s="aud">
+              <button class="chead" type="button" aria-expanded="false">
+                <span class="cn">2</span><span class="ct">الجمهور</span><span class="cst" id="cst-aud">مش محدد</span>
+                <svg class="i cchev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="cbody">
+                <div class="cseg2" id="audMode" role="tablist" aria-label="مصدر الجمهور">
+                  <button class="bseg on" type="button" role="tab" aria-selected="true" data-am="emails">قايمة إيميلات</button>
+                  <button class="bseg" type="button" role="tab" aria-selected="false" data-am="companies">شركات عندي <b id="audCoN"></b></button>
+                </div>
+                <div id="audEmails">
+                  <label class="clab" for="audList" style="margin-top:0">إيميل في كل سطر (أو مفصولين بفاصلة)</label>
+                  <textarea class="cta" id="audList" rows="6" placeholder="name@company.com&#10;info@company.com"></textarea>
+                  <div class="cmeta"><span id="audStat">0 إيميل صالح</span></div>
+                </div>
+                <div id="audCompanies" hidden>
+                  <input id="audQ" type="search" placeholder="فلتر بالاسم أو الإيميل…" autocomplete="off" aria-label="فلتر الشركات" style="width:100%;box-sizing:border-box;margin:0 0 8px">
+                  <div class="clist" id="audListBox"></div>
+                  <div class="cmeta">
+                    <span id="audPickN">0 مختار</span>
+                    <span><button class="linkbtn" id="audAll" type="button">اختار الكل</button> · <button class="linkbtn" id="audNone" type="button">شيل الكل</button></span>
+                  </div>
+                </div>
+                <div class="cmeta"><span class="chint" style="margin:0">الإيميلات المؤكدة بس اللي بتظهر في القايمة.</span><button class="solid" type="button" data-cnext="time">التالي: التوقيت</button></div>
+              </div>
+            </section>
+
+            <section class="csec" data-s="time">
+              <button class="chead" type="button" aria-expanded="false">
+                <span class="cn">3</span><span class="ct">التوقيت</span><span class="cst" id="cst-time">مش محدد</span>
+                <svg class="i cchev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="cbody">
+                <div class="crow2">
+                  <div><label class="clab" for="campDate">تاريخ البداية</label><input id="campDate" type="date" style="width:100%;box-sizing:border-box"></div>
+                  <div><label class="clab" for="campTime">الساعة (بتوقيت القاهرة)</label><input id="campTime" type="time" value="09:00" style="width:100%;box-sizing:border-box"></div>
+                </div>
+                <div class="cchips">
+                  <button class="chip" type="button" data-when="1">بكرة</button>
+                  <button class="chip" type="button" data-when="3">بعد 3 أيام</button>
+                  <button class="chip" type="button" data-when="7">الأسبوع الجاي</button>
+                </div>
+                <div class="cmeta"><span id="campTimeOut">مفيش توقيت محدد</span><button class="solid" id="campSetTime" type="button">حدد التوقيت</button></div>
+              </div>
+            </section>
+
+            <section class="csec" data-s="rev">
+              <button class="chead" type="button" aria-expanded="false">
+                <span class="cn">4</span><span class="ct">المراجعة والبدء</span><span class="cst" id="cst-rev">ناقص</span>
+                <svg class="i cchev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="cbody">
+                <div id="campRev"></div>
+                <div class="cmeta" style="justify-content:flex-start"><button class="solid" id="campStart" type="button">بدء الحملة</button></div>
+                <div id="campOut" hidden>
+                  <div class="cmeta" style="margin-top:14px"><b style="font-size:12.5px;color:var(--ink)">المعاينة النهائية</b></div>
+                  <div class="cprev" id="campPrev"></div>
+                  <div class="cmeta" style="justify-content:flex-start;gap:10px">
+                    <button class="solid" id="campCopy" type="button">انسخ الإعداد</button>
+                    <button class="btn-ghost" id="campDown" type="button">حمّل ملف</button>
+                    <button class="btn-ghost" type="button" data-cs2="nums">افتح الأرقام</button>
+                  </div>
+                  <div class="chint">الإرسال بيتم من هيما بعد ما تستلم الإعداد.</div>
+                  <div class="cmeta" style="margin-top:12px"><span>نفس الإعداد بصيغة JSON (اختياري)</span></div>
+                  <pre class="cjson" id="campJson"></pre>
+                </div>
+                <div class="chint">الإعداد بيتحفظ على الجهاز ده، فلو قفلت الصفحة وفتحتها تاني هتلاقيه زي ما هو.</div>
+              </div>
+            </section>
+
+          </div>
+        </div>
+
+        <!-- pane: numbers -->
+        <div class="bpane" id="cp-nums" data-cp="nums" hidden>
+          <div class="stats" id="campStats"></div>
+          <div class="cmeta" style="margin:0 0 12px"><span id="campUpd">—</span></div>
+          <div id="campDayWrap" hidden>
+            <div class="cdayh"><span>اليوم</span><span>اتبعت</span><span>مرتد</span><span>رد</span></div>
+            <div id="campDays"></div>
+          </div>
+          <div class="cempty" id="campEmpty">مفيش أرقام لسه — ملف الأرقام بيتحدّث أول ما الحملة تبدأ، والأرقام بتظهر بتاريخ آخر تحديث.</div>
+        </div>
+      </section>
+
       <!-- DASHBOARD -->
       <section class="view" id="v-dash" hidden>
         <div class="dbar">
@@ -801,7 +1001,7 @@ html[data-theme="dark"] .hero,html[data-theme="dark"] .cta{background:linear-gra
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-30au";
+  var APP_BUILD="2026-12-30av";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -1105,13 +1305,14 @@ html[data-theme="dark"] .hero,html[data-theme="dark"] .cta{background:linear-gra
 
   function go(v){
     view=v;
-    ["home","domains","companies","buy","reports","account","dash","page"].forEach(function(k){ el("v-"+k).hidden=(k!==v) });
+    ["home","domains","companies","buy","reports","campaign","account","dash","page"].forEach(function(k){ el("v-"+k).hidden=(k!==v) });
     if(v!=="dash") document.body.classList.remove("dashing");
     el("tabbar").innerHTML=navHTML(); el("sidenav").innerHTML=sideHTML();
     window.scrollTo(0,0);
     try{ document.body.scrollTop=0; document.documentElement.scrollTop=0; }catch(e){}
     if(v!=="dash" && v!=="page") setRoute("#/"+v);
     if(v==="buy"){ try{ buyShow(BUYSEG,true) }catch(e){} }
+    if(v==="campaign"){ try{ cWire(); cRestore(); cChips(); cRev(); campShow(CSEG,true) }catch(e){ window.__CAMPERR=(e&&e.stack)||String(e); try{ console.error("CAMPERR",e) }catch(x){} } }
     try{ MOTION.tabbar(); MOTION.bell() }catch(e){}
     try{ MOTION.refresh() }catch(e){}
   }
@@ -1122,7 +1323,7 @@ html[data-theme="dark"] .hero,html[data-theme="dark"] .cta{background:linear-gra
     var m=h.match(/^#\/d\/(.+)$/);
     if(m){ try{ openDash(decodeURIComponent(m[1])); return }catch(e){} }
     var v=(h.match(/^#\/([a-z]+)$/)||[])[1];
-    if(v && ["home","domains","companies","buy","reports","account"].indexOf(v)>=0){ go(v); return }
+    if(v && ["home","domains","companies","buy","reports","campaign","account"].indexOf(v)>=0){ go(v); return }
     go("domains");
   }
 
@@ -2058,6 +2259,345 @@ html[data-theme="dark"] .hero,html[data-theme="dark"] .cta{background:linear-gra
   }
   function closeDash(){ document.body.classList.remove("dashing"); el("frame").srcdoc=""; go("domains"); setRoute("#/domains") }
 
+  /* ---------- campaign: setup + numbers ---------- */
+  var CKEY="hub_campaign_v1", CSEG="setup", CSTATS=null, CSTATS_TRIED=false, COPEN="msg", CWIRED=false;
+  function cGet(){ try{ return JSON.parse(localStorage.getItem(CKEY)||"{}")||{} }catch(e){ return {} } }
+  function cPut(o){ try{ localStorage.setItem(CKEY,JSON.stringify(o)) }catch(e){} }
+  function cD(){ var o=cGet(); return o.setup||{} }
+  function cPatch(p){ var o=cGet(); o.setup=Object.assign({},o.setup||{},p); cPut(o); cChips(); cRev() }
+  function cValidEmail(e){ return /^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$/.test(String(e||"").trim()) }
+  function cUniq(a){ var s={},o=[]; a.forEach(function(x){ var k=String(x).toLowerCase(); if(!s[k]){ s[k]=1; o.push(k) } }); return o }
+  function cCoRows(){
+    var out=[], seen={};
+    allCompanies().forEach(function(r){
+      var c=r.c, e=String(c.e||"").trim().toLowerCase();
+      if(c.et!=="✅" || !cValidEmail(e)) return;
+      if(/made4/i.test(String(c.n||""))) return;
+      if(seen[e]) return; seen[e]=1;
+      out.push({n:String(c.n||""),e:e,d:String(r.dom||"")});
+    });
+    out.sort(function(a,b){ return a.n.localeCompare(b.n,"ar") });
+    return out;
+  }
+  function cAudience(){
+    var st=cD(), mode=st.aud_mode||"emails";
+    if(mode==="emails") return cUniq(String(st.etext||"").split(/[\s,;]+/).filter(cValidEmail));
+    var rows=cCoRows(), pick=st.picked;
+    return cUniq(rows.filter(function(r){ return !pick || pick.indexOf(r.e)>=0 }).map(function(r){ return r.e }));
+  }
+  function cMsgs(){ var st=cD(); return [String(st.m1||""),String(st.m2||""),String(st.m3||"")] }
+  function cWhenText(){
+    var st=cD(); if(!st.date) return "";
+    var t=st.time||"09:00", p=String(t).split(":"), hh=+p[0]||0, mm=p[1]||"00";
+    var h12=hh%12; if(h12===0) h12=12;
+    return fmtDate(st.date)+" — "+h12+":"+mm+" "+(hh<12?"ص":"م");
+  }
+  function cReady(){
+    var m=cMsgs(), a=cAudience(), st=cD(), missing=[];
+    if(!m[0].trim()) missing.push("الرسالة الأولية");
+    if(!m[1].trim()) missing.push("الفولو الأولى");
+    if(!m[2].trim()) missing.push("الفولو التانية");
+    if(!a.length) missing.push("الجمهور");
+    if(!st.date) missing.push("التوقيت");
+    return {ok:!missing.length, missing:missing, msgs:m, aud:a};
+  }
+  function cChips(){
+    var r=cReady(), st=cD();
+    var m1=el("cst-msg"); if(m1) m1.textContent=r.msgs.filter(function(x){return x.trim()}).length+" من 3";
+    var m2=el("cst-aud"); if(m2) m2.textContent=(r.aud.length?num(r.aud.length)+" إيميل":"مش محدد");
+    var m3=el("cst-time"); if(m3) m3.textContent=(cWhenText()||"مش محدد");
+    var m4=el("cst-rev"); if(m4) m4.textContent=(r.ok?"جاهز":"ناقص "+r.missing.length);
+    [["cm1n",0],["cm2n",1],["cm3n",2]].forEach(function(p){ var n=el(p[0]); if(n) n.textContent=r.msgs[p[1]].length+" حرف" });
+    var as=el("audStat");
+    if(as){ var bad=String(st.etext||"").split(/[\s,;]+/).filter(function(x){return x && !cValidEmail(x)}).length;
+      as.textContent=r.aud.length+" إيميل صالح"+(bad?" · "+bad+" مرفوض":"") }
+    var ap=el("audPickN");
+    if(ap){ var rows=cCoRows(), pick=st.picked;
+      var n=rows.filter(function(x){ return !pick || pick.indexOf(x.e)>=0 }).length;
+      ap.textContent=n+" مختار من "+rows.length }
+    var an=el("audCoN"); if(an) an.textContent="· "+cCoRows().length;
+    var to=el("campTimeOut"); if(to) to.textContent=(cWhenText()?("تبدأ: "+cWhenText()):"مفيش توقيت محدد");
+    [].slice.call(document.querySelectorAll("#audMode .bseg")).forEach(function(b){
+      var on=b.getAttribute("data-am")===(st.aud_mode||"emails");
+      b.classList.toggle("on",on); b.setAttribute("aria-selected",on?"true":"false") });
+    var ae=el("audEmails"), ac=el("audCompanies");
+    if(ae&&ac){ var em=(st.aud_mode||"emails")==="emails"; ae.hidden=!em; ac.hidden=em }
+  }
+  function cOpen(sec){
+    COPEN=sec;
+    [].slice.call(document.querySelectorAll("#cacc .csec")).forEach(function(x){
+      var on=x.getAttribute("data-s")===sec;
+      x.classList.toggle("open",on);
+      var h=x.querySelector(".chead"); if(h) h.setAttribute("aria-expanded",on?"true":"false");
+    });
+    if(sec==="aud") cRenderCo();
+    if(sec==="rev") cRev();
+  }
+  function cRenderCo(){
+    var box=el("audListBox"); if(!box) return;
+    var rows=cCoRows(), st=cD(), pick=st.picked;
+    if(!pick){ pick=rows.map(function(r){return r.e}); var o=cGet(); o.setup=Object.assign({},o.setup||{},{picked:pick}); cPut(o); st=o.setup }
+    var q=(el("audQ")&&el("audQ").value||"").trim().toLowerCase();
+    var list=rows.filter(function(r){ return !q || (r.n+" "+r.e+" "+r.d).toLowerCase().indexOf(q)>=0 });
+    box.innerHTML=list.map(function(r){
+      var on=pick.indexOf(r.e)>=0;
+      return '<label class="clrow"><input type="checkbox" data-e="'+esc(r.e)+'"'+(on?' checked':'')+'>'+
+        '<span><span class="cn2">'+esc(r.n)+'</span><span class="ce2">'+esc(r.e)+'</span><span class="cd2">'+esc(r.d)+'</span></span></label>';
+    }).join("")||'<div class="clrow"><span></span><span class="cn2">مفيش شركة مطابقة.</span></div>';
+    cChips();
+  }
+  function cRev(){
+    var box=el("campRev"); if(!box) return;
+    var r=cReady(), mode=(cD().aud_mode||"emails")==="emails"?"قايمة إيميلات":"شركات عندي";
+    box.innerHTML=
+      '<div class="crowline"><span class="k">اسم الحملة</span><span>'+esc(String(cD().name||"").trim()||"—")+'</span></div>'+
+      '<div class="crowline"><span class="k">الجمهور</span><span>'+(r.aud.length?num(r.aud.length)+" إيميل · "+mode:"مش محدد")+'</span></div>'+
+      '<div class="crowline"><span class="k">التوقيت</span><span>'+(cWhenText()||"مش محدد")+'</span></div>'+
+      '<div class="crowline"><span class="k">الرسايل</span><span>'+r.msgs.filter(function(x){return x.trim()}).length+' من 3 · بينهم 3 أيام</span></div>'+
+      (r.ok?'<div class="crowline"><span class="k">الحالة</span><span>جاهز للبدء</span></div>':
+        '<div class="cerr">ناقص: '+esc(r.missing.join(" · "))+'</div>');
+  }
+  function cBuildJson(){
+    var r=cReady(), st=cD();
+    var o={
+      type:"campaign_setup", version:1,
+      created_at:new Date().toISOString(),
+      audience:{mode:(st.aud_mode||"emails"), count:r.aud.length, emails:r.aud},
+      messages:{initial:r.msgs[0], followup_1:r.msgs[1], followup_2:r.msgs[2]},
+      timing:{start_date:st.date||"", start_time:st.time||"09:00", timezone:"Africa/Cairo", gap_days:3},
+      note:"الإرسال بيتم من هيما بعد ما تستلم الإعداد"
+    };
+    return JSON.stringify(o,null,2);
+  }
+  function cStart(){
+    var r=cReady();
+    if(!r.ok){
+      var first = r.missing.indexOf("الجمهور")>=0 ? "aud" : (r.missing.indexOf("التوقيت")>=0 ? "time" : "msg");
+      cOpen(first);
+      var rv=el("campRev"); if(rv) rv.innerHTML='<div class="cerr">ناقص: '+esc(r.missing.join(" · "))+'</div>';
+      return;
+    }
+    var js=cBuildJson(), o=cGet();
+    o.started=true; o.started_at=new Date().toISOString(); o.export=js; cPut(o);
+    var st=cD();
+    el("campPrev").innerHTML=
+      '<div class="pmsg"><div class="pk">الجمهور · '+num(r.aud.length)+' إيميل ('+((st.aud_mode||"emails")==="emails"?"قايمة إيميلات":"شركات عندي")+')</div>'+
+        '<div class="pv" style="font-size:11.5px">'+esc(r.aud.slice(0,6).join(", "))+(r.aud.length>6?" …":"")+'</div></div>'+
+      '<div class="pmsg"><div class="pk">التوقيت</div><div class="pv">'+esc(cWhenText())+' · بين كل رسالة 3 أيام</div></div>'+
+      '<div class="pmsg"><div class="pk">الرسالة الأولية</div><div class="pv">'+esc(r.msgs[0])+'</div></div>'+
+      '<div class="pmsg"><div class="pk">الفولو الأولى · يوم 4</div><div class="pv">'+esc(r.msgs[1])+'</div></div>'+
+      '<div class="pmsg"><div class="pk">الفولو التانية · يوم 7</div><div class="pv">'+esc(r.msgs[2])+'</div></div>';
+    el("campJson").textContent=js;
+    el("campOut").hidden=false;
+    try{ MOTION.stagger([el("campPrev")]) }catch(e){}
+  }
+  function cCopyText(){
+    var r=cReady(), st=cD(), today=fmtDate(new Date().toISOString().slice(0,10));
+    var nm=String(st.name||"").trim()||("حملة "+today);
+    var L=[];
+    L.push("حملة إيميل جاهزة للتنفيذ");
+    L.push("اسم الحملة: "+nm+" — "+today);
+    L.push("");
+    L.push("— الرسايل (بين كل رسالة والتانية 3 أيام)");
+    L.push("1) الرسالة الأولية — يوم 1");
+    L.push(r.msgs[0]||"");
+    L.push("");
+    L.push("2) الفولو الأولى — يوم 4");
+    L.push(r.msgs[1]||"");
+    L.push("");
+    L.push("3) الفولو التانية — يوم 7");
+    L.push(r.msgs[2]||"");
+    L.push("");
+    L.push("— الجمهور ("+num(r.aud.length)+")");
+    if((st.aud_mode||"emails")==="emails"){
+      r.aud.forEach(function(e,i){ L.push((i+1)+". "+e) });
+    } else {
+      cCoRows().filter(function(x){ return r.aud.indexOf(x.e)>=0 }).forEach(function(x,i){ L.push((i+1)+". "+x.n+" — "+x.e) });
+    }
+    L.push("");
+    L.push("— التوقيت");
+    L.push("البداية: "+cWhenText()+" — Africa/Cairo");
+    L.push("بين كل رسالة والتانية: 3 أيام");
+    L.push("");
+    L.push("— تعليمات التنفيذ");
+    L.push("• 3 متابعات كحد أقصى.");
+    L.push("• الإرسال من جيميل نيكول.");
+    L.push("• من غير أسعار في الرسايل — السعر بعد الرد.");
+    L.push("• كل إيميل بتوقيع Nicole + العنوان البريدي + سطر opt-out.");
+    L.push("");
+    L.push("ابعتها لهيما في الشات");
+    return L.join("\n");
+  }
+  function cDownload(){
+    var txt=cCopyText();
+    var nm="campaign-"+((cD().date)||new Date().toISOString().slice(0,10))+".txt";
+    try{
+      var blob=new Blob(["\ufeff"+txt],{type:"text/plain;charset=utf-8"});
+      var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=nm;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ try{ URL.revokeObjectURL(a.href) }catch(e){} },4000);
+      var b=el("campDown"); if(b){ var o=b.textContent; b.textContent="اتحمّل ✓"; setTimeout(function(){ b.textContent=o },1800) }
+    }catch(e){}
+  }
+  function cCopy(){
+    var txt=cCopyText();
+    var btn=el("campCopy"), old=btn?btn.textContent:"";
+    var done=function(){ if(btn){ btn.textContent="اتنسخ ✓"; setTimeout(function(){ btn.textContent=old },1800) } };
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done,function(){ cCopyFallback(txt,done) }); return }
+    }catch(e){}
+    cCopyFallback(txt,done);
+  }
+  function cCopyFallback(txt,done){
+    try{ var t=document.createElement("textarea"); t.value=txt; t.style.position="fixed"; t.style.opacity="0";
+      document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); done() }catch(e){}
+  }
+  function cN(v){ return (v==null||v===""||isNaN(+v))?"—":num(+v) }
+  function cRenderNums(){
+    var box=el("campStats"); if(!box) return;
+    var s=CSTATS, days=(s&&Array.isArray(s.days))?s.days.filter(function(d){ return d&&d.date }):[];
+    var tot={sent:null,bounced:null,replied:null}, any=false;
+    days.forEach(function(d){ ["sent","bounced","replied"].forEach(function(k){
+      if(d[k]!=null&&d[k]!==""&&!isNaN(+d[k])){ tot[k]=(tot[k]==null?0:tot[k])+(+d[k]); any=true } }) });
+    var last=days.slice().sort(function(a,b){ return String(b.date).localeCompare(String(a.date)) })[0];
+    box.innerHTML=[["sent","اتبعت"],["bounced","مرتد"],["replied","رد"]].map(function(p){
+      var k=p[0], v=(last&&last[k]!=null&&last[k]!==""&&!isNaN(+last[k]))?("آخر يوم ("+fmtDate(last.date)+"): "+num(+last[k])):"آخر يوم: —";
+      return '<div class="stat"><div class="k">'+p[1]+'</div><div class="v">'+cN(tot[k])+'</div><div class="cs">'+v+'</div></div>';
+    }).join("");
+    var up=el("campUpd"), stamp=s&&(s.updated_at||s.generated_at);
+    if(up) up.textContent=stamp?("آخر تحديث للملف: "+fmtClock(stamp)):"مفيش ملف أرقام لسه";
+    var wrap=el("campDayWrap"), emp=el("campEmpty"), dl=el("campDays");
+    if(any&&days.length){
+      dl.innerHTML=days.slice().sort(function(a,b){ return String(b.date).localeCompare(String(a.date)) }).map(function(d){
+        return '<div class="cday"><span>'+fmtDate(d.date)+'</span><span>'+cN(d.sent)+'</span><span>'+cN(d.bounced)+'</span><span>'+cN(d.replied)+'</span></div>';
+      }).join("");
+      wrap.hidden=false; emp.hidden=true;
+    } else { wrap.hidden=true; emp.hidden=false }
+    try{ MOTION.countUp(box) }catch(e){}
+  }
+  function cLoadStats(cb){
+    if(CSTATS_TRIED){ if(cb) cb(); return }
+    CSTATS_TRIED=true;
+    fetch("/stats.json?t="+Date.now(),{cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json() })
+      .then(function(j){ CSTATS=j||null; if(cb) cb() })
+      .catch(function(){ CSTATS=null; if(cb) cb() });
+  }
+  function campInd(){
+    var bar=el("campSeg"), ind=el("campSegInd"); if(!bar||!ind) return;
+    var on=bar.querySelector(".bseg.on"), box=el("v-campaign");
+    if(!on||!box||box.hidden){ ind.style.opacity="0"; return }
+    var r=on.getBoundingClientRect(), br=bar.getBoundingClientRect();
+    if(!r.width){ ind.style.opacity="0"; return }
+    ind.style.opacity="1"; ind.style.width=r.width+"px";
+    ind.style.transform="translateX("+(r.left-br.left)+"px)";
+  }
+  function campShow(seg,anim){
+    if(!seg) seg="setup";
+    if(!el("cp-"+seg)) seg="setup";
+    CSEG=seg;
+    [].slice.call(document.querySelectorAll("#campSeg .bseg")).forEach(function(b){
+      var on=b.getAttribute("data-cs")===seg;
+      b.classList.toggle("on",on); b.setAttribute("aria-selected",on?"true":"false");
+    });
+    [].slice.call(document.querySelectorAll("#v-campaign .bpane")).forEach(function(p){ p.hidden=p.getAttribute("data-cp")!==seg });
+    if(seg==="nums"){ cLoadStats(function(){ cRenderNums() }) }
+    if(anim!==false && !buyRM()){
+      var cards=[].slice.call((el("cp-"+seg)||document).querySelectorAll(".csec, .stat"));
+      cards.forEach(function(c){ c.classList.remove("m-in"); c.classList.add("m-prep"); c.style.transitionDelay="" });
+      void (el("cp-"+seg)||{}).offsetWidth;
+      cards.forEach(function(c,i){ c.style.transitionDelay=(Math.min(i,8)*65)+"ms"; c.classList.add("m-in") });
+      setTimeout(function(){ cards.forEach(function(c){ c.classList.add("m-in") }) },1100);
+    }
+    requestAnimationFrame(campInd); setTimeout(campInd,420);
+  }
+  function cRestore(){
+    var st=cD();
+    if(el("campName")&&!el("campName").value) el("campName").value=st.name||"";
+    if(el("cm1")&&!el("cm1").value) el("cm1").value=st.m1||"";
+    if(el("cm2")&&!el("cm2").value) el("cm2").value=st.m2||"";
+    if(el("cm3")&&!el("cm3").value) el("cm3").value=st.m3||"";
+    if(el("audList")&&!el("audList").value) el("audList").value=st.etext||"";
+    if(el("campDate")&&st.date) el("campDate").value=st.date;
+    if(el("campTime")&&st.time) el("campTime").value=st.time;
+    if(st.export&&el("campJson")){ el("campJson").textContent=st.export; if(el("campOut")) el("campOut").hidden=false; if(startedOk(st)) cStartPreview() }
+  }
+  function startedOk(st){ return !!(st&&st.started) }
+  function cStartPreview(){
+    /* rebuild the preview from the saved draft without re-saving */
+    var r=cReady(), st=cD();
+    if(!r.ok) return;
+    el("campPrev").innerHTML=
+      '<div class="pmsg"><div class="pk">الجمهور · '+num(r.aud.length)+' إيميل ('+((st.aud_mode||"emails")==="emails"?"قايمة إيميلات":"شركات عندي")+')</div>'+
+        '<div class="pv" style="font-size:11.5px">'+esc(r.aud.slice(0,6).join(", "))+(r.aud.length>6?" …":"")+'</div></div>'+
+      '<div class="pmsg"><div class="pk">التوقيت</div><div class="pv">'+esc(cWhenText())+' · بين كل رسالة 3 أيام</div></div>'+
+      '<div class="pmsg"><div class="pk">الرسالة الأولية</div><div class="pv">'+esc(r.msgs[0])+'</div></div>'+
+      '<div class="pmsg"><div class="pk">الفولو الأولى · يوم 4</div><div class="pv">'+esc(r.msgs[1])+'</div></div>'+
+      '<div class="pmsg"><div class="pk">الفولو التانية · يوم 7</div><div class="pv">'+esc(r.msgs[2])+'</div></div>';
+  }
+  function cWire(){
+    if(CWIRED) return; CWIRED=true;
+    var bar=el("campSeg");
+    if(bar) bar.addEventListener("click",function(e){
+      var b=e.target.closest(".bseg"); if(!b) return; campShow(b.getAttribute("data-cs"),true);
+    });
+    document.addEventListener("click",function(e){
+      var t=e.target.closest("[data-cs2]"); if(t){ campShow(t.getAttribute("data-cs2"),true); return }
+      var n=e.target.closest("[data-cnext]"); if(n){ cOpen(n.getAttribute("data-cnext")); return }
+    });
+    var acc=el("cacc");
+    if(acc) acc.addEventListener("click",function(e){
+      var h=e.target.closest(".chead"); if(!h) return;
+      var sec=h.parentNode.getAttribute("data-s");
+      cOpen(COPEN===sec?"":sec);
+    });
+    [["campName","name"],["cm1","m1"],["cm2","m2"],["cm3","m3"],["audList","etext"]].forEach(function(p){
+      var t=el(p[0]); if(!t) return;
+      t.addEventListener("input",function(){ var o={}; o[p[1]]=t.value; cPatch(o) });
+    });
+    var am=el("audMode");
+    if(am) am.addEventListener("click",function(e){
+      var b=e.target.closest(".bseg"); if(!b) return;
+      cPatch({aud_mode:b.getAttribute("data-am")});
+      if(b.getAttribute("data-am")==="companies") cRenderCo();
+    });
+    var q=el("audQ"); if(q) q.addEventListener("input",function(){ cRenderCo() });
+    var lb=el("audListBox");
+    if(lb) lb.addEventListener("change",function(e){
+      var c=e.target; if(!c||c.type!=="checkbox") return;
+      var em=c.getAttribute("data-e"), o=cGet(); o.setup=o.setup||{};
+      var pick=(o.setup.picked||cCoRows().map(function(r){return r.e})).slice();
+      var i=pick.indexOf(em);
+      if(c.checked){ if(i<0) pick.push(em) } else if(i>=0) pick.splice(i,1);
+      o.setup.picked=pick; cPut(o); cChips(); cRev();
+    });
+    var aa=el("audAll"), an=el("audNone");
+    if(aa) aa.addEventListener("click",function(){ var o=cGet(); o.setup=o.setup||{}; o.setup.picked=cCoRows().map(function(r){return r.e}); cPut(o); cRenderCo() });
+    if(an) an.addEventListener("click",function(){ var o=cGet(); o.setup=o.setup||{}; o.setup.picked=[]; cPut(o); cRenderCo() });
+    [].slice.call(document.querySelectorAll("[data-when]")).forEach(function(b){
+      b.addEventListener("click",function(){
+        var n=+b.getAttribute("data-when"), d=new Date(); d.setDate(d.getDate()+n);
+        var p=function(x){ return ("0"+x).slice(-2) };
+        var v=d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());
+        if(el("campDate")) el("campDate").value=v;
+        cPatch({date:v, time:(el("campTime")&&el("campTime").value)||"09:00"});
+      });
+    });
+    var cd=el("campDate"), ct=el("campTime");
+    if(cd) cd.addEventListener("change",function(){ cPatch({date:cd.value}) });
+    if(ct) ct.addEventListener("change",function(){ cPatch({time:ct.value||"09:00"}) });
+    var st=el("campSetTime");
+    if(st) st.addEventListener("click",function(){
+      var d=el("campDate")?el("campDate").value:"", t=el("campTime")?el("campTime").value:"09:00";
+      if(!d){ var to=el("campTimeOut"); if(to){ to.textContent="اختار تاريخ الأول"; to.style.color="var(--danger)" } return }
+      var to2=el("campTimeOut"); if(to2) to2.style.color="";
+      cPatch({date:d, time:t||"09:00"});
+      cOpen("rev");
+    });
+    var cs=el("campStart"); if(cs) cs.addEventListener("click",cStart);
+    var cp=el("campCopy"); if(cp) cp.addEventListener("click",cCopy);
+    var cdw=el("campDown"); if(cdw) cdw.addEventListener("click",cDownload);
+  }
+
   function unlocked(p,user){
     payload=p; currentUser=user||"";
     if(payload.build && payload.build!==APP_BUILD && location.search.indexOf("b="+payload.build)<0){
@@ -2066,7 +2606,8 @@ html[data-theme="dark"] .hero,html[data-theme="dark"] .cta{background:linear-gra
     }
     (payload.domains||[]).forEach(function(d){ d.n=parseInt(String(d.n==null?0:d.n).replace(/[^\d]/g,''),10)||0 });
     if(currentUser){ el("who").innerHTML='مرحبًا <b>'+esc(currentUser)+'</b>'; el("whoSide").innerHTML='مرحبًا <b>'+esc(currentUser)+'</b>' }
-    var rec=readRec(); recExp=(rec&&rec.exp)||0;
+  
+  var rec=readRec(); recExp=(rec&&rec.exp)||0;
     try{ recPersist=!!localStorage.getItem(SKEY) }catch(e){}
     if(el("acBuild")) el("acBuild").textContent=APP_BUILD;
     if(el("buildline")) el("buildline").textContent=APP_BUILD;
