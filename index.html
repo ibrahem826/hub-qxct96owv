@@ -610,6 +610,8 @@ html[data-theme="dark"] .linkbtn{color:var(--gold2)}
 .autobar .flash{font-size:10px;font-weight:800;color:var(--ok);background:var(--ok-bg);border:1px solid var(--ok-line);
   border-radius:7px;padding:1px 6px;opacity:0;transform:translateY(-2px);transition:opacity .25s ease,transform .25s ease}
 .autobar .flash.on{opacity:1;transform:translateY(0)}
+.autobar .newb{opacity:1;transform:none;cursor:pointer;font-family:inherit;border-color:var(--wip-line);
+  background:var(--wip-bg2);color:var(--wip2)}
 /* ---------- potential buyers (domain page) ---------- */
 .bh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .bat{font-size:11px;color:var(--muted)}
@@ -774,6 +776,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
       <span class="dot" aria-hidden="true"></span>
       <span id="autoTxt">آخر تحديث: —</span>
       <span class="flash" id="autoFlash" hidden>اتحدّث</span>
+      <button class="flash newb" id="autoNew" type="button" hidden>في تحديث — اضغط</button>
     </div>
 
     <main>
@@ -1104,7 +1107,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-30bq";
+  var APP_BUILD="2026-12-30br";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -2812,6 +2815,15 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
       }
       AUTOHASH.strength=h;
     }));
+    jobs.push(autoGet("/build.json").then(function(txt){
+      if(!txt) return;
+      var h=autoHash(txt);
+      if(!AUTOHASH.build){ AUTOHASH.build=h; return }
+      if(AUTOHASH.build===h) return;
+      AUTOHASH.build=h;
+      var j=null; try{ j=JSON.parse(txt) }catch(e){}
+      if(j&&j.build&&j.build!==APP_BUILD) autoNewBuild(j.build);
+    }));
     jobs.push(autoGet("/buyers.js").then(function(txt){
       if(!txt) return;
       var h=autoHash(txt);
@@ -2836,6 +2848,24 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
       return changed;
     }).catch(function(){ return false });
   }
+  function autoSafeToReload(){
+    try{
+      var a=document.activeElement;
+      if(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return false;
+      if(a && a.isContentEditable) return false;
+      var g=el("gate"); if(g && !g.hidden) return false;      /* login form on screen */
+    }catch(e){}
+    return true;
+  }
+  function autoNewBuild(build){
+    try{ if(sessionStorage.getItem("hub_autoreload")===build) return }catch(e){}
+    if(autoSafeToReload()){
+      try{ sessionStorage.setItem("hub_autoreload",build) }catch(e){}
+      location.replace(location.pathname+"?b="+encodeURIComponent(build)+(location.hash||""));
+      return;
+    }
+    var c=el("autoNew"); if(c){ c.hidden=false; c.setAttribute("data-build",build) }
+  }
   function autoSchedule(){
     if(AUTOTIMER){ clearInterval(AUTOTIMER); AUTOTIMER=null }
     if(document.hidden) return;                       /* paused while the tab is hidden */
@@ -2850,6 +2880,12 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
       autoApply(); autoSchedule();
     });
     window.addEventListener("online",function(){ autoApply() });
+    var nb=el("autoNew");
+    if(nb) nb.addEventListener("click",function(){
+      var b=nb.getAttribute("data-build")||"";
+      try{ sessionStorage.setItem("hub_autoreload",b) }catch(e){}
+      location.replace(location.pathname+"?b="+encodeURIComponent(b)+(location.hash||""));
+    });
     window.addEventListener("offline",function(){ /* keep showing the last copy */ });
   }
 
@@ -3336,7 +3372,19 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
   window.addEventListener("hashchange",function(){ if(payload) applyRoute(); });
 
   if("serviceWorker" in navigator){
-    window.addEventListener("load",function(){ navigator.serviceWorker.register("/sw.js").catch(function(){}); });
+    window.addEventListener("load",function(){
+      navigator.serviceWorker.register("/sw.js").then(function(reg){
+        try{ reg.update() }catch(e){}
+      }).catch(function(){});
+      var had=false;
+      try{ had=!!navigator.serviceWorker.controller }catch(e){}
+      navigator.serviceWorker.addEventListener("controllerchange",function(){
+        if(!had) { had=true; return }               /* first install, not an update */
+        if(!autoSafeToReload()) return;              /* never yank the page mid-typing */
+        try{ if(sessionStorage.getItem("hub_sw_reload")) return; sessionStorage.setItem("hub_sw_reload","1") }catch(e){}
+        location.reload();
+      });
+    });
   }
   el("q").addEventListener("input",function(){ if(payload) render() });
   el("cq").addEventListener("input",function(){ if(payload) renderCompanies() });
