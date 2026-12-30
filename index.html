@@ -755,7 +755,7 @@ button:active{transform:scale(.97)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-30am";
+  var APP_BUILD="2026-12-30ao";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -1639,11 +1639,12 @@ button:active{transform:scale(.97)}
       return '<div class="prow" style="display:block"><span class="k">سطر البيع</span><div class="muted" style="margin-top:3px;font-size:11.5px;line-height:1.7">'+
         'مش ظاهر — الأرقام الحالية ضعيفة (امتدادات مسجّلة '+num(reg)+' من '+num(chk)+'، مواقع حية '+num(live)+')، ومفيش ادعاء من غير رقم قوي.</div></div>';
     }
-    var liveAr = live===1?'موقع واحد شغال بالاسم ده':(live===2?'موقعين شغالين بالاسم ده':num(live)+' مواقع شغالة بالاسم ده');
-    var regAr = reg===1?'امتداد واحد':(reg===2?'امتدادين':num(reg)+' امتدادات');
+    /* Arabic counts: 3-10 takes the plural, 11+ takes the singular */
+    var liveAr = live===1?'موقع واحد شغال':(live===2?'موقعين شغالين':(live<=10? num(live)+' مواقع شغالة':num(live)+' موقع شغال'));
+    var regAr = reg===1?'امتداد واحد':(reg===2?'امتدادين':(reg<=10? num(reg)+' امتدادات':num(reg)+' امتداد'));
     var t='«'+esc(d.d)+'» ';
-    if(live>=1 && reg>=3) t+='الاسم متداول فعلاً: '+num(reg)+' امتدادات محجوزة و'+liveAr;
-    else if(live>=1) t+='الاسم متداول فعلاً: '+liveAr;
+    if(live>=1 && reg>=3) t+='الاسم متداول فعلاً: محجوز في '+regAr+' و'+liveAr+' بالاسم ده';
+    else if(live>=1) t+='الاسم متداول فعلاً: '+liveAr+' بالاسم ده';
     else t+='الاسم محجوز في '+regAr;
     t+=' (فحص '+at+').';
     return '<div class="prow" style="display:block"><span class="k">سطر البيع</span><div style="margin-top:3px;font-size:12.5px;line-height:1.75">'+t+'</div></div>';
