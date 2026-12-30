@@ -1107,7 +1107,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-30bu";
+  var APP_BUILD="2026-12-30bv";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -2364,6 +2364,14 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
   }
 
   /* ---------- dash: let the page scroll, not a frame ---------- */
+  function hookBrief(){
+    try{
+      var w=el("frame")&&el("frame").contentWindow;
+      if(!w) return;
+      var dom=String((PGN||"")||"");
+      w.__briefFor=function(name){ return window.__hubBrief(dom,name) };
+    }catch(e){}
+  }
   function fitDash(){
     try{ themeSyncFrames() }catch(e){}
     var f=el("frame"), d=null, h=0;
@@ -2439,10 +2447,10 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
     try{ document.body.scrollTop=0; document.documentElement.scrollTop=0; }catch(e){}
     setTimeout(function(){ window.scrollTo(0,0); try{ document.body.scrollTop=0 }catch(e){} },60);
     var idx=chunkFor(d.d);
-    el("frame").onload=fitDash;
-    if(idx==null){ el("frame").srcdoc=(payload.dash&&payload.dash[d.d])||""; fitDash(); return }
+    el("frame").onload=function(){ hookBrief(); fitDash() };
+    if(idx==null){ el("frame").srcdoc=(payload.dash&&payload.dash[d.d])||""; hookBrief(); fitDash(); return }
     el("frame").srcdoc='<div style="font:14px system-ui;padding:28px;color:var(--muted)">جارٍ تحميل الداش بورد…</div>';
-    loadChunk(idx).then(function(map){ el("frame").srcdoc=map[d.d]||""; setTimeout(fitDash,60); setTimeout(fitDash,400) }).catch(function(){
+    loadChunk(idx).then(function(map){ el("frame").srcdoc=map[d.d]||""; setTimeout(function(){ hookBrief(); fitDash() },60); setTimeout(function(){ hookBrief(); fitDash() },400) }).catch(function(){
       el("frame").srcdoc='<div style="font:14px system-ui;padding:28px;color:var(--danger)">تعذّر تحميل الداش بورد — تحقق من الاتصال وأعد المحاولة.</div>';
     });
   }
@@ -2986,7 +2994,9 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
   }
   function bOutreach(dom,x){
     var brief=bBrief(dom,x);
+    var done=false; try{ done=stOf(dom,String(x.company||x.name||""))!==0 }catch(e){}
     return '<div class="bout">'+
+      '<button class="stchip '+(done?"done":"todo")+'" type="button" data-strow="'+esc(String(x.company||x.name||""))+'">'+(done?"اتكلمت ✓":"لسه متكلمتش")+'</button>'+
       '<button class="bout-btn bbrief" type="button" data-brief="1">انسخ البريف</button>'+
       '<button class="bout-btn bshow" type="button" aria-expanded="false">اعرض النص</button>'+
       '<div class="bout-body" hidden><div class="otx">'+esc(brief)+'</div>'+
@@ -3135,6 +3145,15 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
       var h=e.target.closest(".bgh");
       if(h){ var g=h.parentNode; var on=!g.classList.contains("open");
         g.classList.toggle("open",on); h.setAttribute("aria-expanded",on?"true":"false"); return }
+      var stb=e.target.closest("[data-strow]");
+      if(stb){
+        var nm=stb.getAttribute("data-strow"), d0=(BDOM&&BDOM.d)||"";
+        var now=stOf(d0,nm)!==0;
+        stPut(d0,nm, now?0:1);
+        stb.textContent=now?"لسه متكلمتش":"اتكلمت ✓";
+        stb.className="stchip "+(now?"todo":"done");
+        return;
+      }
       var bb=e.target.closest(".bbrief");
       if(bb){
         var wrap=bb.parentNode, tx=wrap.querySelector(".otx"), hint=wrap.querySelector(".bhint");
