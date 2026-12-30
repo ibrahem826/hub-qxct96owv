@@ -1,9 +1,6 @@
 {
-  "generated_at": "2026-12-29T21:57:10+00:00",
-  "checked_at_range_utc": {
-    "from": "2026-12-29T21:45:49+00:00",
-    "to": "2026-12-29T21:50:05+00:00"
-  },
+  "generated_at": "2026-12-30T00:41:53+00:00",
+  "portfolio_source": "https://vipdomains.online/#/domains (32 dashboards, read from the signed-in session on 2026-12-30 02:33 UTC)",
   "extensions_set": [
     "com",
     "net",
@@ -21,635 +18,4742 @@
     "tech",
     "info"
   ],
+  "rdap_endpoints": {
+    "com": "https://rdap.verisign.com/com/v1/domain/",
+    "net": "https://rdap.verisign.com/net/v1/domain/",
+    "org": "https://rdap.publicinterestregistry.org/rdap/domain/",
+    "io": "https://rdap.identitydigital.services/rdap/domain/",
+    "ai": "https://rdap.identitydigital.services/rdap/domain/",
+    "info": "https://rdap.identitydigital.services/rdap/domain/",
+    "app": "https://pubapi.registry.google/rdap/domain/",
+    "dev": "https://pubapi.registry.google/rdap/domain/",
+    "xyz": "https://rdap.centralnic.com/xyz/domain/",
+    "store": "https://rdap.radix.host/rdap/domain/",
+    "site": "https://rdap.radix.host/rdap/domain/",
+    "online": "https://rdap.radix.host/rdap/domain/",
+    "tech": "https://rdap.radix.host/rdap/domain/",
+    "shop": "https://rdap.gmoregistry.net/rdap/domain/",
+    "co": "whois://whois.registry.co/"
+  },
+  "hostio_usage": {
+    "requests": 32,
+    "successful": 32,
+    "failed": 0,
+    "quota": 1000,
+    "period": "month"
+  },
+  "field_notes": {
+    "extensions_registered": "count of the 15 extensions that returned a registered record",
+    "extensions_checked": "extensions that returned a definitive answer (registered or not registered); .shop returned HTTP 429 on every attempt and is excluded",
+    "live_sites": "count of extensions in the set whose site_status is live",
+    "extensions[].registered": "true = registered, false = not registered, null = the check failed",
+    "site_status": "live | parked | empty | dead | for_sale | error",
+    "hostio": "host.io /api/full response, trimmed: rank, last_visit (host.io's last crawl), page_bytes, nameservers, backlinks and redirects counts. host.io does not return a traffic estimate in this endpoint; where it has no data the field is null."
+  },
   "notes": [
-    "extensions_checked counts extensions that returned a definitive answer (registered or not registered). Extensions listed in extensions_failed_list returned HTTP 429 from the .shop registry (GoDaddy Registry) and are counted neither as registered nor available.",
-    "live_sites counts live websites that use the exact name (case-insensitive; hyphen variants counted as the same name), verified by fetching the page. Excluded: the portfolio's own domains (for-sale landers / Atom listings), parking pages, Cloudflare challenge pages that could not be read, directories, social profiles and articles that merely mention the name.",
-    "related_live_sites lists live sites with a similar but different name; they are not included in live_sites."
+    "All .shop checks failed with HTTP 429 from the .shop registry (GoDaddy Registry) from both the shell and the browser; they are recorded as failed (registered=null, site_status=error) and are not counted as registered or available.",
+    "for_sale covers the portfolio's own domains: they serve a small script page that redirects to forsale.godaddy.com/forsale/<domain>.",
+    "error means the site check itself could not complete (Cloudflare 'Just a moment' 403, connection failure); it is not evidence the domain is unused.",
+    "Extension counts and site statuses were checked 2026-12-29 21:45 UTC to 2026-12-30 00:41 UTC."
   ],
   "domains": [
     {
-      "domain": "StylishBarber.com",
-      "extensions_registered": 1,
+      "domain": "AetherLinkAi.com",
+      "extensions_registered": 3,
       "extensions_checked": 14,
-      "live_sites": 2,
-      "checked_at": "2026-12-29T21:46:06+00:00",
+      "live_sites": 1,
+      "checked_at": "2026-12-30T00:39:48+00:00",
       "sources": [
-        "https://rdap.verisign.com/com/v1/domain/stylishbarber.com",
-        "https://rdap.verisign.com/net/v1/domain/stylishbarber.net",
-        "https://rdap.publicinterestregistry.org/rdap/domain/stylishbarber.org",
-        "https://rdap.identitydigital.services/rdap/domain/stylishbarber.io",
-        "https://rdap.identitydigital.services/rdap/domain/stylishbarber.ai",
-        "whois://whois.registry.co/stylishbarber.co",
-        "https://pubapi.registry.google/rdap/domain/stylishbarber.app",
-        "https://pubapi.registry.google/rdap/domain/stylishbarber.dev",
-        "https://rdap.centralnic.com/xyz/domain/stylishbarber.xyz",
-        "https://rdap.radix.host/rdap/domain/stylishbarber.store",
-        "https://rdap.radix.host/rdap/domain/stylishbarber.site",
-        "https://rdap.radix.host/rdap/domain/stylishbarber.online",
-        "https://rdap.radix.host/rdap/domain/stylishbarber.tech",
-        "https://rdap.identitydigital.services/rdap/domain/stylishbarber.info",
-        "https://stylishbarber.se/",
-        "https://www.stylish-barber.com/"
+        "https://rdap.verisign.com/com/v1/domain/aetherlinkai.com",
+        "whois://whois.registry.co/aetherlinkai.co",
+        "https://aetherlinkai.tech/",
+        "https://rdap.radix.host/rdap/domain/aetherlinkai.tech",
+        "https://host.io/api/full/aetherlinkai.com"
       ],
-      "extensions_registered_list": [
-        "com"
-      ],
-      "extensions_available_list": [
-        "net",
-        "org",
-        "io",
-        "ai",
-        "co",
-        "app",
-        "dev",
-        "xyz",
-        "store",
-        "site",
-        "online",
-        "tech",
-        "info"
-      ],
-      "extensions_failed_list": [
-        "shop"
-      ],
-      "live_sites_detail": [
+      "extensions": [
         {
-          "url": "https://stylishbarber.se/",
-          "what": "Stylish Frisörsalong & barberare Kävlinge (Sweden)"
+          "tld": "com",
+          "registered": true,
+          "site_url": "https://forsale.godaddy.com/forsale/aetherlinkai.com",
+          "site_name": "GoDaddy for-sale lander",
+          "site_status": "for_sale"
         },
         {
-          "url": "https://www.stylish-barber.com/",
-          "what": "Stylish Barber | Book Your Style Appointment Today"
-        }
-      ],
-      "related_live_sites": [
-        {
-          "url": "https://stylishbarbers.com/",
-          "what": "Stylish Cuts Barbershop, Oak Lawn IL (different name: Stylish Barbers)"
+          "tld": "net",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
         },
         {
-          "url": "https://stylishbarbershop.ca/",
-          "what": "Stylish Barber Shop Inc, Kitchener-Waterloo (different name: Stylish Barbershop)"
+          "tld": "org",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
         },
         {
-          "url": "https://torontostylishbarbershop.com/",
-          "what": "Toronto Stylish Barber Shop (different name)"
-        }
-      ],
-      "own_domain_status": "serves a redirect to its own /lander (for-sale lander), not a real site",
-      "method": "RDAP (com/net via Verisign, org via PIR, io/ai/info via Identity Digital, app/dev via Google Registry, xyz via CentralNic, store/site/online/tech via Radix, shop via GoDaddy Registry); .co via registry WHOIS (whois.registry.co, no RDAP). Live sites: DNS + HTTP probe of the 15 extensions plus ~48 extra ccTLDs plus web search results, each page fetched and inspected."
-    },
-    {
-      "domain": "Mexls.com",
-      "extensions_registered": 1,
-      "extensions_checked": 14,
-      "live_sites": 0,
-      "checked_at": "2026-12-29T21:46:24+00:00",
-      "sources": [
-        "https://rdap.verisign.com/com/v1/domain/mexls.com",
-        "https://rdap.verisign.com/net/v1/domain/mexls.net",
-        "https://rdap.publicinterestregistry.org/rdap/domain/mexls.org",
-        "https://rdap.identitydigital.services/rdap/domain/mexls.io",
-        "https://rdap.identitydigital.services/rdap/domain/mexls.ai",
-        "whois://whois.registry.co/mexls.co",
-        "https://pubapi.registry.google/rdap/domain/mexls.app",
-        "https://pubapi.registry.google/rdap/domain/mexls.dev",
-        "https://rdap.centralnic.com/xyz/domain/mexls.xyz",
-        "https://rdap.radix.host/rdap/domain/mexls.store",
-        "https://rdap.radix.host/rdap/domain/mexls.site",
-        "https://rdap.radix.host/rdap/domain/mexls.online",
-        "https://rdap.radix.host/rdap/domain/mexls.tech",
-        "https://rdap.identitydigital.services/rdap/domain/mexls.info"
-      ],
-      "extensions_registered_list": [
-        "com"
-      ],
-      "extensions_available_list": [
-        "net",
-        "org",
-        "io",
-        "ai",
-        "co",
-        "app",
-        "dev",
-        "xyz",
-        "store",
-        "site",
-        "online",
-        "tech",
-        "info"
-      ],
-      "extensions_failed_list": [
-        "shop"
-      ],
-      "live_sites_detail": [],
-      "related_live_sites": [
-        {
-          "url": "https://www.mexl.co.uk/",
-          "what": "MEXL Logistics (name: MEXL, not Mexls)"
-        }
-      ],
-      "own_domain_status": "serves a redirect to its own /lander (for-sale lander), not a real site",
-      "method": "RDAP (com/net via Verisign, org via PIR, io/ai/info via Identity Digital, app/dev via Google Registry, xyz via CentralNic, store/site/online/tech via Radix, shop via GoDaddy Registry); .co via registry WHOIS (whois.registry.co, no RDAP). Live sites: DNS + HTTP probe of the 15 extensions plus ~48 extra ccTLDs plus web search results, each page fetched and inspected."
-    },
-    {
-      "domain": "GoldXBT.com",
-      "extensions_registered": 1,
-      "extensions_checked": 14,
-      "live_sites": 0,
-      "checked_at": "2026-12-29T21:46:41+00:00",
-      "sources": [
-        "https://rdap.verisign.com/com/v1/domain/goldxbt.com",
-        "https://rdap.verisign.com/net/v1/domain/goldxbt.net",
-        "https://rdap.publicinterestregistry.org/rdap/domain/goldxbt.org",
-        "https://rdap.identitydigital.services/rdap/domain/goldxbt.io",
-        "https://rdap.identitydigital.services/rdap/domain/goldxbt.ai",
-        "whois://whois.registry.co/goldxbt.co",
-        "https://pubapi.registry.google/rdap/domain/goldxbt.app",
-        "https://pubapi.registry.google/rdap/domain/goldxbt.dev",
-        "https://rdap.centralnic.com/xyz/domain/goldxbt.xyz",
-        "https://rdap.radix.host/rdap/domain/goldxbt.store",
-        "https://rdap.radix.host/rdap/domain/goldxbt.site",
-        "https://rdap.radix.host/rdap/domain/goldxbt.online",
-        "https://rdap.radix.host/rdap/domain/goldxbt.tech",
-        "https://rdap.identitydigital.services/rdap/domain/goldxbt.info"
-      ],
-      "extensions_registered_list": [
-        "com"
-      ],
-      "extensions_available_list": [
-        "net",
-        "org",
-        "io",
-        "ai",
-        "co",
-        "app",
-        "dev",
-        "xyz",
-        "store",
-        "site",
-        "online",
-        "tech",
-        "info"
-      ],
-      "extensions_failed_list": [
-        "shop"
-      ],
-      "live_sites_detail": [],
-      "related_live_sites": [
-        {
-          "url": "https://goldxbot.store/",
-          "what": "GoldXBot trading robots (name: GoldXBot)"
+          "tld": "io",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
         },
         {
-          "url": "https://goldonbase.xyz/",
-          "what": "BaseGold / goldonbase.xyz (mentions a GoldXBT agent)"
-        }
-      ],
-      "own_domain_status": "serves a redirect to its own /lander (for-sale lander), not a real site",
-      "method": "RDAP (com/net via Verisign, org via PIR, io/ai/info via Identity Digital, app/dev via Google Registry, xyz via CentralNic, store/site/online/tech via Radix, shop via GoDaddy Registry); .co via registry WHOIS (whois.registry.co, no RDAP). Live sites: DNS + HTTP probe of the 15 extensions plus ~48 extra ccTLDs plus web search results, each page fetched and inspected."
-    },
-    {
-      "domain": "Onixn.com",
-      "extensions_registered": 1,
-      "extensions_checked": 14,
-      "live_sites": 0,
-      "checked_at": "2026-12-29T21:46:59+00:00",
-      "sources": [
-        "https://rdap.verisign.com/com/v1/domain/onixn.com",
-        "https://rdap.verisign.com/net/v1/domain/onixn.net",
-        "https://rdap.publicinterestregistry.org/rdap/domain/onixn.org",
-        "https://rdap.identitydigital.services/rdap/domain/onixn.io",
-        "https://rdap.identitydigital.services/rdap/domain/onixn.ai",
-        "whois://whois.registry.co/onixn.co",
-        "https://pubapi.registry.google/rdap/domain/onixn.app",
-        "https://pubapi.registry.google/rdap/domain/onixn.dev",
-        "https://rdap.centralnic.com/xyz/domain/onixn.xyz",
-        "https://rdap.radix.host/rdap/domain/onixn.store",
-        "https://rdap.radix.host/rdap/domain/onixn.site",
-        "https://rdap.radix.host/rdap/domain/onixn.online",
-        "https://rdap.radix.host/rdap/domain/onixn.tech",
-        "https://rdap.identitydigital.services/rdap/domain/onixn.info"
-      ],
-      "extensions_registered_list": [
-        "com"
-      ],
-      "extensions_available_list": [
-        "net",
-        "org",
-        "io",
-        "ai",
-        "co",
-        "app",
-        "dev",
-        "xyz",
-        "store",
-        "site",
-        "online",
-        "tech",
-        "info"
-      ],
-      "extensions_failed_list": [
-        "shop"
-      ],
-      "live_sites_detail": [],
-      "related_live_sites": [
-        {
-          "url": "https://onix.life/",
-          "what": "Onix health AI (name: Onix)"
-        }
-      ],
-      "own_domain_status": "serves a redirect to its own /lander (for-sale lander), not a real site",
-      "method": "RDAP (com/net via Verisign, org via PIR, io/ai/info via Identity Digital, app/dev via Google Registry, xyz via CentralNic, store/site/online/tech via Radix, shop via GoDaddy Registry); .co via registry WHOIS (whois.registry.co, no RDAP). Live sites: DNS + HTTP probe of the 15 extensions plus ~48 extra ccTLDs plus web search results, each page fetched and inspected."
-    },
-    {
-      "domain": "OrimX.com",
-      "extensions_registered": 1,
-      "extensions_checked": 14,
-      "live_sites": 0,
-      "checked_at": "2026-12-29T21:47:24+00:00",
-      "sources": [
-        "https://rdap.verisign.com/com/v1/domain/orimx.com",
-        "https://rdap.verisign.com/net/v1/domain/orimx.net",
-        "https://rdap.publicinterestregistry.org/rdap/domain/orimx.org",
-        "https://rdap.identitydigital.services/rdap/domain/orimx.io",
-        "https://rdap.identitydigital.services/rdap/domain/orimx.ai",
-        "whois://whois.registry.co/orimx.co",
-        "https://pubapi.registry.google/rdap/domain/orimx.app",
-        "https://pubapi.registry.google/rdap/domain/orimx.dev",
-        "https://rdap.centralnic.com/xyz/domain/orimx.xyz",
-        "https://rdap.radix.host/rdap/domain/orimx.store",
-        "https://rdap.radix.host/rdap/domain/orimx.site",
-        "https://rdap.radix.host/rdap/domain/orimx.online",
-        "https://rdap.radix.host/rdap/domain/orimx.tech",
-        "https://rdap.identitydigital.services/rdap/domain/orimx.info"
-      ],
-      "extensions_registered_list": [
-        "com"
-      ],
-      "extensions_available_list": [
-        "net",
-        "org",
-        "io",
-        "ai",
-        "co",
-        "app",
-        "dev",
-        "xyz",
-        "store",
-        "site",
-        "online",
-        "tech",
-        "info"
-      ],
-      "extensions_failed_list": [
-        "shop"
-      ],
-      "live_sites_detail": [],
-      "related_live_sites": [
-        {
-          "url": "https://orimex.app/",
-          "what": "Orimex AI (name: Orimex)"
-        }
-      ],
-      "own_domain_status": "serves a redirect to its own /lander (for-sale lander), not a real site",
-      "method": "RDAP (com/net via Verisign, org via PIR, io/ai/info via Identity Digital, app/dev via Google Registry, xyz via CentralNic, store/site/online/tech via Radix, shop via GoDaddy Registry); .co via registry WHOIS (whois.registry.co, no RDAP). Live sites: DNS + HTTP probe of the 15 extensions plus ~48 extra ccTLDs plus web search results, each page fetched and inspected."
-    },
-    {
-      "domain": "NitsAi.com",
-      "extensions_registered": 1,
-      "extensions_checked": 15,
-      "live_sites": 0,
-      "checked_at": "2026-12-29T21:47:32+00:00",
-      "sources": [
-        "https://rdap.verisign.com/com/v1/domain/nitsai.com",
-        "https://rdap.verisign.com/net/v1/domain/nitsai.net",
-        "https://rdap.publicinterestregistry.org/rdap/domain/nitsai.org",
-        "https://rdap.identitydigital.services/rdap/domain/nitsai.io",
-        "https://rdap.identitydigital.services/rdap/domain/nitsai.ai",
-        "whois://whois.registry.co/nitsai.co",
-        "https://pubapi.registry.google/rdap/domain/nitsai.app",
-        "https://pubapi.registry.google/rdap/domain/nitsai.dev",
-        "https://rdap.centralnic.com/xyz/domain/nitsai.xyz",
-        "https://rdap.radix.host/rdap/domain/nitsai.store",
-        "https://rdap.gmoregistry.net/rdap/domain/nitsai.shop",
-        "https://rdap.radix.host/rdap/domain/nitsai.site",
-        "https://rdap.radix.host/rdap/domain/nitsai.online",
-        "https://rdap.radix.host/rdap/domain/nitsai.tech",
-        "https://rdap.identitydigital.services/rdap/domain/nitsai.info"
-      ],
-      "extensions_registered_list": [
-        "com"
-      ],
-      "extensions_available_list": [
-        "net",
-        "org",
-        "io",
-        "ai",
-        "co",
-        "app",
-        "dev",
-        "xyz",
-        "store",
-        "shop",
-        "site",
-        "online",
-        "tech",
-        "info"
-      ],
-      "extensions_failed_list": [],
-      "live_sites_detail": [],
-      "related_live_sites": [
-        {
-          "url": "https://nits.ai/",
-          "what": "NITS Solutions (name: NITS)"
-        }
-      ],
-      "own_domain_status": "serves a redirect to its own /lander (for-sale lander), not a real site",
-      "method": "RDAP (com/net via Verisign, org via PIR, io/ai/info via Identity Digital, app/dev via Google Registry, xyz via CentralNic, store/site/online/tech via Radix, shop via GoDaddy Registry); .co via registry WHOIS (whois.registry.co, no RDAP). Live sites: DNS + HTTP probe of the 15 extensions plus ~48 extra ccTLDs plus web search results, each page fetched and inspected."
-    },
-    {
-      "domain": "HaloxAi.com",
-      "extensions_registered": 1,
-      "extensions_checked": 14,
-      "live_sites": 0,
-      "checked_at": "2026-12-29T21:47:49+00:00",
-      "sources": [
-        "https://rdap.verisign.com/com/v1/domain/haloxai.com",
-        "https://rdap.verisign.com/net/v1/domain/haloxai.net",
-        "https://rdap.publicinterestregistry.org/rdap/domain/haloxai.org",
-        "https://rdap.identitydigital.services/rdap/domain/haloxai.io",
-        "https://rdap.identitydigital.services/rdap/domain/haloxai.ai",
-        "whois://whois.registry.co/haloxai.co",
-        "https://pubapi.registry.google/rdap/domain/haloxai.app",
-        "https://pubapi.registry.google/rdap/domain/haloxai.dev",
-        "https://rdap.centralnic.com/xyz/domain/haloxai.xyz",
-        "https://rdap.radix.host/rdap/domain/haloxai.store",
-        "https://rdap.radix.host/rdap/domain/haloxai.site",
-        "https://rdap.radix.host/rdap/domain/haloxai.online",
-        "https://rdap.radix.host/rdap/domain/haloxai.tech",
-        "https://rdap.identitydigital.services/rdap/domain/haloxai.info"
-      ],
-      "extensions_registered_list": [
-        "com"
-      ],
-      "extensions_available_list": [
-        "net",
-        "org",
-        "io",
-        "ai",
-        "co",
-        "app",
-        "dev",
-        "xyz",
-        "store",
-        "site",
-        "online",
-        "tech",
-        "info"
-      ],
-      "extensions_failed_list": [
-        "shop"
-      ],
-      "live_sites_detail": [],
-      "related_live_sites": [
-        {
-          "url": "https://haloxlabs.ai/en",
-          "what": "HaloX SEO/GEO platform (name: HaloX)"
-        }
-      ],
-      "own_domain_status": "redirects to atom.com/name/HaloxAI listing",
-      "method": "RDAP (com/net via Verisign, org via PIR, io/ai/info via Identity Digital, app/dev via Google Registry, xyz via CentralNic, store/site/online/tech via Radix, shop via GoDaddy Registry); .co via registry WHOIS (whois.registry.co, no RDAP). Live sites: DNS + HTTP probe of the 15 extensions plus ~48 extra ccTLDs plus web search results, each page fetched and inspected."
-    },
-    {
-      "domain": "Loozio.com",
-      "extensions_registered": 1,
-      "extensions_checked": 14,
-      "live_sites": 0,
-      "checked_at": "2026-12-29T21:48:07+00:00",
-      "sources": [
-        "https://rdap.verisign.com/com/v1/domain/loozio.com",
-        "https://rdap.verisign.com/net/v1/domain/loozio.net",
-        "https://rdap.publicinterestregistry.org/rdap/domain/loozio.org",
-        "https://rdap.identitydigital.services/rdap/domain/loozio.io",
-        "https://rdap.identitydigital.services/rdap/domain/loozio.ai",
-        "whois://whois.registry.co/loozio.co",
-        "https://pubapi.registry.google/rdap/domain/loozio.app",
-        "https://pubapi.registry.google/rdap/domain/loozio.dev",
-        "https://rdap.centralnic.com/xyz/domain/loozio.xyz",
-        "https://rdap.radix.host/rdap/domain/loozio.store",
-        "https://rdap.radix.host/rdap/domain/loozio.site",
-        "https://rdap.radix.host/rdap/domain/loozio.online",
-        "https://rdap.radix.host/rdap/domain/loozio.tech",
-        "https://rdap.identitydigital.services/rdap/domain/loozio.info"
-      ],
-      "extensions_registered_list": [
-        "com"
-      ],
-      "extensions_available_list": [
-        "net",
-        "org",
-        "io",
-        "ai",
-        "co",
-        "app",
-        "dev",
-        "xyz",
-        "store",
-        "site",
-        "online",
-        "tech",
-        "info"
-      ],
-      "extensions_failed_list": [
-        "shop"
-      ],
-      "live_sites_detail": [],
-      "related_live_sites": [
-        {
-          "url": "https://louzio.com/",
-          "what": "Louzio store, Algeria (name: Louzio)"
-        }
-      ],
-      "own_domain_status": "redirects to atom.com/name/Loozio listing",
-      "method": "RDAP (com/net via Verisign, org via PIR, io/ai/info via Identity Digital, app/dev via Google Registry, xyz via CentralNic, store/site/online/tech via Radix, shop via GoDaddy Registry); .co via registry WHOIS (whois.registry.co, no RDAP). Live sites: DNS + HTTP probe of the 15 extensions plus ~48 extra ccTLDs plus web search results, each page fetched and inspected."
-    },
-    {
-      "domain": "Driora.com",
-      "extensions_registered": 4,
-      "extensions_checked": 14,
-      "live_sites": 2,
-      "checked_at": "2026-12-29T21:49:30+00:00",
-      "sources": [
-        "https://rdap.verisign.com/com/v1/domain/driora.com",
-        "https://rdap.verisign.com/net/v1/domain/driora.net",
-        "https://rdap.publicinterestregistry.org/rdap/domain/driora.org",
-        "https://rdap.identitydigital.services/rdap/domain/driora.io",
-        "https://rdap.identitydigital.services/rdap/domain/driora.ai",
-        "whois://whois.registry.co/driora.co",
-        "https://pubapi.registry.google/rdap/domain/driora.app",
-        "https://pubapi.registry.google/rdap/domain/driora.dev",
-        "https://rdap.centralnic.com/xyz/domain/driora.xyz",
-        "https://rdap.radix.host/rdap/domain/driora.store",
-        "https://rdap.radix.host/rdap/domain/driora.site",
-        "https://rdap.radix.host/rdap/domain/driora.online",
-        "https://rdap.radix.host/rdap/domain/driora.tech",
-        "https://rdap.identitydigital.services/rdap/domain/driora.info",
-        "https://driora.app/",
-        "https://drioracareers.com/"
-      ],
-      "extensions_registered_list": [
-        "com",
-        "co",
-        "app",
-        "tech"
-      ],
-      "extensions_available_list": [
-        "net",
-        "org",
-        "io",
-        "ai",
-        "dev",
-        "xyz",
-        "store",
-        "site",
-        "online",
-        "info"
-      ],
-      "extensions_failed_list": [
-        "shop"
-      ],
-      "live_sites_detail": [
-        {
-          "url": "https://driora.app/",
-          "what": "Driora - Make English feel like yours"
+          "tld": "ai",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
         },
         {
-          "url": "https://drioracareers.com/",
-          "what": "Driora: Navigate Your Career with Clarity"
+          "tld": "co",
+          "registered": true,
+          "site_url": "https://aetherlinkai.co/",
+          "site_name": "Parked Domain name on Hostinger DNS system",
+          "site_status": "parked"
+        },
+        {
+          "tld": "app",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "dev",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "xyz",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "store",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "shop",
+          "registered": null,
+          "site_url": null,
+          "site_name": null,
+          "site_status": "error",
+          "note": "RDAP check failed (HTTP 429 rate limit from the .shop registry)"
+        },
+        {
+          "tld": "site",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "online",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "tech",
+          "registered": true,
+          "site_url": "https://aetherlinkai.tech/",
+          "site_name": "AetherLink - AI Automation Platform | Video Editing, Social Media & Workflow Automation",
+          "site_status": "live"
+        },
+        {
+          "tld": "info",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
         }
       ],
-      "related_live_sites": [],
-      "own_domain_status": "redirects to atom.com/name/Driora listing",
-      "method": "RDAP (com/net via Verisign, org via PIR, io/ai/info via Identity Digital, app/dev via Google Registry, xyz via CentralNic, store/site/online/tech via Radix, shop via GoDaddy Registry); .co via registry WHOIS (whois.registry.co, no RDAP). Live sites: DNS + HTTP probe of the 15 extensions plus ~48 extra ccTLDs plus web search results, each page fetched and inspected."
-    },
-    {
-      "domain": "InnFX.com",
-      "extensions_registered": 1,
-      "extensions_checked": 14,
-      "live_sites": 0,
-      "checked_at": "2026-12-29T21:49:47+00:00",
-      "sources": [
-        "https://rdap.verisign.com/com/v1/domain/innfx.com",
-        "https://rdap.verisign.com/net/v1/domain/innfx.net",
-        "https://rdap.publicinterestregistry.org/rdap/domain/innfx.org",
-        "https://rdap.identitydigital.services/rdap/domain/innfx.io",
-        "https://rdap.identitydigital.services/rdap/domain/innfx.ai",
-        "whois://whois.registry.co/innfx.co",
-        "https://pubapi.registry.google/rdap/domain/innfx.app",
-        "https://pubapi.registry.google/rdap/domain/innfx.dev",
-        "https://rdap.centralnic.com/xyz/domain/innfx.xyz",
-        "https://rdap.radix.host/rdap/domain/innfx.store",
-        "https://rdap.radix.host/rdap/domain/innfx.site",
-        "https://rdap.radix.host/rdap/domain/innfx.online",
-        "https://rdap.radix.host/rdap/domain/innfx.tech",
-        "https://rdap.identitydigital.services/rdap/domain/innfx.info"
-      ],
-      "extensions_registered_list": [
-        "com"
-      ],
-      "extensions_available_list": [
-        "net",
-        "org",
-        "io",
-        "ai",
-        "co",
-        "app",
-        "dev",
-        "xyz",
-        "store",
-        "site",
-        "online",
-        "tech",
-        "info"
-      ],
-      "extensions_failed_list": [
-        "shop"
-      ],
-      "live_sites_detail": [],
-      "related_live_sites": [
-        {
-          "url": "https://infinifx.io/",
-          "what": "InfiniFX payments"
-        },
-        {
-          "url": "https://innofx.ca/en",
-          "what": "innoFX"
-        },
-        {
-          "url": "https://innflux.xyz/",
-          "what": "Innflux"
-        },
-        {
-          "url": "https://innfinn.com/",
-          "what": "Innfin"
-        }
-      ],
-      "own_domain_status": "redirects to atom.com/name/InnFX listing",
-      "method": "RDAP (com/net via Verisign, org via PIR, io/ai/info via Identity Digital, app/dev via Google Registry, xyz via CentralNic, store/site/online/tech via Radix, shop via GoDaddy Registry); .co via registry WHOIS (whois.registry.co, no RDAP). Live sites: DNS + HTTP probe of the 15 extensions plus ~48 extra ccTLDs plus web search results, each page fetched and inspected."
+      "hostio": {
+        "domain": "aetherlinkai.com",
+        "url": "https://aetherlinkai.com/",
+        "rank": null,
+        "last_visit": "2026-12-22T14:42:24.520Z",
+        "page_bytes": 114,
+        "server": null,
+        "redirect": null,
+        "nameservers": [
+          "ns1.afternic.com.",
+          "ns2.afternic.com."
+        ],
+        "mx": [
+          "."
+        ],
+        "a": [
+          "13.248.169.48",
+          "76.223.54.146"
+        ],
+        "asn_name": "Amazon.com, Inc.",
+        "backlinks": 0,
+        "redirects": 0,
+        "related_nameserver_network": "afternic.com",
+        "related_nameserver_count": 12860421,
+        "api": "https://host.io/api/full/aetherlinkai.com (token omitted)"
+      },
+      "hostio_error": null
     },
     {
       "domain": "AsTranslator.com",
       "extensions_registered": 1,
       "extensions_checked": 14,
       "live_sites": 0,
-      "checked_at": "2026-12-29T21:50:05+00:00",
+      "checked_at": "2026-12-30T00:39:48+00:00",
       "sources": [
         "https://rdap.verisign.com/com/v1/domain/astranslator.com",
-        "https://rdap.verisign.com/net/v1/domain/astranslator.net",
-        "https://rdap.publicinterestregistry.org/rdap/domain/astranslator.org",
-        "https://rdap.identitydigital.services/rdap/domain/astranslator.io",
-        "https://rdap.identitydigital.services/rdap/domain/astranslator.ai",
-        "whois://whois.registry.co/astranslator.co",
-        "https://pubapi.registry.google/rdap/domain/astranslator.app",
-        "https://pubapi.registry.google/rdap/domain/astranslator.dev",
-        "https://rdap.centralnic.com/xyz/domain/astranslator.xyz",
-        "https://rdap.radix.host/rdap/domain/astranslator.store",
-        "https://rdap.radix.host/rdap/domain/astranslator.site",
-        "https://rdap.radix.host/rdap/domain/astranslator.online",
-        "https://rdap.radix.host/rdap/domain/astranslator.tech",
-        "https://rdap.identitydigital.services/rdap/domain/astranslator.info"
+        "https://host.io/api/full/astranslator.com"
       ],
-      "extensions_registered_list": [
-        "com"
-      ],
-      "extensions_available_list": [
-        "net",
-        "org",
-        "io",
-        "ai",
-        "co",
-        "app",
-        "dev",
-        "xyz",
-        "store",
-        "site",
-        "online",
-        "tech",
-        "info"
-      ],
-      "extensions_failed_list": [
-        "shop"
-      ],
-      "live_sites_detail": [],
-      "related_live_sites": [
+      "extensions": [
         {
-          "url": "https://anythingtranslate.com/",
-          "what": "AnythingTranslate (different name)"
+          "tld": "com",
+          "registered": true,
+          "site_url": "https://forsale.godaddy.com/forsale/astranslator.com",
+          "site_name": "GoDaddy for-sale lander",
+          "site_status": "for_sale"
+        },
+        {
+          "tld": "net",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "org",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "io",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "ai",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "co",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "app",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "dev",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "xyz",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "store",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "shop",
+          "registered": null,
+          "site_url": null,
+          "site_name": null,
+          "site_status": "error",
+          "note": "RDAP check failed (HTTP 429 rate limit from the .shop registry)"
+        },
+        {
+          "tld": "site",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "online",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "tech",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "info",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
         }
       ],
-      "own_domain_status": "serves a redirect to its own /lander (for-sale lander), not a real site",
-      "method": "RDAP (com/net via Verisign, org via PIR, io/ai/info via Identity Digital, app/dev via Google Registry, xyz via CentralNic, store/site/online/tech via Radix, shop via GoDaddy Registry); .co via registry WHOIS (whois.registry.co, no RDAP). Live sites: DNS + HTTP probe of the 15 extensions plus ~48 extra ccTLDs plus web search results, each page fetched and inspected."
+      "hostio": {
+        "domain": "astranslator.com",
+        "url": "https://astranslator.com/",
+        "rank": null,
+        "last_visit": "2026-12-24T16:01:58.363Z",
+        "page_bytes": 114,
+        "server": null,
+        "redirect": null,
+        "nameservers": [
+          "ns1.afternic.com.",
+          "ns2.afternic.com."
+        ],
+        "mx": [
+          "."
+        ],
+        "a": [
+          "13.248.169.48",
+          "76.223.54.146"
+        ],
+        "asn_name": "Amazon.com, Inc.",
+        "backlinks": 0,
+        "redirects": 0,
+        "related_nameserver_network": "afternic.com",
+        "related_nameserver_count": 12860421,
+        "api": "https://host.io/api/full/astranslator.com (token omitted)"
+      },
+      "hostio_error": null
+    },
+    {
+      "domain": "Cabwy.com",
+      "extensions_registered": 1,
+      "extensions_checked": 14,
+      "live_sites": 0,
+      "checked_at": "2026-12-30T00:39:49+00:00",
+      "sources": [
+        "https://rdap.verisign.com/com/v1/domain/cabwy.com",
+        "https://host.io/api/full/cabwy.com"
+      ],
+      "extensions": [
+        {
+          "tld": "com",
+          "registered": true,
+          "site_url": "https://forsale.godaddy.com/forsale/cabwy.com",
+          "site_name": "GoDaddy for-sale lander",
+          "site_status": "for_sale"
+        },
+        {
+          "tld": "net",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "org",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "io",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "ai",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "co",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "app",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "dev",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "xyz",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "store",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "shop",
+          "registered": null,
+          "site_url": null,
+          "site_name": null,
+          "site_status": "error",
+          "note": "RDAP check failed (HTTP 429 rate limit from the .shop registry)"
+        },
+        {
+          "tld": "site",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "online",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "tech",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "info",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        }
+      ],
+      "hostio": {
+        "domain": "cabwy.com",
+        "url": "https://cabwy.com/",
+        "rank": null,
+        "last_visit": "2026-12-23T03:48:37.946Z",
+        "page_bytes": 114,
+        "server": null,
+        "redirect": null,
+        "nameservers": [
+          "ns1.afternic.com.",
+          "ns2.afternic.com."
+        ],
+        "mx": [
+          "."
+        ],
+        "a": [
+          "13.248.169.48",
+          "76.223.54.146"
+        ],
+        "asn_name": "Amazon.com, Inc.",
+        "backlinks": 0,
+        "redirects": 0,
+        "related_nameserver_network": "afternic.com",
+        "related_nameserver_count": 12860421,
+        "api": "https://host.io/api/full/cabwy.com (token omitted)"
+      },
+      "hostio_error": null
+    },
+    {
+      "domain": "ClearifyAi.com",
+      "extensions_registered": 3,
+      "extensions_checked": 14,
+      "live_sites": 0,
+      "checked_at": "2026-12-30T00:39:50+00:00",
+      "sources": [
+        "https://rdap.verisign.com/com/v1/domain/clearifyai.com",
+        "https://rdap.verisign.com/net/v1/domain/clearifyai.net",
+        "https://rdap.radix.host/rdap/domain/clearifyai.site",
+        "https://host.io/api/full/clearifyai.com"
+      ],
+      "extensions": [
+        {
+          "tld": "com",
+          "registered": true,
+          "site_url": "https://forsale.godaddy.com/forsale/clearifyai.com",
+          "site_name": "GoDaddy for-sale lander",
+          "site_status": "for_sale"
+        },
+        {
+          "tld": "net",
+          "registered": true,
+          "site_url": null,
+          "site_name": null,
+          "site_status": "error"
+        },
+        {
+          "tld": "org",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "io",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "ai",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "co",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "app",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "dev",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "xyz",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "store",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "shop",
+          "registered": null,
+          "site_url": null,
+          "site_name": null,
+          "site_status": "error",
+          "note": "RDAP check failed (HTTP 429 rate limit from the .shop registry)"
+        },
+        {
+          "tld": "site",
+          "registered": true,
+          "site_url": null,
+          "site_name": null,
+          "site_status": "error"
+        },
+        {
+          "tld": "online",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "tech",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "info",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        }
+      ],
+      "hostio": {
+        "domain": "clearifyai.com",
+        "url": "https://clearifyai.com/",
+        "rank": null,
+        "last_visit": "2026-12-27T06:45:19.807Z",
+        "page_bytes": 114,
+        "server": null,
+        "redirect": null,
+        "nameservers": [
+          "ns1.afternic.com.",
+          "ns2.afternic.com."
+        ],
+        "mx": [
+          "."
+        ],
+        "a": [
+          "13.248.169.48",
+          "76.223.54.146"
+        ],
+        "asn_name": "Amazon.com, Inc.",
+        "backlinks": 0,
+        "redirects": 0,
+        "related_nameserver_network": "afternic.com",
+        "related_nameserver_count": 12860421,
+        "api": "https://host.io/api/full/clearifyai.com (token omitted)"
+      },
+      "hostio_error": null
+    },
+    {
+      "domain": "Clirc.com",
+      "extensions_registered": 1,
+      "extensions_checked": 14,
+      "live_sites": 0,
+      "checked_at": "2026-12-30T00:40:08+00:00",
+      "sources": [
+        "https://rdap.verisign.com/com/v1/domain/clirc.com",
+        "https://host.io/api/full/clirc.com"
+      ],
+      "extensions": [
+        {
+          "tld": "com",
+          "registered": true,
+          "site_url": "https://forsale.godaddy.com/forsale/clirc.com",
+          "site_name": "GoDaddy for-sale lander",
+          "site_status": "for_sale"
+        },
+        {
+          "tld": "net",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "org",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "io",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "ai",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "co",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "app",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "dev",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "xyz",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "store",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "shop",
+          "registered": null,
+          "site_url": null,
+          "site_name": null,
+          "site_status": "error",
+          "note": "RDAP check failed (HTTP 429 rate limit from the .shop registry)"
+        },
+        {
+          "tld": "site",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "online",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "tech",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "info",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        }
+      ],
+      "hostio": {
+        "domain": "clirc.com",
+        "url": "https://clirc.com/",
+        "rank": null,
+        "last_visit": "2026-12-27T13:57:09.482Z",
+        "page_bytes": 114,
+        "server": null,
+        "redirect": null,
+        "nameservers": [
+          "ns1.afternic.com.",
+          "ns2.afternic.com."
+        ],
+        "mx": [
+          "."
+        ],
+        "a": [
+          "13.248.169.48",
+          "76.223.54.146"
+        ],
+        "asn_name": "Amazon.com, Inc.",
+        "backlinks": 0,
+        "redirects": 0,
+        "related_nameserver_network": "afternic.com",
+        "related_nameserver_count": 12860421,
+        "api": "https://host.io/api/full/clirc.com (token omitted)"
+      },
+      "hostio_error": null
+    },
+    {
+      "domain": "CryVr.com",
+      "extensions_registered": 1,
+      "extensions_checked": 14,
+      "live_sites": 0,
+      "checked_at": "2026-12-30T00:40:08+00:00",
+      "sources": [
+        "https://rdap.verisign.com/com/v1/domain/cryvr.com",
+        "https://host.io/api/full/cryvr.com"
+      ],
+      "extensions": [
+        {
+          "tld": "com",
+          "registered": true,
+          "site_url": "https://cryvr.com/",
+          "site_name": "Above.com for-sale/parking lander",
+          "site_status": "for_sale"
+        },
+        {
+          "tld": "net",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "org",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "io",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "ai",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "co",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "app",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "dev",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "xyz",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "store",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "shop",
+          "registered": null,
+          "site_url": null,
+          "site_name": null,
+          "site_status": "error",
+          "note": "RDAP check failed (HTTP 429 rate limit from the .shop registry)"
+        },
+        {
+          "tld": "site",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "online",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "tech",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "info",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        }
+      ],
+      "hostio": {
+        "domain": "cryvr.com",
+        "url": "https://cryvr.com/",
+        "rank": 40963759,
+        "last_visit": "2026-12-27T12:27:48.187Z",
+        "page_bytes": 27460,
+        "server": "Apache",
+        "redirect": null,
+        "nameservers": [
+          "ns1.abovedomains.com.",
+          "ns2.abovedomains.com."
+        ],
+        "mx": [
+          "park-mx.above.com."
+        ],
+        "a": [
+          "103.224.212.100"
+        ],
+        "asn_name": "Trellian Pty. Limited",
+        "backlinks": 0,
+        "redirects": 0,
+        "related_nameserver_network": "abovedomains.com",
+        "related_nameserver_count": 1306673,
+        "api": "https://host.io/api/full/cryvr.com (token omitted)"
+      },
+      "hostio_error": null
+    },
+    {
+      "domain": "Driora.com",
+      "extensions_registered": 4,
+      "extensions_checked": 14,
+      "live_sites": 2,
+      "checked_at": "2026-12-30T00:40:10+00:00",
+      "sources": [
+        "https://rdap.verisign.com/com/v1/domain/driora.com",
+        "whois://whois.registry.co/driora.co",
+        "https://driora.app/",
+        "https://pubapi.registry.google/rdap/domain/driora.app",
+        "https://driora.app/",
+        "https://rdap.radix.host/rdap/domain/driora.tech",
+        "https://host.io/api/full/driora.com"
+      ],
+      "extensions": [
+        {
+          "tld": "com",
+          "registered": true,
+          "site_url": "https://www.atom.com/name/Driora",
+          "site_name": "For-sale listing (atom.com)",
+          "site_status": "for_sale"
+        },
+        {
+          "tld": "net",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "org",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "io",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "ai",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "co",
+          "registered": true,
+          "site_url": null,
+          "site_name": null,
+          "site_status": "dead"
+        },
+        {
+          "tld": "app",
+          "registered": true,
+          "site_url": "https://driora.app/",
+          "site_name": "Driora",
+          "site_status": "live"
+        },
+        {
+          "tld": "dev",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "xyz",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "store",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "shop",
+          "registered": null,
+          "site_url": null,
+          "site_name": null,
+          "site_status": "error",
+          "note": "RDAP check failed (HTTP 429 rate limit from the .shop registry)"
+        },
+        {
+          "tld": "site",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "online",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "tech",
+          "registered": true,
+          "site_url": "https://driora.app/",
+          "site_name": "Driora",
+          "site_status": "live"
+        },
+        {
+          "tld": "info",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        }
+      ],
+      "hostio": {
+        "domain": "driora.com",
+        "url": null,
+        "rank": null,
+        "last_visit": "2026-06-18T03:26:57.018Z",
+        "page_bytes": null,
+        "server": null,
+        "redirect": "atom.com",
+        "nameservers": [
+          "ns1.atom.com.",
+          "ns2.atom.com."
+        ],
+        "mx": null,
+        "a": [
+          "52.20.84.62"
+        ],
+        "asn_name": "Amazon.com, Inc.",
+        "backlinks": 0,
+        "redirects": 0,
+        "related_nameserver_network": "atom.com",
+        "related_nameserver_count": 950377,
+        "api": "https://host.io/api/full/driora.com (token omitted)"
+      },
+      "hostio_error": null
+    },
+    {
+      "domain": "EasyVoice.org",
+      "extensions_registered": 9,
+      "extensions_checked": 14,
+      "live_sites": 1,
+      "checked_at": "2026-12-30T00:40:48+00:00",
+      "sources": [
+        "https://rdap.verisign.com/com/v1/domain/easyvoice.com",
+        "https://rdap.verisign.com/net/v1/domain/easyvoice.net",
+        "https://rdap.publicinterestregistry.org/rdap/domain/easyvoice.org",
+        "https://rdap.identitydigital.services/rdap/domain/easyvoice.io",
+        "https://rdap.identitydigital.services/rdap/domain/easyvoice.ai",
+        "whois://whois.registry.co/easyvoice.co",
+        "https://pubapi.registry.google/rdap/domain/easyvoice.app",
+        "https://search.easyvoice.xyz/",
+        "https://rdap.centralnic.com/xyz/domain/easyvoice.xyz",
+        "https://rdap.identitydigital.services/rdap/domain/easyvoice.info",
+        "https://host.io/api/full/easyvoice.org"
+      ],
+      "extensions": [
+        {
+          "tld": "com",
+          "registered": true,
+          "site_url": null,
+          "site_name": null,
+          "site_status": "dead"
+        },
+        {
+          "tld": "net",
+          "registered": true,
+          "site_url": null,
+          "site_name": null,
+          "site_status": "dead"
+        },
+        {
+          "tld": "org",
+          "registered": true,
+          "site_url": "https://forsale.godaddy.com/forsale/easyvoice.org",
+          "site_name": "GoDaddy for-sale lander",
+          "site_status": "for_sale"
+        },
+        {
+          "tld": "io",
+          "registered": true,
+          "site_url": null,
+          "site_name": null,
+          "site_status": "error"
+        },
+        {
+          "tld": "ai",
+          "registered": true,
+          "site_url": "https://easyvoice.ai/",
+          "site_name": null,
+          "site_status": "error"
+        },
+        {
+          "tld": "co",
+          "registered": true,
+          "site_url": "https://easyvoice.co/",
+          "site_name": "Above.com for-sale/parking lander",
+          "site_status": "for_sale"
+        },
+        {
+          "tld": "app",
+          "registered": true,
+          "site_url": null,
+          "site_name": null,
+          "site_status": "error"
+        },
+        {
+          "tld": "dev",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "xyz",
+          "registered": true,
+          "site_url": "https://search.easyvoice.xyz/",
+          "site_name": "EasyVoice Search",
+          "site_status": "live"
+        },
+        {
+          "tld": "store",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "shop",
+          "registered": null,
+          "site_url": null,
+          "site_name": null,
+          "site_status": "error",
+          "note": "RDAP check failed (HTTP 429 rate limit from the .shop registry)"
+        },
+        {
+          "tld": "site",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "online",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "tech",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "info",
+          "registered": true,
+          "site_url": null,
+          "site_name": null,
+          "site_status": "error"
+        }
+      ],
+      "hostio": {
+        "domain": "easyvoice.org",
+        "url": "https://easyvoice.org/",
+        "rank": null,
+        "last_visit": "2026-12-21T09:14:57.095Z",
+        "page_bytes": 114,
+        "server": null,
+        "redirect": null,
+        "nameservers": [
+          "ns1.afternic.com.",
+          "ns2.afternic.com."
+        ],
+        "mx": [
+          "."
+        ],
+        "a": [
+          "13.248.169.48",
+          "76.223.54.146"
+        ],
+        "asn_name": "Amazon.com, Inc.",
+        "backlinks": 0,
+        "redirects": 0,
+        "related_nameserver_network": "afternic.com",
+        "related_nameserver_count": 12860421,
+        "api": "https://host.io/api/full/easyvoice.org (token omitted)"
+      },
+      "hostio_error": null
+    },
+    {
+      "domain": "EmailExtraction.com",
+      "extensions_registered": 1,
+      "extensions_checked": 14,
+      "live_sites": 0,
+      "checked_at": "2026-12-30T00:40:48+00:00",
+      "sources": [
+        "https://rdap.verisign.com/com/v1/domain/emailextraction.com",
+        "https://host.io/api/full/emailextraction.com"
+      ],
+      "extensions": [
+        {
+          "tld": "com",
+          "registered": true,
+          "site_url": "https://forsale.godaddy.com/forsale/emailextraction.com",
+          "site_name": "GoDaddy for-sale lander",
+          "site_status": "for_sale"
+        },
+        {
+          "tld": "net",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "org",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "io",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "ai",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "co",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "app",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "dev",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "xyz",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "store",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "shop",
+          "registered": null,
+          "site_url": null,
+          "site_name": null,
+          "site_status": "error",
+          "note": "RDAP check failed (HTTP 429 rate limit from the .shop registry)"
+        },
+        {
+          "tld": "site",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "online",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "tech",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "info",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        }
+      ],
+      "hostio": {
+        "domain": "emailextraction.com",
+        "url": "https://emailextraction.com/",
+        "rank": null,
+        "last_visit": "2026-11-08T09:35:20.751Z",
+        "page_bytes": 114,
+        "server": null,
+        "redirect": null,
+        "nameservers": [
+          "ns1.afternic.com.",
+          "ns2.afternic.com."
+        ],
+        "mx": [
+          "."
+        ],
+        "a": [
+          "13.248.169.48",
+          "76.223.54.146"
+        ],
+        "asn_name": "Amazon.com, Inc.",
+        "backlinks": 0,
+        "redirects": 0,
+        "related_nameserver_network": "afternic.com",
+        "related_nameserver_count": 12860421,
+        "api": "https://host.io/api/full/emailextraction.com (token omitted)"
+      },
+      "hostio_error": null
+    },
+    {
+      "domain": "Eyvoo.com",
+      "extensions_registered": 1,
+      "extensions_checked": 14,
+      "live_sites": 0,
+      "checked_at": "2026-12-30T00:40:49+00:00",
+      "sources": [
+        "https://rdap.verisign.com/com/v1/domain/eyvoo.com",
+        "https://host.io/api/full/eyvoo.com"
+      ],
+      "extensions": [
+        {
+          "tld": "com",
+          "registered": true,
+          "site_url": "https://forsale.godaddy.com/forsale/eyvoo.com",
+          "site_name": "GoDaddy for-sale lander",
+          "site_status": "for_sale"
+        },
+        {
+          "tld": "net",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "org",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "io",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "ai",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "co",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "app",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "dev",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "xyz",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "store",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "shop",
+          "registered": null,
+          "site_url": null,
+          "site_name": null,
+          "site_status": "error",
+          "note": "RDAP check failed (HTTP 429 rate limit from the .shop registry)"
+        },
+        {
+          "tld": "site",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "online",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "tech",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "info",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        }
+      ],
+      "hostio": {
+        "domain": "eyvoo.com",
+        "url": "https://eyvoo.com/",
+        "rank": null,
+        "last_visit": "2026-12-25T04:06:46.050Z",
+        "page_bytes": 114,
+        "server": null,
+        "redirect": null,
+        "nameservers": [
+          "ns1.afternic.com.",
+          "ns2.afternic.com."
+        ],
+        "mx": [
+          "."
+        ],
+        "a": [
+          "13.248.169.48",
+          "76.223.54.146"
+        ],
+        "asn_name": "Amazon.com, Inc.",
+        "backlinks": 0,
+        "redirects": 0,
+        "related_nameserver_network": "afternic.com",
+        "related_nameserver_count": 12860421,
+        "api": "https://host.io/api/full/eyvoo.com (token omitted)"
+      },
+      "hostio_error": null
+    },
+    {
+      "domain": "FinanceFlowAi.com",
+      "extensions_registered": 1,
+      "extensions_checked": 14,
+      "live_sites": 0,
+      "checked_at": "2026-12-30T00:40:49+00:00",
+      "sources": [
+        "https://rdap.verisign.com/com/v1/domain/financeflowai.com",
+        "https://host.io/api/full/financeflowai.com"
+      ],
+      "extensions": [
+        {
+          "tld": "com",
+          "registered": true,
+          "site_url": "https://forsale.godaddy.com/forsale/financeflowai.com",
+          "site_name": "GoDaddy for-sale lander",
+          "site_status": "for_sale"
+        },
+        {
+          "tld": "net",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "org",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "io",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "ai",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "co",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "app",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "dev",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "xyz",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "store",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "shop",
+          "registered": null,
+          "site_url": null,
+          "site_name": null,
+          "site_status": "error",
+          "note": "RDAP check failed (HTTP 429 rate limit from the .shop registry)"
+        },
+        {
+          "tld": "site",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "online",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "tech",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "info",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        }
+      ],
+      "hostio": {
+        "domain": "financeflowai.com",
+        "url": "https://financeflowai.com/",
+        "rank": null,
+        "last_visit": "2026-12-11T00:59:19.566Z",
+        "page_bytes": 114,
+        "server": null,
+        "redirect": null,
+        "nameservers": [
+          "ns1.afternic.com.",
+          "ns2.afternic.com."
+        ],
+        "mx": [
+          "."
+        ],
+        "a": [
+          "13.248.169.48",
+          "76.223.54.146"
+        ],
+        "asn_name": "Amazon.com, Inc.",
+        "backlinks": 0,
+        "redirects": 0,
+        "related_nameserver_network": "afternic.com",
+        "related_nameserver_count": 12860421,
+        "api": "https://host.io/api/full/financeflowai.com (token omitted)"
+      },
+      "hostio_error": null
+    },
+    {
+      "domain": "GoldXBT.com",
+      "extensions_registered": 1,
+      "extensions_checked": 14,
+      "live_sites": 0,
+      "checked_at": "2026-12-30T00:40:49+00:00",
+      "sources": [
+        "https://rdap.verisign.com/com/v1/domain/goldxbt.com",
+        "https://host.io/api/full/goldxbt.com"
+      ],
+      "extensions": [
+        {
+          "tld": "com",
+          "registered": true,
+          "site_url": "https://forsale.godaddy.com/forsale/goldxbt.com",
+          "site_name": "GoDaddy for-sale lander",
+          "site_status": "for_sale"
+        },
+        {
+          "tld": "net",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "org",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "io",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "ai",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "co",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "app",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "dev",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "xyz",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "store",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "shop",
+          "registered": null,
+          "site_url": null,
+          "site_name": null,
+          "site_status": "error",
+          "note": "RDAP check failed (HTTP 429 rate limit from the .shop registry)"
+        },
+        {
+          "tld": "site",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "online",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "tech",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "info",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        }
+      ],
+      "hostio": {
+        "domain": "goldxbt.com",
+        "url": "https://goldxbt.com/",
+        "rank": null,
+        "last_visit": "2026-11-05T12:23:57.486Z",
+        "page_bytes": 114,
+        "server": null,
+        "redirect": null,
+        "nameservers": [
+          "ns1.afternic.com.",
+          "ns2.afternic.com."
+        ],
+        "mx": [
+          "."
+        ],
+        "a": [
+          "13.248.169.48",
+          "76.223.54.146"
+        ],
+        "asn_name": "Amazon.com, Inc.",
+        "backlinks": 0,
+        "redirects": 0,
+        "related_nameserver_network": "afternic.com",
+        "related_nameserver_count": 12860421,
+        "api": "https://host.io/api/full/goldxbt.com (token omitted)"
+      },
+      "hostio_error": null
+    },
+    {
+      "domain": "HaloxAi.com",
+      "extensions_registered": 1,
+      "extensions_checked": 14,
+      "live_sites": 0,
+      "checked_at": "2026-12-30T00:40:50+00:00",
+      "sources": [
+        "https://rdap.verisign.com/com/v1/domain/haloxai.com",
+        "https://host.io/api/full/haloxai.com"
+      ],
+      "extensions": [
+        {
+          "tld": "com",
+          "registered": true,
+          "site_url": "https://www.atom.com/name/HaloxAI",
+          "site_name": "For-sale listing (atom.com)",
+          "site_status": "for_sale"
+        },
+        {
+          "tld": "net",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "org",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "io",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "ai",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "co",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "app",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "dev",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "xyz",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "store",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "shop",
+          "registered": null,
+          "site_url": null,
+          "site_name": null,
+          "site_status": "error",
+          "note": "RDAP check failed (HTTP 429 rate limit from the .shop registry)"
+        },
+        {
+          "tld": "site",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "online",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "tech",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "info",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        }
+      ],
+      "hostio": {
+        "domain": "haloxai.com",
+        "url": null,
+        "rank": null,
+        "last_visit": "2026-07-31T00:26:41.752Z",
+        "page_bytes": null,
+        "server": null,
+        "redirect": "atom.com",
+        "nameservers": [
+          "ns1.atom.com.",
+          "ns2.atom.com."
+        ],
+        "mx": null,
+        "a": [
+          "52.20.84.62"
+        ],
+        "asn_name": "Amazon.com, Inc.",
+        "backlinks": 0,
+        "redirects": 0,
+        "related_nameserver_network": "atom.com",
+        "related_nameserver_count": 950377,
+        "api": "https://host.io/api/full/haloxai.com (token omitted)"
+      },
+      "hostio_error": null
+    },
+    {
+      "domain": "InDesignAi.com",
+      "extensions_registered": 2,
+      "extensions_checked": 14,
+      "live_sites": 0,
+      "checked_at": "2026-12-30T00:40:50+00:00",
+      "sources": [
+        "https://rdap.verisign.com/com/v1/domain/indesignai.com",
+        "https://rdap.centralnic.com/xyz/domain/indesignai.xyz",
+        "https://host.io/api/full/indesignai.com"
+      ],
+      "extensions": [
+        {
+          "tld": "com",
+          "registered": true,
+          "site_url": "https://forsale.godaddy.com/forsale/indesignai.com",
+          "site_name": "GoDaddy for-sale lander",
+          "site_status": "for_sale"
+        },
+        {
+          "tld": "net",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "org",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "io",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "ai",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "co",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "app",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "dev",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "xyz",
+          "registered": true,
+          "site_url": "https://forsale.godaddy.com/forsale/indesignai.xyz",
+          "site_name": "GoDaddy for-sale lander",
+          "site_status": "for_sale"
+        },
+        {
+          "tld": "store",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "shop",
+          "registered": null,
+          "site_url": null,
+          "site_name": null,
+          "site_status": "error",
+          "note": "RDAP check failed (HTTP 429 rate limit from the .shop registry)"
+        },
+        {
+          "tld": "site",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "online",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "tech",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "info",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        }
+      ],
+      "hostio": {
+        "domain": "indesignai.com",
+        "url": "https://indesignai.com/",
+        "rank": null,
+        "last_visit": "2026-11-28T00:45:36.408Z",
+        "page_bytes": 114,
+        "server": null,
+        "redirect": null,
+        "nameservers": [
+          "ns1.afternic.com.",
+          "ns2.afternic.com."
+        ],
+        "mx": [
+          "."
+        ],
+        "a": [
+          "13.248.169.48",
+          "76.223.54.146"
+        ],
+        "asn_name": "Amazon.com, Inc.",
+        "backlinks": 0,
+        "redirects": 0,
+        "related_nameserver_network": "afternic.com",
+        "related_nameserver_count": 12860421,
+        "api": "https://host.io/api/full/indesignai.com (token omitted)"
+      },
+      "hostio_error": null
+    },
+    {
+      "domain": "InnFX.com",
+      "extensions_registered": 1,
+      "extensions_checked": 14,
+      "live_sites": 0,
+      "checked_at": "2026-12-30T00:40:51+00:00",
+      "sources": [
+        "https://rdap.verisign.com/com/v1/domain/innfx.com",
+        "https://host.io/api/full/innfx.com"
+      ],
+      "extensions": [
+        {
+          "tld": "com",
+          "registered": true,
+          "site_url": "https://www.atom.com/name/InnFX",
+          "site_name": "For-sale listing (atom.com)",
+          "site_status": "for_sale"
+        },
+        {
+          "tld": "net",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "org",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "io",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "ai",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "co",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "app",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "dev",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "xyz",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "store",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "shop",
+          "registered": null,
+          "site_url": null,
+          "site_name": null,
+          "site_status": "error",
+          "note": "RDAP check failed (HTTP 429 rate limit from the .shop registry)"
+        },
+        {
+          "tld": "site",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "online",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "tech",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "info",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        }
+      ],
+      "hostio": {
+        "domain": "innfx.com",
+        "url": "https://innfx.com/",
+        "rank": null,
+        "last_visit": "2026-01-13T03:51:53.087Z",
+        "page_bytes": 25701,
+        "server": "openresty",
+        "redirect": null,
+        "nameservers": [
+          "ns1.atom.com.",
+          "ns2.atom.com."
+        ],
+        "mx": null,
+        "a": [
+          "52.20.84.62"
+        ],
+        "asn_name": "Amazon.com, Inc.",
+        "backlinks": 0,
+        "redirects": 0,
+        "related_nameserver_network": "atom.com",
+        "related_nameserver_count": 950377,
+        "api": "https://host.io/api/full/innfx.com (token omitted)"
+      },
+      "hostio_error": null
+    },
+    {
+      "domain": "LNPay.io",
+      "extensions_registered": 11,
+      "extensions_checked": 14,
+      "live_sites": 3,
+      "checked_at": "2026-12-30T00:41:11+00:00",
+      "sources": [
+        "https://rdap.verisign.com/com/v1/domain/lnpay.com",
+        "https://rdap.verisign.com/net/v1/domain/lnpay.net",
+        "https://rdap.publicinterestregistry.org/rdap/domain/lnpay.org",
+        "https://rdap.identitydigital.services/rdap/domain/lnpay.io",
+        "https://aisa.one/",
+        "https://rdap.identitydigital.services/rdap/domain/lnpay.ai",
+        "whois://whois.registry.co/lnpay.co",
+        "https://pubapi.registry.google/rdap/domain/lnpay.app",
+        "https://lnpay.dev/",
+        "https://pubapi.registry.google/rdap/domain/lnpay.dev",
+        "https://rdap.centralnic.com/xyz/domain/lnpay.xyz",
+        "https://rdap.radix.host/rdap/domain/lnpay.online",
+        "https://lnpay.info/",
+        "https://rdap.identitydigital.services/rdap/domain/lnpay.info",
+        "https://host.io/api/full/lnpay.io"
+      ],
+      "extensions": [
+        {
+          "tld": "com",
+          "registered": true,
+          "site_url": "https://domains.atom.com/lpd/name/lnpay.com",
+          "site_name": "For-sale listing (domains.atom.com)",
+          "site_status": "for_sale"
+        },
+        {
+          "tld": "net",
+          "registered": true,
+          "site_url": null,
+          "site_name": null,
+          "site_status": "error"
+        },
+        {
+          "tld": "org",
+          "registered": true,
+          "site_url": null,
+          "site_name": null,
+          "site_status": "error"
+        },
+        {
+          "tld": "io",
+          "registered": true,
+          "site_url": "https://forsale.godaddy.com/forsale/lnpay.io",
+          "site_name": "GoDaddy for-sale lander",
+          "site_status": "for_sale"
+        },
+        {
+          "tld": "ai",
+          "registered": true,
+          "site_url": "https://aisa.one/",
+          "site_name": "AIsa",
+          "site_status": "live"
+        },
+        {
+          "tld": "co",
+          "registered": true,
+          "site_url": null,
+          "site_name": null,
+          "site_status": "error"
+        },
+        {
+          "tld": "app",
+          "registered": true,
+          "site_url": "https://forsale.godaddy.com/forsale/lnpay.app?utm_source=tdfs&utm_medium=sn_affiliate_click&utm_campaign=tdfs_godaddy_dls&traffic_type=tdfs&traffic_id=godaddy_dls",
+          "site_name": "For-sale listing (forsale.godaddy.com)",
+          "site_status": "for_sale"
+        },
+        {
+          "tld": "dev",
+          "registered": true,
+          "site_url": "https://lnpay.dev/",
+          "site_name": "比特幣雜談",
+          "site_status": "live"
+        },
+        {
+          "tld": "xyz",
+          "registered": true,
+          "site_url": null,
+          "site_name": null,
+          "site_status": "dead"
+        },
+        {
+          "tld": "store",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "shop",
+          "registered": null,
+          "site_url": null,
+          "site_name": null,
+          "site_status": "error",
+          "note": "RDAP check failed (HTTP 429 rate limit from the .shop registry)"
+        },
+        {
+          "tld": "site",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "online",
+          "registered": true,
+          "site_url": null,
+          "site_name": null,
+          "site_status": "error"
+        },
+        {
+          "tld": "tech",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "info",
+          "registered": true,
+          "site_url": "https://lnpay.info/",
+          "site_name": "LNPAY — Seu cliente paga em Pix, você recebe em cripto",
+          "site_status": "live"
+        }
+      ],
+      "hostio": {
+        "domain": "lnpay.io",
+        "url": "https://lnpay.io/",
+        "rank": null,
+        "last_visit": "2026-12-01T07:58:59.359Z",
+        "page_bytes": 114,
+        "server": null,
+        "redirect": null,
+        "nameservers": [
+          "ns1.afternic.com.",
+          "ns2.afternic.com."
+        ],
+        "mx": [
+          "."
+        ],
+        "a": [
+          "13.248.169.48",
+          "76.223.54.146"
+        ],
+        "asn_name": "Amazon.com, Inc.",
+        "backlinks": 0,
+        "redirects": 0,
+        "related_nameserver_network": "afternic.com",
+        "related_nameserver_count": 12860421,
+        "api": "https://host.io/api/full/lnpay.io (token omitted)"
+      },
+      "hostio_error": null
+    },
+    {
+      "domain": "Loozio.com",
+      "extensions_registered": 1,
+      "extensions_checked": 14,
+      "live_sites": 0,
+      "checked_at": "2026-12-30T00:41:11+00:00",
+      "sources": [
+        "https://rdap.verisign.com/com/v1/domain/loozio.com",
+        "https://host.io/api/full/loozio.com"
+      ],
+      "extensions": [
+        {
+          "tld": "com",
+          "registered": true,
+          "site_url": "https://www.atom.com/name/Loozio",
+          "site_name": "For-sale listing (atom.com)",
+          "site_status": "for_sale"
+        },
+        {
+          "tld": "net",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "org",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "io",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "ai",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "co",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "app",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "dev",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "xyz",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "store",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "shop",
+          "registered": null,
+          "site_url": null,
+          "site_name": null,
+          "site_status": "error",
+          "note": "RDAP check failed (HTTP 429 rate limit from the .shop registry)"
+        },
+        {
+          "tld": "site",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "online",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "tech",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "info",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        }
+      ],
+      "hostio": {
+        "domain": "loozio.com",
+        "url": "https://loozio.com/",
+        "rank": null,
+        "last_visit": "2026-06-01T14:20:23.819Z",
+        "page_bytes": 1044,
+        "server": null,
+        "redirect": null,
+        "nameservers": [
+          "ns1.atom.com.",
+          "ns2.atom.com."
+        ],
+        "mx": null,
+        "a": [
+          "52.20.84.62"
+        ],
+        "asn_name": "Trellian Pty. Limited",
+        "backlinks": 0,
+        "redirects": 0,
+        "related_nameserver_network": "atom.com",
+        "related_nameserver_count": 950377,
+        "api": "https://host.io/api/full/loozio.com (token omitted)"
+      },
+      "hostio_error": null
+    },
+    {
+      "domain": "Mexls.com",
+      "extensions_registered": 1,
+      "extensions_checked": 14,
+      "live_sites": 0,
+      "checked_at": "2026-12-30T00:41:12+00:00",
+      "sources": [
+        "https://rdap.verisign.com/com/v1/domain/mexls.com",
+        "https://host.io/api/full/mexls.com"
+      ],
+      "extensions": [
+        {
+          "tld": "com",
+          "registered": true,
+          "site_url": "https://forsale.godaddy.com/forsale/mexls.com",
+          "site_name": "GoDaddy for-sale lander",
+          "site_status": "for_sale"
+        },
+        {
+          "tld": "net",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "org",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "io",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "ai",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "co",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "app",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "dev",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "xyz",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "store",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "shop",
+          "registered": null,
+          "site_url": null,
+          "site_name": null,
+          "site_status": "error",
+          "note": "RDAP check failed (HTTP 429 rate limit from the .shop registry)"
+        },
+        {
+          "tld": "site",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "online",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "tech",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "info",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        }
+      ],
+      "hostio": {
+        "domain": "mexls.com",
+        "url": "https://mexls.com/",
+        "rank": null,
+        "last_visit": "2026-12-05T07:42:32.387Z",
+        "page_bytes": 114,
+        "server": null,
+        "redirect": null,
+        "nameservers": [
+          "ns1.afternic.com.",
+          "ns2.afternic.com."
+        ],
+        "mx": [
+          "."
+        ],
+        "a": [
+          "13.248.169.48",
+          "76.223.54.146"
+        ],
+        "asn_name": "Amazon.com, Inc.",
+        "backlinks": 0,
+        "redirects": 0,
+        "related_nameserver_network": "afternic.com",
+        "related_nameserver_count": 12860421,
+        "api": "https://host.io/api/full/mexls.com (token omitted)"
+      },
+      "hostio_error": null
+    },
+    {
+      "domain": "NitsAi.com",
+      "extensions_registered": 1,
+      "extensions_checked": 14,
+      "live_sites": 0,
+      "checked_at": "2026-12-30T00:41:12+00:00",
+      "sources": [
+        "https://rdap.verisign.com/com/v1/domain/nitsai.com",
+        "https://host.io/api/full/nitsai.com"
+      ],
+      "extensions": [
+        {
+          "tld": "com",
+          "registered": true,
+          "site_url": "https://forsale.godaddy.com/forsale/nitsai.com",
+          "site_name": "GoDaddy for-sale lander",
+          "site_status": "for_sale"
+        },
+        {
+          "tld": "net",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "org",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "io",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "ai",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "co",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "app",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "dev",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "xyz",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "store",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "shop",
+          "registered": null,
+          "site_url": null,
+          "site_name": null,
+          "site_status": "error",
+          "note": "RDAP check failed (HTTP 429 rate limit from the .shop registry)"
+        },
+        {
+          "tld": "site",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "online",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "tech",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "info",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        }
+      ],
+      "hostio": {
+        "domain": "nitsai.com",
+        "url": "https://nitsai.com/",
+        "rank": null,
+        "last_visit": "2026-12-20T14:17:55.709Z",
+        "page_bytes": 114,
+        "server": null,
+        "redirect": null,
+        "nameservers": [
+          "ns1.afternic.com.",
+          "ns2.afternic.com."
+        ],
+        "mx": [
+          "."
+        ],
+        "a": [
+          "13.248.169.48",
+          "76.223.54.146"
+        ],
+        "asn_name": "Amazon.com, Inc.",
+        "backlinks": 0,
+        "redirects": 0,
+        "related_nameserver_network": "afternic.com",
+        "related_nameserver_count": 12860421,
+        "api": "https://host.io/api/full/nitsai.com (token omitted)"
+      },
+      "hostio_error": null
+    },
+    {
+      "domain": "Onixn.com",
+      "extensions_registered": 1,
+      "extensions_checked": 14,
+      "live_sites": 0,
+      "checked_at": "2026-12-30T00:41:12+00:00",
+      "sources": [
+        "https://rdap.verisign.com/com/v1/domain/onixn.com",
+        "https://host.io/api/full/onixn.com"
+      ],
+      "extensions": [
+        {
+          "tld": "com",
+          "registered": true,
+          "site_url": "https://forsale.godaddy.com/forsale/onixn.com",
+          "site_name": "GoDaddy for-sale lander",
+          "site_status": "for_sale"
+        },
+        {
+          "tld": "net",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "org",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "io",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "ai",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "co",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "app",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "dev",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "xyz",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "store",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "shop",
+          "registered": null,
+          "site_url": null,
+          "site_name": null,
+          "site_status": "error",
+          "note": "RDAP check failed (HTTP 429 rate limit from the .shop registry)"
+        },
+        {
+          "tld": "site",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "online",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "tech",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "info",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        }
+      ],
+      "hostio": {
+        "domain": "onixn.com",
+        "url": "https://onixn.com/",
+        "rank": null,
+        "last_visit": "2026-11-18T12:47:14.423Z",
+        "page_bytes": 114,
+        "server": null,
+        "redirect": null,
+        "nameservers": [
+          "ns1.afternic.com.",
+          "ns2.afternic.com."
+        ],
+        "mx": [
+          "."
+        ],
+        "a": [
+          "13.248.169.48",
+          "76.223.54.146"
+        ],
+        "asn_name": "Amazon.com, Inc.",
+        "backlinks": 0,
+        "redirects": 0,
+        "related_nameserver_network": "afternic.com",
+        "related_nameserver_count": 12860421,
+        "api": "https://host.io/api/full/onixn.com (token omitted)"
+      },
+      "hostio_error": null
+    },
+    {
+      "domain": "OrimX.com",
+      "extensions_registered": 1,
+      "extensions_checked": 14,
+      "live_sites": 0,
+      "checked_at": "2026-12-30T00:41:12+00:00",
+      "sources": [
+        "https://rdap.verisign.com/com/v1/domain/orimx.com",
+        "https://host.io/api/full/orimx.com"
+      ],
+      "extensions": [
+        {
+          "tld": "com",
+          "registered": true,
+          "site_url": "https://forsale.godaddy.com/forsale/orimx.com",
+          "site_name": "GoDaddy for-sale lander",
+          "site_status": "for_sale"
+        },
+        {
+          "tld": "net",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "org",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "io",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "ai",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "co",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "app",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "dev",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "xyz",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "store",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "shop",
+          "registered": null,
+          "site_url": null,
+          "site_name": null,
+          "site_status": "error",
+          "note": "RDAP check failed (HTTP 429 rate limit from the .shop registry)"
+        },
+        {
+          "tld": "site",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "online",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "tech",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "info",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        }
+      ],
+      "hostio": {
+        "domain": "orimx.com",
+        "url": "https://orimx.com/",
+        "rank": null,
+        "last_visit": "2026-12-02T00:52:23.335Z",
+        "page_bytes": 114,
+        "server": null,
+        "redirect": null,
+        "nameservers": [
+          "ns1.afternic.com.",
+          "ns2.afternic.com."
+        ],
+        "mx": [
+          "."
+        ],
+        "a": [
+          "13.248.169.48",
+          "76.223.54.146"
+        ],
+        "asn_name": "Amazon.com, Inc.",
+        "backlinks": 0,
+        "redirects": 0,
+        "related_nameserver_network": "afternic.com",
+        "related_nameserver_count": 12860421,
+        "api": "https://host.io/api/full/orimx.com (token omitted)"
+      },
+      "hostio_error": null
+    },
+    {
+      "domain": "PayOnAi.com",
+      "extensions_registered": 1,
+      "extensions_checked": 14,
+      "live_sites": 0,
+      "checked_at": "2026-12-30T00:41:13+00:00",
+      "sources": [
+        "https://rdap.verisign.com/com/v1/domain/payonai.com",
+        "https://host.io/api/full/payonai.com"
+      ],
+      "extensions": [
+        {
+          "tld": "com",
+          "registered": true,
+          "site_url": "https://forsale.godaddy.com/forsale/payonai.com",
+          "site_name": "GoDaddy for-sale lander",
+          "site_status": "for_sale"
+        },
+        {
+          "tld": "net",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "org",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "io",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "ai",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "co",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "app",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "dev",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "xyz",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "store",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "shop",
+          "registered": null,
+          "site_url": null,
+          "site_name": null,
+          "site_status": "error",
+          "note": "RDAP check failed (HTTP 429 rate limit from the .shop registry)"
+        },
+        {
+          "tld": "site",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "online",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "tech",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "info",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        }
+      ],
+      "hostio": {
+        "domain": "payonai.com",
+        "url": "https://payonai.com/",
+        "rank": null,
+        "last_visit": "2026-11-21T05:00:01.872Z",
+        "page_bytes": 114,
+        "server": null,
+        "redirect": null,
+        "nameservers": [
+          "ns1.afternic.com.",
+          "ns2.afternic.com."
+        ],
+        "mx": [
+          "."
+        ],
+        "a": [
+          "13.248.169.48",
+          "76.223.54.146"
+        ],
+        "asn_name": "Amazon.com, Inc.",
+        "backlinks": 0,
+        "redirects": 0,
+        "related_nameserver_network": "afternic.com",
+        "related_nameserver_count": 12860421,
+        "api": "https://host.io/api/full/payonai.com (token omitted)"
+      },
+      "hostio_error": null
+    },
+    {
+      "domain": "PleasingAi.com",
+      "extensions_registered": 1,
+      "extensions_checked": 14,
+      "live_sites": 0,
+      "checked_at": "2026-12-30T00:41:13+00:00",
+      "sources": [
+        "https://rdap.verisign.com/com/v1/domain/pleasingai.com",
+        "https://host.io/api/full/pleasingai.com"
+      ],
+      "extensions": [
+        {
+          "tld": "com",
+          "registered": true,
+          "site_url": "https://forsale.godaddy.com/forsale/pleasingai.com",
+          "site_name": "GoDaddy for-sale lander",
+          "site_status": "for_sale"
+        },
+        {
+          "tld": "net",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "org",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "io",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "ai",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "co",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "app",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "dev",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "xyz",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "store",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "shop",
+          "registered": null,
+          "site_url": null,
+          "site_name": null,
+          "site_status": "error",
+          "note": "RDAP check failed (HTTP 429 rate limit from the .shop registry)"
+        },
+        {
+          "tld": "site",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "online",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "tech",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "info",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        }
+      ],
+      "hostio": {
+        "domain": "pleasingai.com",
+        "url": "https://pleasingai.com/",
+        "rank": null,
+        "last_visit": "2026-12-24T00:42:48.029Z",
+        "page_bytes": 114,
+        "server": null,
+        "redirect": null,
+        "nameservers": [
+          "ns1.afternic.com.",
+          "ns2.afternic.com."
+        ],
+        "mx": [
+          "."
+        ],
+        "a": [
+          "13.248.169.48",
+          "76.223.54.146"
+        ],
+        "asn_name": "Amazon.com, Inc.",
+        "backlinks": 0,
+        "redirects": 0,
+        "related_nameserver_network": "afternic.com",
+        "related_nameserver_count": 12860421,
+        "api": "https://host.io/api/full/pleasingai.com (token omitted)"
+      },
+      "hostio_error": null
+    },
+    {
+      "domain": "SanAntonioFloodRestoration.com",
+      "extensions_registered": 1,
+      "extensions_checked": 14,
+      "live_sites": 0,
+      "checked_at": "2026-12-30T00:41:13+00:00",
+      "sources": [
+        "https://rdap.verisign.com/com/v1/domain/sanantoniofloodrestoration.com",
+        "https://host.io/api/full/sanantoniofloodrestoration.com"
+      ],
+      "extensions": [
+        {
+          "tld": "com",
+          "registered": true,
+          "site_url": "https://forsale.godaddy.com/forsale/sanantoniofloodrestoration.com",
+          "site_name": "GoDaddy for-sale lander",
+          "site_status": "for_sale"
+        },
+        {
+          "tld": "net",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "org",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "io",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "ai",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "co",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "app",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "dev",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "xyz",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "store",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "shop",
+          "registered": null,
+          "site_url": null,
+          "site_name": null,
+          "site_status": "error",
+          "note": "RDAP check failed (HTTP 429 rate limit from the .shop registry)"
+        },
+        {
+          "tld": "site",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "online",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "tech",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "info",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        }
+      ],
+      "hostio": {
+        "domain": "sanantoniofloodrestoration.com",
+        "url": "https://sanantoniofloodrestoration.com/",
+        "rank": null,
+        "last_visit": "2026-12-20T08:39:12.225Z",
+        "page_bytes": 114,
+        "server": null,
+        "redirect": null,
+        "nameservers": [
+          "ns1.afternic.com.",
+          "ns2.afternic.com."
+        ],
+        "mx": [
+          "."
+        ],
+        "a": [
+          "13.248.169.48",
+          "76.223.54.146"
+        ],
+        "asn_name": "Amazon.com, Inc.",
+        "backlinks": 0,
+        "redirects": 0,
+        "related_nameserver_network": "afternic.com",
+        "related_nameserver_count": 12860421,
+        "api": "https://host.io/api/full/sanantoniofloodrestoration.com (token omitted)"
+      },
+      "hostio_error": null
+    },
+    {
+      "domain": "SanAntonioFloorCoating.com",
+      "extensions_registered": 1,
+      "extensions_checked": 14,
+      "live_sites": 0,
+      "checked_at": "2026-12-30T00:41:13+00:00",
+      "sources": [
+        "https://rdap.verisign.com/com/v1/domain/sanantoniofloorcoating.com",
+        "https://host.io/api/full/sanantoniofloorcoating.com"
+      ],
+      "extensions": [
+        {
+          "tld": "com",
+          "registered": true,
+          "site_url": "https://forsale.godaddy.com/forsale/sanantoniofloorcoating.com",
+          "site_name": "GoDaddy for-sale lander",
+          "site_status": "for_sale"
+        },
+        {
+          "tld": "net",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "org",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "io",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "ai",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "co",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "app",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "dev",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "xyz",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "store",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "shop",
+          "registered": null,
+          "site_url": null,
+          "site_name": null,
+          "site_status": "error",
+          "note": "RDAP check failed (HTTP 429 rate limit from the .shop registry)"
+        },
+        {
+          "tld": "site",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "online",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "tech",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "info",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        }
+      ],
+      "hostio": {
+        "domain": "sanantoniofloorcoating.com",
+        "url": "https://sanantoniofloorcoating.com/",
+        "rank": null,
+        "last_visit": "2026-12-20T09:20:06.594Z",
+        "page_bytes": 114,
+        "server": null,
+        "redirect": null,
+        "nameservers": [
+          "ns1.afternic.com.",
+          "ns2.afternic.com."
+        ],
+        "mx": [
+          "."
+        ],
+        "a": [
+          "13.248.169.48",
+          "76.223.54.146"
+        ],
+        "asn_name": "Amazon.com, Inc.",
+        "backlinks": 0,
+        "redirects": 0,
+        "related_nameserver_network": "afternic.com",
+        "related_nameserver_count": 12860421,
+        "api": "https://host.io/api/full/sanantoniofloorcoating.com (token omitted)"
+      },
+      "hostio_error": null
+    },
+    {
+      "domain": "SeattleHVACContractor.com",
+      "extensions_registered": 1,
+      "extensions_checked": 14,
+      "live_sites": 0,
+      "checked_at": "2026-12-30T00:41:14+00:00",
+      "sources": [
+        "https://rdap.verisign.com/com/v1/domain/seattlehvaccontractor.com",
+        "https://host.io/api/full/seattlehvaccontractor.com"
+      ],
+      "extensions": [
+        {
+          "tld": "com",
+          "registered": true,
+          "site_url": "https://forsale.godaddy.com/forsale/seattlehvaccontractor.com",
+          "site_name": "GoDaddy for-sale lander",
+          "site_status": "for_sale"
+        },
+        {
+          "tld": "net",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "org",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "io",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "ai",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "co",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "app",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "dev",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "xyz",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "store",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "shop",
+          "registered": null,
+          "site_url": null,
+          "site_name": null,
+          "site_status": "error",
+          "note": "RDAP check failed (HTTP 429 rate limit from the .shop registry)"
+        },
+        {
+          "tld": "site",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "online",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "tech",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "info",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        }
+      ],
+      "hostio": {
+        "domain": "seattlehvaccontractor.com",
+        "url": "https://seattlehvaccontractor.com/",
+        "rank": null,
+        "last_visit": "2026-12-21T05:18:19.225Z",
+        "page_bytes": 114,
+        "server": null,
+        "redirect": null,
+        "nameservers": [
+          "ns1.afternic.com.",
+          "ns2.afternic.com."
+        ],
+        "mx": [
+          "."
+        ],
+        "a": [
+          "13.248.169.48",
+          "76.223.54.146"
+        ],
+        "asn_name": "Amazon.com, Inc.",
+        "backlinks": 0,
+        "redirects": 0,
+        "related_nameserver_network": "afternic.com",
+        "related_nameserver_count": 12860421,
+        "api": "https://host.io/api/full/seattlehvaccontractor.com (token omitted)"
+      },
+      "hostio_error": null
+    },
+    {
+      "domain": "StylishBarber.com",
+      "extensions_registered": 1,
+      "extensions_checked": 14,
+      "live_sites": 0,
+      "checked_at": "2026-12-30T00:41:14+00:00",
+      "sources": [
+        "https://rdap.verisign.com/com/v1/domain/stylishbarber.com",
+        "https://host.io/api/full/stylishbarber.com"
+      ],
+      "extensions": [
+        {
+          "tld": "com",
+          "registered": true,
+          "site_url": "https://forsale.godaddy.com/forsale/stylishbarber.com",
+          "site_name": "GoDaddy for-sale lander",
+          "site_status": "for_sale"
+        },
+        {
+          "tld": "net",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "org",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "io",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "ai",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "co",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "app",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "dev",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "xyz",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "store",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "shop",
+          "registered": null,
+          "site_url": null,
+          "site_name": null,
+          "site_status": "error",
+          "note": "RDAP check failed (HTTP 429 rate limit from the .shop registry)"
+        },
+        {
+          "tld": "site",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "online",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "tech",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "info",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        }
+      ],
+      "hostio": {
+        "domain": "stylishbarber.com",
+        "url": "https://stylishbarber.com/",
+        "rank": null,
+        "last_visit": "2026-12-22T10:19:11.958Z",
+        "page_bytes": 114,
+        "server": null,
+        "redirect": null,
+        "nameservers": [
+          "ns1.afternic.com.",
+          "ns2.afternic.com."
+        ],
+        "mx": [
+          "."
+        ],
+        "a": [
+          "13.248.169.48",
+          "76.223.54.146"
+        ],
+        "asn_name": "Amazon.com, Inc.",
+        "backlinks": 0,
+        "redirects": 0,
+        "related_nameserver_network": "afternic.com",
+        "related_nameserver_count": 12860421,
+        "api": "https://host.io/api/full/stylishbarber.com (token omitted)"
+      },
+      "hostio_error": null
+    },
+    {
+      "domain": "Televn.com",
+      "extensions_registered": 3,
+      "extensions_checked": 14,
+      "live_sites": 2,
+      "checked_at": "2026-12-30T00:41:15+00:00",
+      "sources": [
+        "https://rdap.verisign.com/com/v1/domain/televn.com",
+        "https://televn.net/",
+        "https://rdap.verisign.com/net/v1/domain/televn.net",
+        "https://televn.org/",
+        "https://rdap.publicinterestregistry.org/rdap/domain/televn.org",
+        "https://host.io/api/full/televn.com"
+      ],
+      "extensions": [
+        {
+          "tld": "com",
+          "registered": true,
+          "site_url": "https://forsale.dynadot.com/televn.com?drefid=2071",
+          "site_name": "For-sale listing (forsale.dynadot.com)",
+          "site_status": "for_sale"
+        },
+        {
+          "tld": "net",
+          "registered": true,
+          "site_url": "https://televn.net/",
+          "site_name": "TELEVN.NET",
+          "site_status": "live"
+        },
+        {
+          "tld": "org",
+          "registered": true,
+          "site_url": "https://televn.org/",
+          "site_name": "tele vn",
+          "site_status": "live"
+        },
+        {
+          "tld": "io",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "ai",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "co",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "app",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "dev",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "xyz",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "store",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "shop",
+          "registered": null,
+          "site_url": null,
+          "site_name": null,
+          "site_status": "error",
+          "note": "RDAP check failed (HTTP 429 rate limit from the .shop registry)"
+        },
+        {
+          "tld": "site",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "online",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "tech",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "info",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        }
+      ],
+      "hostio": {
+        "domain": "televn.com",
+        "url": null,
+        "rank": 47599795,
+        "last_visit": "2026-09-26T04:35:11.842Z",
+        "page_bytes": null,
+        "server": null,
+        "redirect": "dynadot.com",
+        "nameservers": [
+          "ns1.dyna-ns.net.",
+          "ns2.dyna-ns.net."
+        ],
+        "mx": null,
+        "a": [
+          "54.215.31.113"
+        ],
+        "asn_name": "Amazon.com, Inc.",
+        "backlinks": 0,
+        "redirects": 2,
+        "related_nameserver_network": "dyna-ns.net",
+        "related_nameserver_count": 2519861,
+        "api": "https://host.io/api/full/televn.com (token omitted)"
+      },
+      "hostio_error": null
+    },
+    {
+      "domain": "TheConnectAi.com",
+      "extensions_registered": 2,
+      "extensions_checked": 14,
+      "live_sites": 0,
+      "checked_at": "2026-12-30T00:41:15+00:00",
+      "sources": [
+        "https://rdap.verisign.com/com/v1/domain/theconnectai.com",
+        "https://rdap.radix.host/rdap/domain/theconnectai.online",
+        "https://host.io/api/full/theconnectai.com"
+      ],
+      "extensions": [
+        {
+          "tld": "com",
+          "registered": true,
+          "site_url": "https://forsale.godaddy.com/forsale/theconnectai.com",
+          "site_name": "GoDaddy for-sale lander",
+          "site_status": "for_sale"
+        },
+        {
+          "tld": "net",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "org",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "io",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "ai",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "co",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "app",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "dev",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "xyz",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "store",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "shop",
+          "registered": null,
+          "site_url": null,
+          "site_name": null,
+          "site_status": "error",
+          "note": "RDAP check failed (HTTP 429 rate limit from the .shop registry)"
+        },
+        {
+          "tld": "site",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "online",
+          "registered": true,
+          "site_url": "https://theconnectai.online/",
+          "site_name": null,
+          "site_status": "error"
+        },
+        {
+          "tld": "tech",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "info",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        }
+      ],
+      "hostio": {
+        "domain": "theconnectai.com",
+        "url": "https://theconnectai.com/",
+        "rank": null,
+        "last_visit": "2026-12-21T11:44:42.165Z",
+        "page_bytes": 114,
+        "server": null,
+        "redirect": null,
+        "nameservers": [
+          "ns1.afternic.com.",
+          "ns2.afternic.com."
+        ],
+        "mx": [
+          "."
+        ],
+        "a": [
+          "13.248.169.48",
+          "76.223.54.146"
+        ],
+        "asn_name": "Amazon.com, Inc.",
+        "backlinks": 0,
+        "redirects": 0,
+        "related_nameserver_network": "afternic.com",
+        "related_nameserver_count": 12860421,
+        "api": "https://host.io/api/full/theconnectai.com (token omitted)"
+      },
+      "hostio_error": null
+    },
+    {
+      "domain": "TotoMy.com",
+      "extensions_registered": 5,
+      "extensions_checked": 14,
+      "live_sites": 0,
+      "checked_at": "2026-12-30T00:41:18+00:00",
+      "sources": [
+        "https://rdap.verisign.com/com/v1/domain/totomy.com",
+        "https://rdap.publicinterestregistry.org/rdap/domain/totomy.org",
+        "https://rdap.centralnic.com/xyz/domain/totomy.xyz",
+        "https://rdap.radix.host/rdap/domain/totomy.site",
+        "https://rdap.radix.host/rdap/domain/totomy.online",
+        "https://host.io/api/full/totomy.com"
+      ],
+      "extensions": [
+        {
+          "tld": "com",
+          "registered": true,
+          "site_url": "https://forsale.godaddy.com/forsale/totomy.com",
+          "site_name": "GoDaddy for-sale lander",
+          "site_status": "for_sale"
+        },
+        {
+          "tld": "net",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "org",
+          "registered": true,
+          "site_url": "https://totomy.org/",
+          "site_name": "totomy.org",
+          "site_status": "empty"
+        },
+        {
+          "tld": "io",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "ai",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "co",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "app",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "dev",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "xyz",
+          "registered": true,
+          "site_url": "https://totomy.xyz/",
+          "site_name": "totomy.xyz",
+          "site_status": "empty"
+        },
+        {
+          "tld": "store",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "shop",
+          "registered": null,
+          "site_url": null,
+          "site_name": null,
+          "site_status": "error",
+          "note": "RDAP check failed (HTTP 429 rate limit from the .shop registry)"
+        },
+        {
+          "tld": "site",
+          "registered": true,
+          "site_url": "https://totomy.site/",
+          "site_name": null,
+          "site_status": "error"
+        },
+        {
+          "tld": "online",
+          "registered": true,
+          "site_url": "https://totomy.online/",
+          "site_name": "totomy.online",
+          "site_status": "empty"
+        },
+        {
+          "tld": "tech",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "info",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        }
+      ],
+      "hostio": {
+        "domain": "totomy.com",
+        "url": "https://totomy.com/",
+        "rank": null,
+        "last_visit": "2026-12-27T04:51:39.741Z",
+        "page_bytes": 114,
+        "server": null,
+        "redirect": null,
+        "nameservers": [
+          "ns1.afternic.com.",
+          "ns2.afternic.com."
+        ],
+        "mx": [
+          "."
+        ],
+        "a": [
+          "13.248.169.48",
+          "76.223.54.146"
+        ],
+        "asn_name": "Amazon.com, Inc.",
+        "backlinks": 0,
+        "redirects": 0,
+        "related_nameserver_network": "afternic.com",
+        "related_nameserver_count": 12860421,
+        "api": "https://host.io/api/full/totomy.com (token omitted)"
+      },
+      "hostio_error": null
+    },
+    {
+      "domain": "UrAutomation.com",
+      "extensions_registered": 1,
+      "extensions_checked": 14,
+      "live_sites": 0,
+      "checked_at": "2026-12-30T00:41:18+00:00",
+      "sources": [
+        "https://rdap.verisign.com/com/v1/domain/urautomation.com",
+        "https://host.io/api/full/urautomation.com"
+      ],
+      "extensions": [
+        {
+          "tld": "com",
+          "registered": true,
+          "site_url": "https://forsale.godaddy.com/forsale/urautomation.com",
+          "site_name": "GoDaddy for-sale lander",
+          "site_status": "for_sale"
+        },
+        {
+          "tld": "net",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "org",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "io",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "ai",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "co",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "app",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "dev",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "xyz",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "store",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "shop",
+          "registered": null,
+          "site_url": null,
+          "site_name": null,
+          "site_status": "error",
+          "note": "RDAP check failed (HTTP 429 rate limit from the .shop registry)"
+        },
+        {
+          "tld": "site",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "online",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "tech",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "info",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        }
+      ],
+      "hostio": {
+        "domain": "urautomation.com",
+        "url": "https://urautomation.com/",
+        "rank": null,
+        "last_visit": "2026-11-26T14:12:12.208Z",
+        "page_bytes": 114,
+        "server": null,
+        "redirect": null,
+        "nameservers": [
+          "ns1.afternic.com.",
+          "ns2.afternic.com."
+        ],
+        "mx": [
+          "."
+        ],
+        "a": [
+          "13.248.169.48",
+          "76.223.54.146"
+        ],
+        "asn_name": "Amazon.com, Inc.",
+        "backlinks": 0,
+        "redirects": 0,
+        "related_nameserver_network": "afternic.com",
+        "related_nameserver_count": 12860421,
+        "api": "https://host.io/api/full/urautomation.com (token omitted)"
+      },
+      "hostio_error": null
+    },
+    {
+      "domain": "maxlearnings.com",
+      "extensions_registered": 1,
+      "extensions_checked": 14,
+      "live_sites": 0,
+      "checked_at": "2026-12-30T00:41:19+00:00",
+      "sources": [
+        "https://rdap.verisign.com/com/v1/domain/maxlearnings.com",
+        "https://host.io/api/full/maxlearnings.com"
+      ],
+      "extensions": [
+        {
+          "tld": "com",
+          "registered": true,
+          "site_url": "https://forsale.godaddy.com/forsale/maxlearnings.com",
+          "site_name": "GoDaddy for-sale lander",
+          "site_status": "for_sale"
+        },
+        {
+          "tld": "net",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "org",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "io",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "ai",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "co",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "app",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "dev",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "xyz",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "store",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "shop",
+          "registered": null,
+          "site_url": null,
+          "site_name": null,
+          "site_status": "error",
+          "note": "RDAP check failed (HTTP 429 rate limit from the .shop registry)"
+        },
+        {
+          "tld": "site",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "online",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "tech",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        },
+        {
+          "tld": "info",
+          "registered": false,
+          "site_url": null,
+          "site_name": null,
+          "site_status": null
+        }
+      ],
+      "hostio": {
+        "domain": "maxlearnings.com",
+        "url": "https://maxlearnings.com/",
+        "rank": null,
+        "last_visit": "2026-12-25T16:02:32.721Z",
+        "page_bytes": 114,
+        "server": null,
+        "redirect": null,
+        "nameservers": [
+          "ns1.afternic.com.",
+          "ns2.afternic.com."
+        ],
+        "mx": [
+          "."
+        ],
+        "a": [
+          "13.248.169.48",
+          "76.223.54.146"
+        ],
+        "asn_name": "Amazon.com, Inc.",
+        "backlinks": 0,
+        "redirects": 0,
+        "related_nameserver_network": "afternic.com",
+        "related_nameserver_count": 12860421,
+        "api": "https://host.io/api/full/maxlearnings.com (token omitted)"
+      },
+      "hostio_error": null
     }
   ]
 }
