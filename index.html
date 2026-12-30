@@ -755,7 +755,7 @@ button:active{transform:scale(.97)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-30ao";
+  var APP_BUILD="2026-12-30aq";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -772,6 +772,23 @@ button:active{transform:scale(.97)}
   function fmtDate(s){ if(!s) return ""; var p=String(s).split("-"); if(p.length<3) return s;
     var y=+p[0],m=+p[1],d=+p[2]; if(!y||!m||m<1||m>12) return s; return d+" "+MONTHS[m-1]+" "+y }
   function num(n){ return (+n||0).toLocaleString("en-US") }
+  /* "آخر فحص" carries the Cairo clock when the source has a time, and the date alone when it does not */
+  function fmtClock(v){
+    if(!v) return "";
+    var s=String(v);
+    if(!/T\d{2}:\d{2}/.test(s)) return fmtDate(s.slice(0,10));
+    var d=new Date(s);
+    if(isNaN(d.getTime())) return fmtDate(s.slice(0,10));
+    var o={};
+    try{
+      new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Cairo",year:"numeric",month:"numeric",day:"numeric",
+        hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(d).forEach(function(p){ o[p.type]=p.value });
+    }catch(e){ return fmtDate(s.slice(0,10)) }
+    var y=+o.year, mo=+o.month, day=+o.day, hh=(+o.hour)%24, mm=o.minute;
+    if(!y||!mo||mo<1||mo>12) return fmtDate(s.slice(0,10));
+    var h12=hh%12; if(h12===0) h12=12;
+    return day+" "+MONTHS[mo-1]+" "+y+" — "+h12+":"+mm+" "+(hh<12?"ص":"م");
+  }
   function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;") }
 
   var ICON={
@@ -1237,7 +1254,7 @@ button:active{transform:scale(.97)}
   }
   function watchCard(name,r){
     var st=stageOf(r);
-    var when=r.checkedAt?("آخر فحص: "+r.checkedAt):"آخر فحص: —";
+    var when=r.checkedAt?("آخر فحص: "+fmtClock(r.checkedAt)):"آخر فحص: —";
     return '<div class="wcard" data-w="'+esc(name)+'">'+
       '<div class="wh"><span class="wn ltr">'+esc(name)+'</span><span class="stage '+st.c+'">'+st.t+'</span></div>'+
       '<div class="wrow"><span class="k">تاريخ الانتهاء</span><span>'+(r.exp||"—")+'</span></div>'+
@@ -1277,7 +1294,7 @@ button:active{transform:scale(.97)}
       '<div class="wrow"><span class="k">تاريخ الانتهاء</span><span>'+(res.avail?"—":(res.exp||"—"))+'</span></div>'+
       '<div class="wrow"><span class="k">الريجسترار</span><span>'+(res.avail?"—":(res.registrar?esc(res.registrar):"—"))+'</span></div>'+
       '<div class="wrow"><span class="k">المصدر</span><span class="ltr" style="font-size:11px">'+RDAP+esc(host)+'</span></div>'+
-      '<div class="wrow"><span class="k">آخر فحص</span><span>'+new Date().toISOString().slice(0,10)+'</span></div></div>';
+      '<div class="wrow"><span class="k">آخر فحص</span><span>'+fmtClock(new Date().toISOString())+'</span></div></div>';
   }
   var TLDS=["com","net","org","co","io","ai","app","dev","xyz","online","site","store","info","me","shop"];
   function similarCompanies(b){
@@ -1422,7 +1439,7 @@ button:active{transform:scale(.97)}
       if(!f){ fun.hidden=true; fun.innerHTML="" }
       else{
         var dt=f.checked_at||f.checkedAt||f.date||f.ts||CLOSE.checkedAt||"";
-        var dtTxt=dt?fmtISO(dt):"—";
+        var dtTxt=dt?fmtClock(dt):"—";
         var n=(f.scanned!=null?f.scanned:(f.total!=null?f.total:(f.names!=null?f.names:null)));
         var m=(f.dotcom!=null?f.dotcom:(f.com!=null?f.com:(f.dotcom_count!=null?f.dotcom_count:null)));
         var k=(f.short_or_pattern!=null?f.short_or_pattern:(f.short_pattern!=null?f.short_pattern:(f.pattern!=null?f.pattern:(f.short!=null?f.short:null))));
@@ -1500,7 +1517,7 @@ button:active{transform:scale(.97)}
       var why = CLOSE.items.length
         ? "الفلاتر مخفية كل الأسماء — جرّب توسيعها"
         : (CLOSE.status==="no_qualified_candidates"
-            ? "آخر فحص: "+(CLOSE.checkedAt?String(CLOSE.checkedAt).slice(0,10):"—")+" — مفيش اسم عدّى معيار البيع في الفحص ده"
+            ? "آخر فحص: "+(CLOSE.checkedAt?fmtClock(CLOSE.checkedAt):"—")+" — مفيش اسم عدّى معيار البيع في الفحص ده"
             : "مفيش بيانات كلوز أوت في النسخة دي");
       host.innerHTML='<div class="wcard"><div class="wn">مفيش اسم مستوفي المعيار دلوقتي</div><div class="wrow"><span class="k">'+why+'</span></div></div>';
       return;
@@ -1532,7 +1549,7 @@ button:active{transform:scale(.97)}
               (b.why?'<div class="muted" style="font-size:11.5px">'+esc(b.why)+'</div>':'')+'</div>';
           }).join("")+'</div></div>':'')+
         (i.note?'<div class="wrow" style="display:block"><span class="k">ملاحظة السوق</span><div class="muted" style="margin-top:2px;font-size:11.5px">'+esc(i.note)+'</div></div>':'')+
-        '<div class="wrow"><span class="k">آخر فحص</span><span>'+(i.checked?esc(String(i.checked).slice(0,10)):"—")+'</span></div>'+
+        '<div class="wrow"><span class="k">آخر فحص</span><span>'+(i.checked?esc(fmtClock(i.checked)):"—")+'</span></div>'+
         '</div></div>';
     }).join("");
   }
@@ -1540,7 +1557,7 @@ button:active{transform:scale(.97)}
   /* ---------- domain strength: every figure carries its check date, or it shows "—" ---------- */
   var STR={map:{},at:"",gen:"",notes:[]};
   function strOf(name){ return STR.map[String(name||"").toLowerCase()]||null }
-  function fmtISO(s){ return s? fmtDate(String(s).slice(0,10)) : "" }
+  function fmtISO(s){ return s? fmtClock(String(s)) : "" }
   function strAt(){ return fmtISO(STR.at) }
   function strDate(d){ var s=strOf(d.d); if(!s) return ""; return fmtISO(s.checked_at)||strAt() }
   function loadStrength(){
