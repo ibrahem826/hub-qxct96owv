@@ -333,6 +333,14 @@ body.dashing main{padding-bottom:20px}
 .cobar select{cursor:pointer}
 .cocount{font-size:12.5px;font-weight:700;color:var(--ink);margin:0 0 10px}
 .cocount .muted{font-weight:600}
+.revbox{margin:16px 0 0;border:1px dashed var(--line2);border-radius:14px;padding:12px 14px;background:#fff}
+.revbox[hidden]{display:none}
+.revhead{font-size:12.5px;font-weight:700;color:var(--muted);display:flex;align-items:baseline;gap:6px;margin:0 0 6px}
+.revhead b{font-weight:800;color:var(--ink);font-size:12.5px}
+.revrow{padding:8px 0;border-top:1px solid var(--line)}
+.revrow:first-of-type{border-top:0;padding-top:2px}
+.revname{display:block;font-size:13.5px;font-weight:700;color:var(--ink);word-break:break-word;line-height:1.35}
+.revwhy{display:block;font-size:11.5px;color:var(--muted);line-height:1.65;margin-top:2px}
 #closeList .cl{padding:11px 14px}
 #closeList .cl.on{padding:14px 15px}
 .clhead{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;user-select:none}
@@ -632,6 +640,8 @@ button:active{transform:scale(.97)}
           <div class="cobar" id="coBar"></div>
           <div class="cocount" id="closeCount"></div>
           <div class="wgrid" id="closeList"></div>
+          <div class="revbox" id="coReview" hidden></div>
+          <div class="cocount" id="coFunnel" hidden style="margin-top:14px;font-weight:600;color:var(--muted)"></div>
         </div>
 
         <!-- pane: watch list -->
@@ -731,7 +741,7 @@ button:active{transform:scale(.97)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-30ai";
+  var APP_BUILD="2026-12-30aj";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -961,7 +971,7 @@ button:active{transform:scale(.97)}
     var pane=el("bp-"+seg);
     if(pane && anim!==false && !buyRM()){
       /* approved motion: 26px rise, 460ms, 65ms stagger */
-      var cards=[].slice.call(pane.querySelectorAll(".wcard"));
+      var cards=[].slice.call(pane.querySelectorAll(".wcard, .revbox"));
       cards.forEach(function(c){ c.classList.remove("m-in"); c.classList.add("m-prep"); c.style.transitionDelay="" });
       void pane.offsetWidth;
       cards.forEach(function(c,i){ c.style.transitionDelay=(Math.min(i,8)*65)+"ms"; c.classList.add("m-in") });
@@ -1317,7 +1327,7 @@ button:active{transform:scale(.97)}
     });
   }
   /* ---------- closeouts: read from /closeouts.json, never invent a number ---------- */
-  var CLOSE={items:[],updated:"",f:{price:"",len:"",words:"",ext:"",clean:false,sort:"price"}};
+  var CLOSE={items:[],updated:"",review:[],funnel:null,f:{price:"",len:"",words:"",ext:"",clean:false,sort:"price"}};
   function coName(x){ return String(x.name||x.domain||x.d||"").trim().toLowerCase() }
   function coClean(n){ return n.replace(/\.[a-z]{2,}$/,"") }
   function coLen(n){ return coClean(n).length }
@@ -1343,6 +1353,14 @@ button:active{transform:scale(.97)}
       CLOSE.updated=j.updated||j.updatedAt||j.checkedAt||"";
       CLOSE.status=j.status||"";
       CLOSE.checkedAt=j.checked_at||j.checkedAt||"";
+      CLOSE.review=(Array.isArray(j.review)?j.review:[]).map(function(x){
+        if(!x) return null;
+        if(typeof x==="string"){ var t=String(x).trim(); return t?{n:t,why:""}:null }
+        var nm=String(x.name||x.domain||x.d||"").trim();
+        if(!nm) return null;
+        return {n:nm, why:String(x.why||x.reason||x.note||x.why_not||x.why_short||"").trim()};
+      }).filter(Boolean).slice(0,10);
+      CLOSE.funnel=j.funnel||null;
       CLOSE.items=(arr||[]).map(function(x){
         var n=coName(x); if(!n) return null;
         var disp=String(x.name||x.domain||x.d||"").trim();
@@ -1369,6 +1387,38 @@ button:active{transform:scale(.97)}
       }).filter(Boolean);
       renderCloseouts();
     })();
+  }
+  function renderReview(){
+    var box=el("coReview"), fun=el("coFunnel");
+    var list=(CLOSE.review||[]);
+    if(box){
+      if(!list.length){ box.hidden=true; box.innerHTML="" }
+      else{
+        box.hidden=false;
+        box.innerHTML='<div class="revhead"><b>تحت المراجعة</b><span>· '+list.length+'</span></div>'+
+          list.map(function(x){
+            return '<div class="revrow"><span class="revname ltr">'+esc(x.n)+'</span>'+
+              (x.why?'<span class="revwhy">'+esc(x.why)+'</span>':'')+'</div>';
+          }).join("");
+      }
+    }
+    if(fun){
+      var f=CLOSE.funnel;
+      if(!f){ fun.hidden=true; fun.innerHTML="" }
+      else{
+        var dt=f.checked_at||f.checkedAt||f.date||f.ts||CLOSE.checkedAt||"";
+        var dtTxt=dt?fmtISO(dt):"—";
+        var n=(f.scanned!=null?f.scanned:(f.total!=null?f.total:(f.names!=null?f.names:null)));
+        var m=(f.dotcom!=null?f.dotcom:(f.com!=null?f.com:(f.dotcom_count!=null?f.dotcom_count:null)));
+        var k=(f.short_or_pattern!=null?f.short_or_pattern:(f.short_pattern!=null?f.short_pattern:(f.pattern!=null?f.pattern:(f.short!=null?f.short:null))));
+        var parts=[];
+        if(n!=null) parts.push("اتفحص "+num(n)+" اسم");
+        if(m!=null) parts.push('<bdi dir="ltr">'+num(m)+' .com</bdi>');
+        if(k!=null) parts.push(num(k)+" قصير/نمط");
+        fun.hidden=false;
+        fun.innerHTML='آخر فحص: '+dtTxt+(parts.length?' — '+parts.join("، "):'');
+      }
+    }
   }
   function closeBar(){
     var bar=el("coBar"); if(!bar) return;
@@ -1430,6 +1480,7 @@ button:active{transform:scale(.97)}
     CLOSE.eligible=eligible;
     try{ buyBadges() }catch(e){}
     if(cnt) cnt.innerHTML='عدد الدومينات: '+eligible+(items.length!==eligible?' <span class="muted">· ظاهر دلوقتي: '+items.length+'</span>':'');
+    try{ renderReview() }catch(e){}
     if(!items.length){
       var why = CLOSE.items.length
         ? "الفلاتر مخفية كل الأسماء — جرّب توسيعها"
