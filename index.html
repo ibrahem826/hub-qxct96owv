@@ -604,6 +604,13 @@ html[data-theme="dark"] .linkbtn{color:var(--gold2)}
 .cdayh{border-top:0;font-size:11px;color:var(--muted);font-weight:700}
 .cday span:not(:first-child),.cdayh span:not(:first-child){text-align:center;font-variant-numeric:tabular-nums}
 
+/* dashboard tabs */
+.dseg{display:flex;gap:6px;margin:10px 0 12px;flex-wrap:wrap}
+.dseg .bseg{flex:1 1 46%;height:36px;border:1px solid var(--line2);background:var(--card);border-radius:11px;
+  font:inherit;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.dseg .bseg.on{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
+html[data-theme="dark"] .dseg .bseg.on{background:var(--gold);color:#0d131b;border-color:var(--gold)}
+.dashbuy{padding:2px 0 18px}
 /* ---------- live refresh strip ---------- */
 .autobar{display:flex;align-items:center;justify-content:flex-start;gap:8px;padding:6px 2px 0;font-size:10.5px;color:var(--muted)}
 .autobar .dot{width:6px;height:6px;border-radius:50%;background:var(--ok);opacity:.55;flex:0 0 auto}
@@ -1095,6 +1102,11 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
           <span class="spacer"></span>
           <span class="count" id="dmeta"></span>
         </div>
+        <div class="dseg" id="dSeg" role="tablist" aria-label="أقسام الداش بورد">
+          <button class="bseg on" type="button" role="tab" aria-selected="true" data-ds="co">الشركات</button>
+          <button class="bseg" type="button" role="tab" aria-selected="false" data-ds="buy">المشتريين المحتملين <b id="dBuyN"></b></button>
+        </div>
+        <div id="dBuyWrap" class="dashbuy" hidden></div>
         <iframe id="frame" title="لوحة تحليل الدومين" referrerpolicy="no-referrer"></iframe>
       </section>
       <div class="buildline">إصدار الواجهة: <span class="ltr" id="buildline">—</span></div>
@@ -1107,7 +1119,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-30bv";
+  var APP_BUILD="2026-12-30bw";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -1589,6 +1601,9 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
     ["t1","t2","t3"].forEach(function(t){ (v[t]||[]).forEach(function(r){ if(!hit && normCo(r.company)===want) hit=r }) });
     return hit;
   }
+  window.__installBrief=function(w){
+    try{ var dom=String(CUR_DASH||PGN||""); w.__briefFor=function(name){ return window.__hubBrief(dom,name) }; return true }catch(e){ return false }
+  };
   window.__hubBrief=function(dom,company){
     var row=buyersRowFor(dom,company)||{company:company,why:"",outreach:{}};
     var txt=bBrief(dom,row);
@@ -2364,11 +2379,34 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
   }
 
   /* ---------- dash: let the page scroll, not a frame ---------- */
+  function dBuyCount(){
+    try{
+      var b=(payload&&payload.buyers)||window.__buyersFixture||null;
+      if(!b||!b.domains) return null;
+      var v=b.domains[String(CUR_DASH||"").toLowerCase()];
+      if(!v) return 0;
+      return ((v.t1||[]).length+(v.t2||[]).length+(v.t3||[]).length);
+    }catch(e){ return null }
+  }
+  function dShow(seg){
+    var f=el("frame"), wrap=el("dBuyWrap");
+    if(!f||!wrap) return;
+    var isBuy=seg==="buy";
+    f.hidden=isBuy; wrap.hidden=!isBuy;
+    [].slice.call(document.querySelectorAll("#dSeg .bseg")).forEach(function(b){
+      var on=b.getAttribute("data-ds")===seg;
+      b.classList.toggle("on",on); b.setAttribute("aria-selected",on?"true":"false");
+    });
+    if(isBuy){
+      wrap.innerHTML=buyersCard({d:CUR_DASH})||'<div class="cempty">مفيش بيانات مشتريين للدومين ده.</div>';
+      try{ MOTION.stagger(wrap.querySelectorAll(".bgrp")) }catch(e){}
+    }
+  }
   function hookBrief(){
     try{
       var w=el("frame")&&el("frame").contentWindow;
       if(!w) return;
-      var dom=String((PGN||"")||"");
+      var dom=String(CUR_DASH||PGN||"");
       w.__briefFor=function(name){ return window.__hubBrief(dom,name) };
     }catch(e){}
   }
@@ -2448,6 +2486,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
     setTimeout(function(){ window.scrollTo(0,0); try{ document.body.scrollTop=0 }catch(e){} },60);
     var idx=chunkFor(d.d);
     el("frame").onload=function(){ hookBrief(); fitDash() };
+    try{ var _n=dBuyCount(); var _b=el("dBuyN"); if(_b) _b.textContent=(_n==null?"":"· "+_n); dShow("co") }catch(e){}
     if(idx==null){ el("frame").srcdoc=(payload.dash&&payload.dash[d.d])||""; hookBrief(); fitDash(); return }
     el("frame").srcdoc='<div style="font:14px system-ui;padding:28px;color:var(--muted)">جارٍ تحميل الداش بورد…</div>';
     loadChunk(idx).then(function(map){ el("frame").srcdoc=map[d.d]||""; setTimeout(function(){ hookBrief(); fitDash() },60); setTimeout(function(){ hookBrief(); fitDash() },400) }).catch(function(){
@@ -2733,6 +2772,10 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
   }
   function cWire(){
     if(CWIRED) return; CWIRED=true;
+    var dseg=el("dSeg");
+    if(dseg) dseg.addEventListener("click",function(e){
+      var b=e.target.closest(".bseg"); if(!b) return; dShow(b.getAttribute("data-ds"));
+    });
     var bar=el("campSeg");
     if(bar) bar.addEventListener("click",function(e){
       var b=e.target.closest(".bseg"); if(!b) return; campShow(b.getAttribute("data-cs"),true);
@@ -3114,7 +3157,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
     '</div>';
   }
   function bRerender(){
-    var card=el("buyersCard");
+    var card=el("buyersCard")||document.querySelector("#dBuyWrap .pcard");
     if(!card||!BDOM) return;
     card.outerHTML=buyersCard(BDOM);
     var c2=el("buyersCard");
@@ -3138,6 +3181,13 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
   function buyersNoteLine(d){
     var b=buyersOf(d); if(!b||!b.note) return "";
     return '<div class="bnote-dom">'+esc(b.note)+'</div>';
+  }
+  function dashWire(){
+    if(window.__dashWired) return; window.__dashWired=1;
+    var dseg=el("dSeg");
+    if(dseg) dseg.addEventListener("click",function(e){
+      var b=e.target.closest(".bseg"); if(!b) return; dShow(b.getAttribute("data-ds"));
+    });
   }
   function buyersWire(){
     if(window.__buyersWired) return; window.__buyersWired=1;
@@ -3447,7 +3497,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
       }).catch(function(){ clearSession(); showGate() });
     }
   } else { showGate() }
-  try{ buyersWire() }catch(e){}
+  try{ buyersWire(); dashWire() }catch(e){}
 })();
 </script>
 </body></html>
