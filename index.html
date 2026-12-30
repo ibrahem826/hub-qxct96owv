@@ -1107,7 +1107,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-30bt";
+  var APP_BUILD="2026-12-30bu";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -1579,11 +1579,30 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
     try{ var d=el("frame").contentDocument; if(d&&d.defaultView) d.defaultView.dispatchEvent(new CustomEvent("hubstatus")) }catch(e){}
     document.dispatchEvent(new CustomEvent("hubstatus")); }
   window.__hubStatus={get:stOf,put:stPut,all:stAll,labels:STATUS_LABELS};
+  function normCo(s){ return String(s||"").toLowerCase().replace(/\([^)]*\)/g," ").replace(/[-–—_/]+/g," ").replace(/[^\w\s\u0600-\u06FF]/g," ").replace(/\s+/g," ").trim() }
+  function buyersRowFor(dom,company){
+    var b=(payload&&payload.buyers)||window.__buyersFixture||null;
+    if(!b||!b.domains) return null;
+    var v=b.domains[String(dom||"").toLowerCase()];
+    if(!v) return null;
+    var want=normCo(company), hit=null;
+    ["t1","t2","t3"].forEach(function(t){ (v[t]||[]).forEach(function(r){ if(!hit && normCo(r.company)===want) hit=r }) });
+    return hit;
+  }
+  window.__hubBrief=function(dom,company){
+    var row=buyersRowFor(dom,company)||{company:company,why:"",outreach:{}};
+    var txt=bBrief(dom,row);
+    try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt); return true } }catch(e){}
+    try{ var t=document.createElement("textarea"); t.value=txt; t.style.position="fixed"; t.style.opacity="0";
+      document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); return true }catch(e){}
+    return false;
+  };
   function stChip(dom,name,after){
-    var s=stOf(dom,name), b=document.createElement("button");
-    b.type="button"; b.className="stchip s"+s; b.textContent=STATUS_LABELS[s];
-    b.title="حالة الإرسال (تسجيل يدوي منك) — اضغط للتغيير";
-    b.onclick=function(ev){ ev.stopPropagation(); stPut(dom,name,(stOf(dom,name)+1)%STATUS_LABELS.length); if(after) after() };
+    var done=stOf(dom,name)!==0, b=document.createElement("button");
+    b.type="button"; b.className="stchip "+(done?"done":"todo");
+    b.textContent=done?"اتكلمت ✓":"لسه متكلمتش";
+    b.title="حالة التواصل (تسجيل يدوي منك) — اضغط للتغيير";
+    b.onclick=function(ev){ ev.stopPropagation(); stPut(dom,name, stOf(dom,name)===0?1:0); if(after) after() };
     return b;
   }
   function stCounts(){ var out=[0,0,0,0,0,0,0], all=allCompanies();
@@ -1591,7 +1610,9 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
   function stBar(hostId,after){
     var host=el(hostId); if(!host) return;
     var k=stCounts(), html="";
-    for(var i=0;i<STATUS_LABELS.length;i++) html+='<button type="button" class="stchip s'+i+(stF===i?' on':'')+'" data-stf="'+i+'">'+STATUS_LABELS[i]+' <span class="stn">'+k.c[i]+'</span></button>';
+    html+='<button type="button" class="stchip todo'+(stF===0?' on':'')+'" data-stf="0">لسه متكلمتش <span class="stn">'+k.c[0]+'</span></button>';
+    var doneN=0; for(var q=1;q<k.c.length;q++) doneN+=k.c[q];
+    html+='<button type="button" class="stchip done'+(stF===1?' on':'')+'" data-stf="1">اتكلمت <span class="stn">'+doneN+'</span></button>';
     html+='<button type="button" class="stchip'+(stF===-1?' on':'')+'" data-stf="-1">الكل <span class="stn">'+k.total+'</span></button>';
     host.innerHTML=html;
     Array.prototype.forEach.call(host.querySelectorAll("[data-stf]"),function(b){
