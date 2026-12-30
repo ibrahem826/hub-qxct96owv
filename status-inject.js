@@ -10,7 +10,7 @@
   var P = window.parent && window.parent.__hubStatus;
   if (!P || !DOM) return;
 
-  var LABELS = ['لم يُرسل', 'أُرسل', 'متابعة 1', 'متابعة 2', 'متابعة 3', 'رد', 'رفض'];
+  var LABELS = ['لم يُرسل', 'اتبعت', 'متابعة 1', 'متابعة 2', 'متابعة 3', 'رد', 'رفض'];
   var filter = -1; /* -1 = every state */
 
   var CSS = ''
