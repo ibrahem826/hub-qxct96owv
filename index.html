@@ -1088,7 +1088,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-30bl";
+  var APP_BUILD="2026-12-30bm";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -1414,6 +1414,16 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
     go("domains");
   }
 
+  function buyersTotal(){
+    var b=(payload&&payload.buyers)||window.__buyersFixture||null;
+    if(!b||!b.domains) return null;
+    var n=0;
+    Object.keys(b.domains).forEach(function(k){
+      var v=b.domains[k]||{};
+      ["t1","t2","t3"].forEach(function(t){ n+=(v[t]||[]).length });
+    });
+    return n;
+  }
   function totals(){
     var total=payload.domains.length, ready=0, comp=0, ask=0, floor=0, n=0, ok=0, un=0;
     payload.domains.forEach(function(d){ if(d.s==="ready") ready++; comp+=(+d.n||0) });
@@ -1422,7 +1432,8 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
       if(c.a){ ask+=+c.a; n++ } if(c.f){ floor+=+c.f }
       if(c.et==="✅") ok++; else un++;
     }) });
-    return {total:total,ready:ready,wip:total-ready,comp:comp,ask:n?Math.round(ask/n):0,floor:n?Math.round(floor/n):0,ok:ok,un:un,n:n};
+    var bt=buyersTotal();
+    return {total:total,ready:ready,wip:total-ready,comp:comp,buyers:(bt==null?null:bt),ask:n?Math.round(ask/n):0,floor:n?Math.round(floor/n):0,ok:ok,un:un,n:n};
   }
 
   function statHTML(k,v,small,icon){
@@ -1436,7 +1447,8 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
       statHTML("الدومينات",t.total,"","")+
       statHTML("داش بورد جاهزة",t.ready,"","")+
       statHTML("قيد الإنشاء",t.wip,"","")+
-      statHTML("شركات موثّقة",t.comp,"","");
+      statHTML("شركات في الداش بوردات",t.comp,"","")+
+      statHTML("شركات في بحث المشتريين",(t.buyers==null?"—":t.buyers),"","");
     var ready=payload.domains.filter(function(d){return d.s==="ready"}).slice(0,6);
     el("homeList").innerHTML=ready.map(function(d){
       return '<div class="lrow"><div class="l">'+ICON.globe+'<span class="ltr">'+esc(d.d)+'</span></div>'+
@@ -1451,8 +1463,10 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
       statHTML("إجمالي الدومينات",t.total)+
       statHTML("داش بورد جاهزة",t.ready)+
       statHTML("قيد الإنشاء",t.wip)+
-      statHTML("شركات موثّقة",t.comp);
-    el("domSub").textContent=t.ready+" داش بورد جاهزة · "+t.wip+" قيد الإنشاء · "+t.comp+" شركة موثّقة";
+      statHTML("شركات في الداش بوردات",t.comp)+
+      statHTML("شركات في بحث المشتريين",(t.buyers==null?"—":t.buyers));
+    el("domSub").textContent=t.ready+" داش بورد جاهزة · "+t.wip+" قيد الإنشاء · "+t.comp+" شركة في الداش بوردات"+
+      (t.buyers==null?"":" · "+t.buyers+" شركة في بحث المشتريين");
     el("cAll").textContent=t.total; el("cReady").textContent=t.ready; el("cWip").textContent=t.wip;
   }
 
@@ -2210,7 +2224,8 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
       stBar("coStatus",function(){ renderCompanies() });
     })();
     el("coCount").textContent=rows.length+" شركة من "+allCompanies().length;
-    el("coSub").textContent="كل الشركات من كل الدومينات في مكان واحد — "+allCompanies().length+" شركة.";
+    el("coSub").textContent="كل الشركات من كل الداش بوردات في مكان واحد — "+allCompanies().length+" شركة"+
+      (buyersTotal()==null?".":" · وبحث المشتريين فيه "+buyersTotal()+" شركة (التفاصيل في صفحة كل دومين).");
   }
   function exportCSV(){
     var rows=allCompanies();
@@ -2957,7 +2972,10 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
         var st=new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"));
         return new Response(st).text().then(function(t){ return JSON.parse(t) });
       }).then(function(j){
-        if(j&&j.buyers){ payload.buyers=j.buyers; try{ if(view==="page"&&PGN) renderPage(PGN) }catch(e){} }
+        if(j&&j.buyers){ payload.buyers=j.buyers;
+          try{ if(view==="page"&&PGN) renderPage(PGN) }catch(e){}
+          try{ renderStats(); renderHome(); renderReports(); if(view==="companies") renderCompanies(); }catch(e){}
+        }
       }).catch(function(){});
     };
     sc.onerror=function(){};
