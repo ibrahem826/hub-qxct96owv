@@ -1001,7 +1001,7 @@ html[data-theme="dark"] .linkbtn{color:var(--gold2)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-30ax";
+  var APP_BUILD="2026-12-30ay";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -1682,7 +1682,9 @@ html[data-theme="dark"] .linkbtn{color:var(--gold2)}
         if(typeof x==="string"){ var t=String(x).trim(); return t?{n:t,why:""}:null }
         var nm=String(x.name||x.domain||x.d||"").trim();
         if(!nm) return null;
-        return {n:nm, why:String(x.why||x.reason||x.note||x.why_not||x.why_short||"").trim()};
+        var endsAt=String(x.ends_at||x.endsAt||"");
+        if(endsAt){ var et=new Date(endsAt).getTime(); if(et && et<Date.now()) return null }
+        return {n:nm, why:String(x.why||x.reason||x.missing||x.note||x.why_not||x.why_short||"").trim()};
       }).filter(Boolean).slice(0,10);
       CLOSE.funnel=j.funnel||null;
       CLOSE.items=(arr||[]).map(function(x){
@@ -1733,7 +1735,7 @@ html[data-theme="dark"] .linkbtn{color:var(--gold2)}
         var dt=f.checked_at||f.checkedAt||f.date||f.ts||CLOSE.checkedAt||"";
         var dtTxt=dt?fmtClock(dt):"—";
         var n=(f.scanned!=null?f.scanned:(f.total!=null?f.total:(f.names!=null?f.names:null)));
-        var m=(f.dotcom!=null?f.dotcom:(f.com!=null?f.com:(f.dotcom_count!=null?f.dotcom_count:null)));
+        var m=(f.dotcom!=null?f.dotcom:(f.com!=null?f.com:(f.dotcom_count!=null?f.dotcom_count:(f.raw_com!=null?f.raw_com:(f.filtered_com!=null?f.filtered_com:null)))));
         var k=(f.short_or_pattern!=null?f.short_or_pattern:(f.short_pattern!=null?f.short_pattern:(f.pattern!=null?f.pattern:(f.short!=null?f.short:null))));
         var parts=[];
         if(n!=null) parts.push("اتفحص "+num(n)+" اسم");
