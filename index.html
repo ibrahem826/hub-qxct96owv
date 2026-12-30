@@ -631,6 +631,15 @@ html[data-theme="dark"] .linkbtn{color:var(--gold2)}
 .brs{font-size:11px;color:var(--muted);margin-top:5px;overflow-wrap:anywhere}
 .bgrp.q .brn{font-weight:700;color:var(--ink2)}
 .bgrp.q .brw{font-size:11.5px;color:var(--muted2)}
+
+.bnote-dom{font-size:11.5px;color:var(--wip2);background:var(--wip-bg2);border:1px solid var(--wip-line);
+  border-radius:10px;padding:8px 11px;margin-top:9px;line-height:1.8;overflow-wrap:anywhere}
+.bct{font-size:10px;font-weight:700;color:var(--muted);border:1px solid var(--line2);border-radius:6px;
+  padding:1px 5px;background:var(--card)}
+.bwarn{font-size:11px;color:var(--danger);background:var(--danger-bg);border:1px solid var(--danger-line);
+  border-radius:9px;padding:6px 9px;margin-top:6px;line-height:1.7;overflow-wrap:anywhere}
+.bszn{font-size:10.5px;color:var(--muted);margin-top:3px;line-height:1.65;overflow-wrap:anywhere}
+.brl a.bev{color:var(--muted2);font-weight:600;font-size:10.5px;padding:2px 7px}
 </style>
 <script>try{var _t=localStorage.getItem("hub_theme_v1")||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light");document.documentElement.setAttribute("data-theme",_t==="dark"?"dark":"light")}catch(e){}</script>
 <link rel="stylesheet" href="/fonts/cairo.css?v=1">
@@ -1038,7 +1047,7 @@ html[data-theme="dark"] .linkbtn{color:var(--gold2)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-30ba";
+  var APP_BUILD="2026-12-30bb";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -2078,6 +2087,7 @@ html[data-theme="dark"] .linkbtn{color:var(--gold2)}
       buyersCard(d)+
       '<div class="pcard">'+rows+'</div>'+
       '<div class="pcard"><div class="sub" style="color:var(--muted);font-size:11.5px;line-height:1.8">كل رقم في الصفحة دي جاي من فحص مسجّل بتاريخه. الأرقام اللي مش متفحوصة بتظهر «—» ومش بنخترعها.</div></div>';
+    try{ var _nt=buyersNoteLine(d); if(_nt){ var _pn=el("pgBody").querySelector(".pcard .pname"); if(_pn) _pn.insertAdjacentHTML("afterend",_nt) } }catch(e){}
     try{ revealCards(el("pgBody")) }catch(e){}
   }
 
@@ -2649,7 +2659,7 @@ html[data-theme="dark"] .linkbtn{color:var(--gold2)}
     if(!o) return null;
     var g={t1:(o.t1||[]).filter(Boolean), t2:(o.t2||[]).filter(Boolean), t3:(o.t3||[]).filter(Boolean)};
     if(!(g.t1.length+g.t2.length+g.t3.length)) return null;
-    return {at:src.updated_at||src.generated_at||"", g:g};
+    return {at:src.updated_at||src.generated_at||"", g:g, note:String(o.notes||o.note||"").trim()};
   }
   function bUrl(u){ u=String(u||"").trim(); return /^https?:\/\//i.test(u)?u:"" }
   function bRow(x,quiet){
@@ -2658,21 +2668,32 @@ html[data-theme="dark"] .linkbtn{color:var(--gold2)}
     var tld=String(x.tld||"").trim(); if(tld && tld.charAt(0)!==".") tld="."+tld;
     var site=bUrl(x.url), li=bUrl(x.dm_linkedin);
     var contact=String(x.contact||"").trim();
+    var ctype=String(x.contact_type||"").trim();
     var dm=String(x.decision_maker||"").trim(), role=String(x.dm_role||"").trim();
-    var why=String(x.why||"").trim(), sig=String(x.signal||"").trim(), size=String(x.size||"").trim();
+    var why=String(x.why||"").trim(), sig=String(x.signal||"").trim();
+    var size=String(x.size||"").trim(), sizeNote=String(x.size_note||"").trim();
+    var warn=String(x.note||"").trim();
+    var ev=(Array.isArray(x.evidence)?x.evidence:[]).map(bUrl).filter(function(u){ return u && u!==site && u!==li });
+    var seen={}, evL="";
+    ev.forEach(function(u){ if(seen[u]) return; seen[u]=1;
+      var host=""; try{ host=new URL(u).hostname.replace(/^www\./,"") }catch(e){ host=u }
+      evL+='<a class="bev" href="'+esc(u)+'" target="_blank" rel="noopener">إثبات · '+esc(host)+'</a>' });
     var links="";
     if(site) links+='<a href="'+esc(site)+'" target="_blank" rel="noopener">الموقع</a>';
     if(li) links+='<a href="'+esc(li)+'" target="_blank" rel="noopener">LinkedIn</a>';
     if(contact) links+='<span class="brc">'+esc(contact)+'</span>';
+    if(contact && ctype) links+='<span class="bct">'+esc(ctype)+'</span>';
     return '<div class="brow">'+
       '<div class="brh"><span class="brn">'+name+'</span>'+
         (tld?'<span class="btld">'+esc(tld)+'</span>':'')+
         (size?'<span class="brsz">'+esc(size)+'</span>':'')+
       '</div>'+
+      (sizeNote?'<div class="bszn">'+esc(sizeNote)+'</div>':'')+
       (why?'<div class="brw">'+esc(why)+'</div>':'')+
       (dm?'<div class="brd">صانع القرار: <b>'+esc(dm)+'</b>'+(role?' <span>— '+esc(role)+'</span>':'')+'</div>':'')+
-      (links?'<div class="brl">'+links+'</div>':'')+
+      (links||evL?'<div class="brl">'+links+evL+'</div>':'')+
       (sig?'<div class="brs">إشارة: '+esc(sig)+'</div>':'')+
+      (warn?'<div class="bwarn">'+esc(warn)+'</div>':'')+
     '</div>';
   }
   function bGroup(g,key,label,count,quiet,openIt){
@@ -2701,6 +2722,10 @@ html[data-theme="dark"] .linkbtn{color:var(--gold2)}
       bGroup(g,"t2","الاسم جوه اسم أطول",n2,false,openKey==="t2")+
       bGroup(g,"t3","نفس المجال — مش مشتري",n3,true,openKey==="t3")+
     '</div>';
+  }
+  function buyersNoteLine(d){
+    var b=buyersOf(d); if(!b||!b.note) return "";
+    return '<div class="bnote-dom">'+esc(b.note)+'</div>';
   }
   function buyersWire(){
     if(window.__buyersWired) return; window.__buyersWired=1;
