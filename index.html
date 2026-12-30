@@ -156,6 +156,7 @@ html[data-theme="dark"] .theme-btn{color:var(--gold)}
 .extrow{height:79px;overflow:hidden;align-content:flex-start}
 .extchip.extmore{background:var(--soft);border-style:dashed;justify-content:center;align-items:center;max-width:none}
 .extchip.extmore b{font-size:11px;font-weight:800;color:var(--muted2)}
+@media(min-width:1360px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .act button{width:100%;height:42px;border:0;border-radius:11px;background:var(--btn-bg);color:var(--btn-fg);font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
 .act button:hover{background:var(--ink2)}
 .act .disabled{width:100%;height:42px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:11px;
@@ -1085,7 +1086,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-30bh";
+  var APP_BUILD="2026-12-30bi";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
