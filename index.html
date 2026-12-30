@@ -130,7 +130,7 @@ html[data-theme="dark"] .theme-btn{color:var(--gold)}
 .count{font-size:12px;color:var(--muted)}
 
 /* domain cards */
-.grid{display:grid;gap:12px;grid-template-columns:1fr}
+.grid{display:grid;gap:12px;grid-template-columns:1fr;align-items:stretch}
 .grid>*{min-width:0;max-width:100%}
 .meta>*{min-width:0}
 .act,.act button{max-width:100%}
@@ -149,7 +149,13 @@ html[data-theme="dark"] .theme-btn{color:var(--gold)}
 .meta .k{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px}
 .meta .v{font-size:13px;font-weight:600;margin-top:1px;font-variant-numeric:tabular-nums}
 .meta .v.dim{color:var(--muted2);font-weight:500}
-.dcard .act{margin-top:2px}
+.dcard .act{margin-top:auto}
+/* symmetric cards: fixed chip area (2 lines) + aligned rows */
+.dcard{height:100%}
+.meta2 .m2{min-height:34px}
+.extrow{height:79px;overflow:hidden;align-content:flex-start}
+.extchip.extmore{background:var(--soft);border-style:dashed;justify-content:center;align-items:center;max-width:none}
+.extchip.extmore b{font-size:11px;font-weight:800;color:var(--muted2)}
 .act button{width:100%;height:42px;border:0;border-radius:11px;background:var(--btn-bg);color:var(--btn-fg);font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
 .act button:hover{background:var(--ink2)}
 .act .disabled{width:100%;height:42px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:11px;
@@ -1079,7 +1085,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-30bg";
+  var APP_BUILD="2026-12-30bh";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -1334,7 +1340,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
     }
     requestAnimationFrame(buyInd); setTimeout(buyInd,420);
   }
-  try{ window.addEventListener("resize",function(){ if(view==="buy") buyInd() }) }catch(e){}
+  try{ window.addEventListener("resize",function(){ if(view==="buy") buyInd(); if(view==="domains"){ try{ fitChips() }catch(e){} } }) }catch(e){}
 
   /* ---------- light / dark ---------- */
   var TKEY="hub_theme_v1";
@@ -1447,6 +1453,31 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
     el("cAll").textContent=t.total; el("cReady").textContent=t.ready; el("cWip").textContent=t.wip;
   }
 
+  function fitChips(){
+    [].slice.call(document.querySelectorAll(".dcard .extrow")).forEach(function(wrap){
+      var chips=[].slice.call(wrap.children).filter(function(c){ return !c.classList.contains("extmore") });
+      var more=wrap.querySelector(".extmore");
+      chips.forEach(function(c){ c.hidden=false });
+      if(more){ more.hidden=true; more.parentNode.removeChild(more); more=null }
+      var h=wrap.clientHeight;
+      var over=chips.filter(function(c){ return c.offsetTop+c.offsetHeight>h+1 });
+      if(!over.length) return;
+      more=document.createElement("span");
+      more.className="extchip extmore";
+      wrap.appendChild(more);
+      more.hidden=false;
+      over.forEach(function(c){ c.hidden=true });
+      var guard=0;
+      var label=function(){ more.innerHTML="<b>+"+over.length+"</b>" };
+      label();
+      while(more.offsetTop+more.offsetHeight>h+1 && guard++<40){
+        var vis=[].slice.call(wrap.querySelectorAll(".extchip:not([hidden])")).filter(function(c){ return c!==more });
+        var last=vis[vis.length-1];
+        if(!last) break;
+        last.hidden=true; over.push(last); label();
+      }
+    });
+  }
   function render(){
     var q=(el("q").value||"").trim().toLowerCase();
     var sort=el("sortBy").value;
@@ -1475,7 +1506,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
         '</div>'+
         '<div class="meta2">'+
           '<div class="m2"><span class="k">قوة الاسم</span><span class="v">'+strengthText(d)+'</span><span class="at">آخر فحص: '+(strDate(d)||"—")+'</span></div>'+
-          extChips(d)+
+          '<div class="extrow">'+extChips(d)+'</div>'+
           '<div class="m2"><span class="k">الليستنج</span><span class="v">'+listingText(d)+'</span><span class="at">آخر فحص: '+(d.lstAt||"—")+'</span></div>'+
         '</div>'+
         '<div class="act">'+(ready
@@ -1485,6 +1516,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
       '</div>';
     }).join("")||'<div class="empty">لا يوجد دومين مطابق.</div>';
     el("count").textContent=arr.length+" من "+payload.domains.length+" دومين";
+    try{ fitChips() }catch(e){}
     try{ MOTION.refresh() }catch(e){}
   }
 
