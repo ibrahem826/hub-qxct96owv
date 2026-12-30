@@ -640,6 +640,38 @@ html[data-theme="dark"] .linkbtn{color:var(--gold2)}
   border-radius:9px;padding:6px 9px;margin-top:6px;line-height:1.7;overflow-wrap:anywhere}
 .bszn{font-size:10.5px;color:var(--muted);margin-top:3px;line-height:1.65;overflow-wrap:anywhere}
 .brl a.bev{color:var(--muted2);font-weight:600;font-size:10.5px;padding:2px 7px}
+
+/* buyers: score, priority, summary, filters, outreach text */
+.bsum{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px}
+.bsum span{font-size:11px;color:var(--muted);background:var(--soft2);border:1px solid var(--line);
+  border-radius:8px;padding:3px 8px}
+.bsum b{color:var(--ink);font-weight:800}
+.bsum .hot{background:var(--danger-bg);border-color:var(--danger-line);color:var(--danger)}
+.bsum .warm{background:var(--wip-bg2);border-color:var(--wip-line);color:var(--wip2)}
+.bfilt{margin:0 0 10px}
+.bpri{flex:0 0 auto;font-size:10px;font-weight:800;letter-spacing:.02em;padding:2px 7px;border-radius:7px;border:1px solid var(--line2);
+  background:var(--card);color:var(--muted2)}
+.bpri.hot{background:var(--danger-bg);border-color:var(--danger-line);color:var(--danger)}
+.bpri.warm{background:var(--wip-bg2);border-color:var(--wip-line);color:var(--wip2)}
+.bpri.cold{background:var(--info-bg);border-color:var(--info-line);color:var(--info)}
+.bsc{flex:0 0 auto;font-size:11px;font-weight:800;color:var(--ink);background:var(--soft);border:1px solid var(--line2);
+  border-radius:7px;padding:1px 7px;font-variant-numeric:tabular-nums}
+.bsc.pend{font-weight:700;font-size:10.5px;color:var(--muted);background:transparent;border-style:dashed}
+.brow .stchip{margin-top:6px}
+.bout{margin-top:7px}
+.bout-btn{font-size:11px;font-weight:700;color:var(--ink);background:var(--card);border:1px solid var(--line2);
+  border-radius:8px;padding:3px 9px;cursor:pointer;font-family:inherit}
+.bout-btn:hover{border-color:var(--gold)}
+.bout-body{margin-top:8px;border:1px solid var(--line);border-radius:11px;background:var(--soft2);padding:9px 10px}
+.oblk{padding:7px 0;border-top:1px dashed var(--line)}
+.oblk:first-child{border-top:0;padding-top:0}
+.ok2{font-size:10.5px;font-weight:700;color:var(--muted);margin-bottom:3px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.otx{font-size:12px;color:var(--ink2);line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+.bcopy{font-size:10px;font-weight:700;color:#8a6a1f;background:transparent;border:1px solid var(--line2);border-radius:6px;
+  padding:1px 6px;cursor:pointer;font-family:inherit}
+html[data-theme="dark"] .bcopy{color:var(--gold2)}
+.bempty{font-size:12px;color:var(--muted);text-align:center;padding:12px 0}
+.bmeta2{font-size:11px;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
 </style>
 <script>try{var _t=localStorage.getItem("hub_theme_v1")||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light");document.documentElement.setAttribute("data-theme",_t==="dark"?"dark":"light")}catch(e){}</script>
 <link rel="stylesheet" href="/fonts/cairo.css?v=1">
@@ -1047,7 +1079,7 @@ html[data-theme="dark"] .linkbtn{color:var(--gold2)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-30bb";
+  var APP_BUILD="2026-12-30bd";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -2649,7 +2681,9 @@ html[data-theme="dark"] .linkbtn{color:var(--gold2)}
   }
 
 
-  /* ---------- potential buyers (from the encrypted bundle, never a public file) ---------- */
+
+  /* ---------- potential buyers (encrypted bundle: score, priority, outreach copy) ---------- */
+  var BDOM=null, BUI={prio:"",country:"",score:"",status:""};
   function buyersOf(d){
     var src=null;
     try{ src=(payload&&payload.buyers)||window.__buyersFixture||null }catch(e){ src=window.__buyersFixture||null }
@@ -2662,9 +2696,52 @@ html[data-theme="dark"] .linkbtn{color:var(--gold2)}
     return {at:src.updated_at||src.generated_at||"", g:g, note:String(o.notes||o.note||"").trim()};
   }
   function bUrl(u){ u=String(u||"").trim(); return /^https?:\/\//i.test(u)?u:"" }
+  function bDash(v){ var t=String(v==null?"":v).trim(); return t?esc(t):"—" }
+  function bPrio(x){ var p=String(x&&x.priority||"").trim().toLowerCase(); return (p==="hot"||p==="warm"||p==="cold")?p:"" }
+  function bScore(x){ var v=x&&x.score; if(v==null||v==="") return null; var n=parseFloat(String(v).replace(/[^0-9.]/g,"")); return isNaN(n)?null:n }
+  function bStatusOf(dom,name){ try{ return stOf(dom,name) }catch(e){ return 0 } }
+  function bAllRows(dom,data){
+    var out=[];
+    ["t1","t2","t3"].forEach(function(k){ (data.g[k]||[]).forEach(function(x){ out.push({g:k,x:x}) }) });
+    return out;
+  }
+  function bPass(dom,r){
+    var x=r.x;
+    if(BUI.prio && bPrio(x)!==BUI.prio) return false;
+    if(BUI.country && String(x.country||"").trim()!==BUI.country) return false;
+    if(BUI.score){
+      var sc=bScore(x);
+      if(BUI.score==="80" && !(sc!=null&&sc>=80)) return false;
+      if(BUI.score==="60" && !(sc!=null&&sc>=60&&sc<80)) return false;
+      if(BUI.score==="0"  && !(sc!=null&&sc<60)) return false;
+    }
+    if(BUI.status){
+      var st=bStatusOf(dom, String(x.company||x.name||""));
+      if(BUI.status==="talk" && st===0) return false;
+      if(BUI.status==="todo" && st!==0) return false;
+    }
+    return true;
+  }
+  function bOutreach(x){
+    var o=(x&&x.outreach)||{};
+    var blocks=[["الموضوع",o.subject],["الإيميل",o.email],["رسالة لينكد إن",o.linkedin],["رسالة الفورم",o.form]];
+    return '<div class="bout">'+
+      '<button class="bout-btn" type="button" aria-expanded="false">نص التواصل</button>'+
+      '<div class="bout-body" hidden>'+
+        blocks.map(function(b){
+          var v=String(b[1]==null?"":b[1]).trim();
+          return '<div class="oblk"><div class="ok2"><span>'+b[0]+'</span>'+
+            (v?'<button class="bcopy" type="button">انسخ</button>':'')+'</div>'+
+            '<div class="otx">'+(v?esc(v):"—")+'</div></div>';
+        }).join("")+
+        '<div class="bmeta2">نص جاهز للنسخ — مفيش إرسال من هنا.</div>'+
+      '</div>'+
+    '</div>';
+  }
   function bRow(x,quiet){
     if(!x||typeof x!=="object") return "";
-    var name=esc(String(x.company||x.name||"").trim()||"—");
+    var nameRaw=String(x.company||x.name||"").trim();
+    var name=esc(nameRaw||"—");
     var tld=String(x.tld||"").trim(); if(tld && tld.charAt(0)!==".") tld="."+tld;
     var site=bUrl(x.url), li=bUrl(x.dm_linkedin);
     var contact=String(x.contact||"").trim();
@@ -2673,6 +2750,9 @@ html[data-theme="dark"] .linkbtn{color:var(--gold2)}
     var why=String(x.why||"").trim(), sig=String(x.signal||"").trim();
     var size=String(x.size||"").trim(), sizeNote=String(x.size_note||"").trim();
     var warn=String(x.note||"").trim();
+    var pr=bPrio(x), sc=bScore(x);
+    var country=String(x.country||"").trim(), industry=String(x.industry||"").trim();
+    var employees=String(x.employees||"").trim(), funding=String(x.funding||"").trim();
     var ev=(Array.isArray(x.evidence)?x.evidence:[]).map(bUrl).filter(function(u){ return u && u!==site && u!==li });
     var seen={}, evL="";
     ev.forEach(function(u){ if(seen[u]) return; seen[u]=1;
@@ -2683,45 +2763,111 @@ html[data-theme="dark"] .linkbtn{color:var(--gold2)}
     if(li) links+='<a href="'+esc(li)+'" target="_blank" rel="noopener">LinkedIn</a>';
     if(contact) links+='<span class="brc">'+esc(contact)+'</span>';
     if(contact && ctype) links+='<span class="bct">'+esc(ctype)+'</span>';
-    return '<div class="brow">'+
+    var meta=[country,industry,employees,funding].filter(function(v){ return v }).map(esc).join(" · ");
+    return '<div class="brow" data-row="1">'+
       '<div class="brh"><span class="brn">'+name+'</span>'+
+        (sc!=null?'<span class="bsc">'+num(sc)+'</span>':'<span class="bsc pend">السكور لسه بيتحسب</span>')+
+        (pr?'<span class="bpri '+pr+'">'+pr.charAt(0).toUpperCase()+pr.slice(1)+'</span>':'')+
         (tld?'<span class="btld">'+esc(tld)+'</span>':'')+
         (size?'<span class="brsz">'+esc(size)+'</span>':'')+
       '</div>'+
       (sizeNote?'<div class="bszn">'+esc(sizeNote)+'</div>':'')+
       (why?'<div class="brw">'+esc(why)+'</div>':'')+
+      (meta?'<div class="bmeta2">'+meta+'</div>':'')+
       (dm?'<div class="brd">صانع القرار: <b>'+esc(dm)+'</b>'+(role?' <span>— '+esc(role)+'</span>':'')+'</div>':'')+
       (links||evL?'<div class="brl">'+links+evL+'</div>':'')+
       (sig?'<div class="brs">إشارة: '+esc(sig)+'</div>':'')+
       (warn?'<div class="bwarn">'+esc(warn)+'</div>':'')+
+      bOutreach(x)+
     '</div>';
   }
-  function bGroup(g,key,label,count,quiet,openIt){
-    if(!count) return "";
-    var rows=(g[key]||[]).map(function(x){ return bRow(x,quiet) }).join("");
+  function bGroup(dom,data,key,label,quiet,openIt){
+    var rows=(data.g[key]||[]).filter(function(x){ return bPass(dom,{g:key,x:x}) });
+    if(!rows.length) return "";
+    rows.sort(function(a,b){ var x=bScore(a), y=bScore(b); if(x==null&&y==null) return 0; if(x==null) return 1; if(y==null) return -1; return y-x });
     return '<div class="bgrp'+(quiet?' q':'')+(openIt?' open':'')+'" data-bg="'+key+'">'+
       '<button class="bgh" type="button" aria-expanded="'+(openIt?"true":"false")+'">'+
         '<span class="btag '+key+'">'+key.toUpperCase()+'</span>'+
         '<span class="bgname">'+label+'</span>'+
-        '<span class="bcount">'+count+'</span>'+
+        '<span class="bcount">'+rows.length+'</span>'+
         '<svg class="i bchev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>'+
       '</button>'+
-      '<div class="bgb">'+rows+'</div>'+
+      '<div class="bgb">'+rows.map(function(x){ return bRow(x,quiet) }).join("")+'</div>'+
+    '</div>';
+  }
+  function bFilterBar(dom,data){
+    var rows=bAllRows(dom,data), countries={}, n=0;
+    rows.forEach(function(r){ var c=String(r.x.country||"").trim(); if(c) countries[c]=1; n++ });
+    var cList=Object.keys(countries).sort();
+    return '<div class="cobar bfilt">'+
+      '<select data-bf="prio"><option value="">كل الأولويات</option>'+
+        ["hot","warm","cold"].map(function(p){
+          var lbl=p.charAt(0).toUpperCase()+p.slice(1);
+          return '<option value="'+p+'"'+(BUI.prio===p?" selected":"")+'>'+lbl+'</option>' }).join("")+
+      '</select>'+
+      '<select data-bf="country"><option value="">كل الدول</option>'+
+        cList.map(function(c){ return '<option value="'+esc(c)+'"'+(BUI.country===c?" selected":"")+'>'+esc(c)+'</option>' }).join("")+
+      '</select>'+
+      '<select data-bf="score"><option value="">كل السكورات</option>'+
+        '<option value="80"'+(BUI.score==="80"?" selected":"")+'>80 وأعلى</option>'+
+        '<option value="60"'+(BUI.score==="60"?" selected":"")+'>60–79</option>'+
+        '<option value="0"'+(BUI.score==="0"?" selected":"")+'>أقل من 60</option>'+
+      '</select>'+
+      '<select data-bf="status"><option value="">الكل</option>'+
+        '<option value="talk"'+(BUI.status==="talk"?" selected":"")+'>اتكلم</option>'+
+        '<option value="todo"'+(BUI.status==="todo"?" selected":"")+'>لسه</option>'+
+      '</select>'+
     '</div>';
   }
   function buyersCard(d){
     var b=buyersOf(d); if(!b) return "";
-    var g=b.g, n1=g.t1.length, n2=g.t2.length, n3=g.t3.length;
-    var openKey = n1?"t1":(n2?"t2":"t3");
+    BDOM={d:String(d&&d.d||"")};
+    var rows=bAllRows(BDOM.d,b), tot=rows.length, hot=0, warm=0, cold=0, cs={};
+    rows.forEach(function(r){
+      var p=bPrio(r.x); if(p==="hot") hot++; else if(p==="warm") warm++; else if(p==="cold") cold++;
+      var c=String(r.x.country||"").trim(); if(c) cs[c]=1;
+    });
     var at=b.at?fmtClock(b.at):"—";
-    return '<div class="pcard">'+
+    var anyShown=(b.g.t1||[]).concat(b.g.t2||[],b.g.t3||[]).filter(function(x){ return bPass(BDOM.d,{x:x}) }).length;
+    var openKey=(b.g.t1||[]).length?"t1":((b.g.t2||[]).length?"t2":"t3");
+    return '<div class="pcard" id="buyersCard">'+
       '<div class="bh"><div class="pname" style="font-size:15px">المشتريين المحتملين</div>'+
         '<div class="bat">آخر تحديث: '+esc(at)+'</div></div>'+
-      '<div class="bnote">أسماء شركات مرشحة للاسم ده — عرض بس، مفيش إرسال من هنا. كل صف وراه مصدره.</div>'+
-      bGroup(g,"t1","شبه مطابق للاسم",n1,false,openKey==="t1")+
-      bGroup(g,"t2","الاسم جوه اسم أطول",n2,false,openKey==="t2")+
-      bGroup(g,"t3","نفس المجال — مش مشتري",n3,true,openKey==="t3")+
+      '<div class="bnote">أسماء شركات مرشحة للاسم ده — عرض ونص جاهز للنسخ بس، مفيش إرسال من هنا.</div>'+
+      '<div class="bsum">'+
+        '<span><b>'+num(tot)+'</b> شركة</span>'+
+        '<span class="hot"><b>'+num(hot)+'</b> Hot</span>'+
+        '<span class="warm"><b>'+num(warm)+'</b> Warm</span>'+
+        '<span><b>'+num(Object.keys(cs).length)+'</b> دول</span>'+
+      '</div>'+
+      bFilterBar(BDOM.d,b)+
+      bGroup(BDOM.d,b,"t1","شبه مطابق للاسم",false,openKey==="t1")+
+      bGroup(BDOM.d,b,"t2","الاسم جوه اسم أطول",false,openKey==="t2")+
+      bGroup(BDOM.d,b,"t3","نفس المجال — مش مشتري",true,openKey==="t3")+
+      (anyShown?"":'<div class="bempty">مفيش شركة مطابقة للفلتر ده.</div>')+
     '</div>';
+  }
+  function bRerender(){
+    var card=el("buyersCard");
+    if(!card||!BDOM) return;
+    card.outerHTML=buyersCard(BDOM);
+    var c2=el("buyersCard");
+    if(c2){ var g=c2.querySelector(".bgrp"); if(g) g.classList.add("open") }
+  }
+  function bCopyBtn(btn){
+    var blk=btn.closest(".oblk"); if(!blk) return;
+    var tx=blk.querySelector(".otx"); if(!tx) return;
+    var txt=tx.textContent||"";
+    var old=btn.textContent;
+    var done=function(){ btn.textContent="اتنسخ ✓"; setTimeout(function(){ btn.textContent=old },1600) };
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done,function(){ bCopyFallback(txt,done) }); return }
+    }catch(e){}
+    bCopyFallback(txt,done);
+  }
+  function bCopyFallback(txt,done){
+    try{ var t=document.createElement("textarea"); t.value=txt; t.style.position="fixed"; t.style.opacity="0";
+      document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); done() }catch(e){}
   }
   function buyersNoteLine(d){
     var b=buyersOf(d); if(!b||!b.note) return "";
@@ -2730,14 +2876,22 @@ html[data-theme="dark"] .linkbtn{color:var(--gold2)}
   function buyersWire(){
     if(window.__buyersWired) return; window.__buyersWired=1;
     document.addEventListener("click",function(e){
-      var h=e.target.closest(".bgh"); if(!h) return;
-      var g=h.parentNode; var on=!g.classList.contains("open");
-      g.classList.toggle("open",on);
-      h.setAttribute("aria-expanded",on?"true":"false");
+      var h=e.target.closest(".bgh");
+      if(h){ var g=h.parentNode; var on=!g.classList.contains("open");
+        g.classList.toggle("open",on); h.setAttribute("aria-expanded",on?"true":"false"); return }
+      var ob=e.target.closest(".bout-btn");
+      if(ob){ var body=ob.parentNode.querySelector(".bout-body"); if(body){ var o=body.hidden; body.hidden=!o; ob.setAttribute("aria-expanded",o?"true":"false") } return }
+      var cp=e.target.closest(".bcopy");
+      if(cp){ bCopyBtn(cp); return }
+      var sc=e.target.closest(".brow .stchip");
+      if(sc){ setTimeout(function(){ try{ bRerender() }catch(err){} },10) }
+    });
+    document.addEventListener("change",function(e){
+      var s=e.target.closest("[data-bf]"); if(!s) return;
+      BUI[s.getAttribute("data-bf")]=s.value;
+      bRerender();
     });
   }
-
-
   /* buyers ride in their own encrypted file, decrypted with the same in-memory key */
   var BUYERS_LOADED=false;
   function loadBuyers(){
