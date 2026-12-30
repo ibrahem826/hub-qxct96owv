@@ -1104,7 +1104,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-30bo";
+  var APP_BUILD="2026-12-30bp";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -2918,6 +2918,8 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
     var fu=o.followups||o.follow_ups||null;
     if(Array.isArray(fu)&&fu.length){ fu.slice(0,3).forEach(function(t,i){ L.push((i+1)+") "+(String(t||"").trim()||"—")) }) }
     else{ L.push("1) يوم 4: "+g(o.followup_1)); L.push("2) يوم 7: "+g(o.followup_2)); L.push("3) يوم 10: "+g(o.followup_3)); }
+    var onote=String(x.outreach_note||"").trim();
+    if(onote){ L.push(""); L.push("ملاحظة: "+onote) }
     L.push("");
     L.push("الصقه في المحادثة مع Instinct وهيتبعت من جيميل نيكول.");
     return L.join("\n");
