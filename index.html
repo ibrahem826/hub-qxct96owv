@@ -1038,7 +1038,7 @@ html[data-theme="dark"] .linkbtn{color:var(--gold2)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-30az";
+  var APP_BUILD="2026-12-30ba";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -2712,6 +2712,27 @@ html[data-theme="dark"] .linkbtn{color:var(--gold2)}
     });
   }
 
+
+  /* buyers ride in their own encrypted file, decrypted with the same in-memory key */
+  var BUYERS_LOADED=false;
+  function loadBuyers(){
+    if(BUYERS_LOADED || !DEK) return; BUYERS_LOADED=true;
+    var sc=document.createElement("script");
+    sc.src="/buyers.js?v="+encodeURIComponent(APP_BUILD);
+    sc.onload=function(){
+      var d=window.__BUYERS__; if(!d||!d.ct) return;
+      crypto.subtle.decrypt({name:"AES-GCM",iv:b64d(d.iv)},DEK,b64d(d.ct)).then(function(buf){
+        if(!d.gz) return JSON.parse(new TextDecoder().decode(buf));
+        var st=new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"));
+        return new Response(st).text().then(function(t){ return JSON.parse(t) });
+      }).then(function(j){
+        if(j&&j.buyers){ payload.buyers=j.buyers; try{ if(view==="page"&&PGN) renderPage(PGN) }catch(e){} }
+      }).catch(function(){});
+    };
+    sc.onerror=function(){};
+    document.head.appendChild(sc);
+  }
+
   function unlocked(p,user){
     payload=p; currentUser=user||"";
     /* bundle build is frozen; build.json drives the refresh check now */
@@ -2723,7 +2744,7 @@ html[data-theme="dark"] .linkbtn{color:var(--gold2)}
     if(el("acBuild")) el("acBuild").textContent=APP_BUILD;
     if(el("buildline")) el("buildline").textContent=APP_BUILD;
     showSplashOff(); el("gate").hidden=true; el("app").hidden=false;
-    renderStats(); render(); renderCompanies(); renderHome(); renderReports(); renderAccount(); renderWatch(); loadCloseouts(); loadStrength(); nBoot(); applyRoute();
+    renderStats(); render(); renderCompanies(); renderHome(); renderReports(); renderAccount(); renderWatch(); loadCloseouts(); loadStrength(); nBoot(); applyRoute(); try{ loadBuyers() }catch(e){}
     function pinTop(){ try{ document.body.scrollTop=0; document.documentElement.scrollTop=0; window.scrollTo(0,0) }catch(e){} }
     pinTop();
     setTimeout(pinTop,0); setTimeout(pinTop,120); setTimeout(pinTop,400);
