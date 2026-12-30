@@ -1,7 +1,7 @@
 /* دكتور دومين — service worker
    network-first for the app shell and data, cache-first for icons.
    Cache name is tied to the build so a new deploy drops the old cache. */
-var VER='2026-12-30au';
+var VER='2026-12-30av';
 var CACHE='hub-'+VER;
 var STATIC=['/manifest.json','/icons/icon-192-v4.png','/icons/icon-512-v4.png','/icons/icon-maskable-512-v4.png'];
 
@@ -23,7 +23,7 @@ self.addEventListener('fetch',function(e){
 
   var networkFirst = req.mode==='navigate' || url.pathname==='/' || /\.html$/.test(url.pathname) ||
                      url.pathname==='/hub-data.js' || url.pathname==='/build.json' || url.pathname==='/manifest.json' ||
-                     url.pathname==='/strength.json';
+                     url.pathname==='/strength.json' || url.pathname==='/stats.json';
   /* notifications.json and closeouts.json are gone on purpose: that data now lives inside the
      encrypted bundle, and nothing here should ever cache or fetch it. */
 
