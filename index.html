@@ -1104,7 +1104,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-30bp";
+  var APP_BUILD="2026-12-30bq";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -2901,7 +2901,10 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
     L.push("بريف تواصل — "+nm);
     L.push("الدومين: "+String(dom||"")+(x.score!=null?(" · السكور: "+x.score):"")+(x.priority?(" · "+x.priority):""));
     L.push("ليه هو مرشح: "+g(x.why));
-    L.push("الإيميل: "+(String(x.contact||"").trim()?String(x.contact).trim():"—")+(x.contact_type?(" ("+x.contact_type+")"):""));
+    var em=String(x.contact||"").trim(), csrc=String(x.contact_source||"").trim();
+    L.push("الإيميل: "+(em||"—")+(x.contact_type?(" ("+x.contact_type+")"):"")+(csrc?(" · المصدر: "+csrc):""));
+    L.push("لينكد إن: "+(String(x.dm_linkedin||"").trim()||"—"));
+    L.push("الموقع: "+(String(x.url||"").trim()||"—"));
     L.push("");
     L.push("الموضوع: "+g(o.subject));
     L.push("");
