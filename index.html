@@ -604,6 +604,12 @@ html[data-theme="dark"] .linkbtn{color:var(--gold2)}
 .cdayh{border-top:0;font-size:11px;color:var(--muted);font-weight:700}
 .cday span:not(:first-child),.cdayh span:not(:first-child){text-align:center;font-variant-numeric:tabular-nums}
 
+/* ---------- live refresh strip ---------- */
+.autobar{display:flex;align-items:center;justify-content:flex-start;gap:8px;padding:6px 2px 0;font-size:10.5px;color:var(--muted)}
+.autobar .dot{width:6px;height:6px;border-radius:50%;background:var(--ok);opacity:.55;flex:0 0 auto}
+.autobar .flash{font-size:10px;font-weight:800;color:var(--ok);background:var(--ok-bg);border:1px solid var(--ok-line);
+  border-radius:7px;padding:1px 6px;opacity:0;transform:translateY(-2px);transition:opacity .25s ease,transform .25s ease}
+.autobar .flash.on{opacity:1;transform:translateY(0)}
 /* ---------- potential buyers (domain page) ---------- */
 .bh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .bat{font-size:11px;color:var(--muted)}
@@ -671,6 +677,10 @@ html[data-theme="dark"] .linkbtn{color:var(--gold2)}
 .bout-btn{font-size:11px;font-weight:700;color:var(--ink);background:var(--card);border:1px solid var(--line2);
   border-radius:8px;padding:3px 9px;cursor:pointer;font-family:inherit}
 .bout-btn:hover{border-color:var(--gold)}
+.bout{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.bbrief{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg);font-weight:800}
+html[data-theme="dark"] .bbrief{background:var(--gold);border-color:var(--gold);color:#0d131b}
+.bhint{flex:1 1 100%;font-size:10.5px;color:var(--muted);line-height:1.6}
 .bout-body{margin-top:8px;border:1px solid var(--line);border-radius:11px;background:var(--soft2);padding:9px 10px}
 .oblk{padding:7px 0;border-top:1px dashed var(--line)}
 .oblk:first-child{border-top:0;padding-top:0}
@@ -759,6 +769,12 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
       <div class="nhint" id="nHint"></div>
     </div>
   </div>
+
+    <div class="autobar" id="autoBar" aria-live="polite">
+      <span class="dot" aria-hidden="true"></span>
+      <span id="autoTxt">آخر تحديث: —</span>
+      <span class="flash" id="autoFlash" hidden>اتحدّث</span>
+    </div>
 
     <main>
       <!-- HOME -->
@@ -1088,7 +1104,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-30bm";
+  var APP_BUILD="2026-12-30bo";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -2749,6 +2765,94 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
 
 
 
+
+  /* ---------- live data refresh: no reload, filters and scroll stay put ---------- */
+  var AUTOTIMER=null, AUTOHASH={}, AUTOLAST=0, AUTOSTARTED=false, AUTOPOLL=5*60*1000;
+  function autoHash(str){ var h=5381; for(var i=0;i<str.length;i++){ h=((h*33)^str.charCodeAt(i))|0 } return (h>>>0)+":"+str.length }
+  function autoSetBadge(flash){
+    var t=el("autoTxt");
+    if(t) t.textContent="آخر تحديث: "+(AUTOLAST?fmtClock(new Date(AUTOLAST).toISOString()):"—");
+    if(flash){
+      var f=el("autoFlash");
+      if(f){ f.hidden=false; f.classList.add("on");
+        setTimeout(function(){ f.classList.remove("on"); setTimeout(function(){ f.hidden=true },420) },1800) }
+    }
+  }
+  function autoGet(url){
+    var sep=url.indexOf("?")<0?"?":"&";
+    return fetch(url+sep+"cb="+Date.now()+"_"+Math.random().toString(36).slice(2),{cache:"no-store"})
+      .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.text() })
+      .catch(function(){ return null });
+  }
+  function autoWithScroll(fn){
+    var y=0; try{ y=window.scrollY||document.documentElement.scrollTop||0 }catch(e){}
+    try{ fn() }catch(e){}
+    try{ window.scrollTo(0,y) }catch(e){}
+  }
+  function autoDecryptBuyers(txt){
+    var m=txt.match(/window\.__BUYERS__\s*=\s*(\{[\s\S]*\})\s*;?\s*$/);
+    if(!m) return Promise.reject(new Error("no payload"));
+    var d=JSON.parse(m[1]);
+    if(!d||!d.ct) return Promise.reject(new Error("no ct"));
+    return crypto.subtle.decrypt({name:"AES-GCM",iv:b64d(d.iv)},DEK,b64d(d.ct)).then(function(buf){
+      if(!d.gz) return JSON.parse(new TextDecoder().decode(buf));
+      var st=new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"));
+      return new Response(st).text().then(function(t){ return JSON.parse(t) });
+    });
+  }
+  function autoApply(){
+    if(!payload) return Promise.resolve(false);
+    var changed=false;
+    var jobs=[];
+    jobs.push(autoGet("/strength.json").then(function(txt){
+      if(!txt) return;
+      var h=autoHash(txt);
+      if(AUTOHASH.strength && AUTOHASH.strength!==h){
+        autoWithScroll(function(){ loadStrength() }); changed=true;
+      }
+      AUTOHASH.strength=h;
+    }));
+    jobs.push(autoGet("/buyers.js").then(function(txt){
+      if(!txt) return;
+      var h=autoHash(txt);
+      if(AUTOHASH.buyers && AUTOHASH.buyers!==h){
+        return autoDecryptBuyers(txt).then(function(j){
+          if(j&&j.buyers){
+            autoWithScroll(function(){
+              payload.buyers=j.buyers;
+              if(view==="page"&&PGN) renderPage(PGN);
+              if(view==="domains") render();
+              if(view==="companies") renderCompanies();
+              renderStats(); renderHome(); renderReports();
+            });
+            changed=true;
+          }
+        }).catch(function(){});
+      }
+      AUTOHASH.buyers=h;
+    }));
+    return Promise.all(jobs).then(function(){
+      AUTOLAST=Date.now(); autoSetBadge(changed);
+      return changed;
+    }).catch(function(){ return false });
+  }
+  function autoSchedule(){
+    if(AUTOTIMER){ clearInterval(AUTOTIMER); AUTOTIMER=null }
+    if(document.hidden) return;                       /* paused while the tab is hidden */
+    AUTOTIMER=setInterval(function(){ if(!document.hidden) autoApply() }, AUTOPOLL);
+  }
+  function autoStart(){
+    if(AUTOSTARTED) return; AUTOSTARTED=true;
+    autoApply().then(function(){ autoSetBadge(false) });
+    autoSchedule();
+    document.addEventListener("visibilitychange",function(){
+      if(document.hidden){ autoSchedule(); return }     /* clears the timer */
+      autoApply(); autoSchedule();
+    });
+    window.addEventListener("online",function(){ autoApply() });
+    window.addEventListener("offline",function(){ /* keep showing the last copy */ });
+  }
+
   /* ---------- potential buyers (encrypted bundle: score, priority, outreach copy) ---------- */
   var BDOM=null, BUI={prio:"",country:"",score:"",status:""};
   function buyersOf(d){
@@ -2789,23 +2893,46 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
     }
     return true;
   }
-  function bOutreach(x){
+  function bBrief(dom,x){
+    var nm=String(x.company||x.name||"").trim()||"—";
     var o=(x&&x.outreach)||{};
-    var blocks=[["الموضوع",o.subject],["الإيميل",o.email],["رسالة لينكد إن",o.linkedin],["رسالة الفورم",o.form]];
+    var g=function(v){ var t=String(v==null?"":v).trim(); return t||"—" };
+    var L=[];
+    L.push("بريف تواصل — "+nm);
+    L.push("الدومين: "+String(dom||"")+(x.score!=null?(" · السكور: "+x.score):"")+(x.priority?(" · "+x.priority):""));
+    L.push("ليه هو مرشح: "+g(x.why));
+    L.push("الإيميل: "+(String(x.contact||"").trim()?String(x.contact).trim():"—")+(x.contact_type?(" ("+x.contact_type+")"):""));
+    L.push("");
+    L.push("الموضوع: "+g(o.subject));
+    L.push("");
+    L.push("نص الإيميل:");
+    L.push(g(o.email));
+    L.push("");
+    L.push("رسالة لينكد إن:");
+    L.push(g(o.linkedin));
+    L.push("");
+    L.push("رسالة الفورم:");
+    L.push(g(o.form));
+    L.push("");
+    L.push("المتابعات (بين كل واحدة 3 أيام):");
+    var fu=o.followups||o.follow_ups||null;
+    if(Array.isArray(fu)&&fu.length){ fu.slice(0,3).forEach(function(t,i){ L.push((i+1)+") "+(String(t||"").trim()||"—")) }) }
+    else{ L.push("1) يوم 4: "+g(o.followup_1)); L.push("2) يوم 7: "+g(o.followup_2)); L.push("3) يوم 10: "+g(o.followup_3)); }
+    L.push("");
+    L.push("الصقه في المحادثة مع Instinct وهيتبعت من جيميل نيكول.");
+    return L.join("\n");
+  }
+  function bOutreach(dom,x){
+    var brief=bBrief(dom,x);
     return '<div class="bout">'+
-      '<button class="bout-btn" type="button" aria-expanded="false">نص التواصل</button>'+
-      '<div class="bout-body" hidden>'+
-        blocks.map(function(b){
-          var v=String(b[1]==null?"":b[1]).trim();
-          return '<div class="oblk"><div class="ok2"><span>'+b[0]+'</span>'+
-            (v?'<button class="bcopy" type="button">انسخ</button>':'')+'</div>'+
-            '<div class="otx">'+(v?esc(v):"—")+'</div></div>';
-        }).join("")+
-        '<div class="bmeta2">نص جاهز للنسخ — مفيش إرسال من هنا.</div>'+
-      '</div>'+
+      '<button class="bout-btn bbrief" type="button" data-brief="1">انسخ البريف</button>'+
+      '<button class="bout-btn bshow" type="button" aria-expanded="false">اعرض النص</button>'+
+      '<div class="bout-body" hidden><div class="otx">'+esc(brief)+'</div>'+
+        '<div class="bmeta2">الصقه في المحادثة مع Instinct وهيتبعت من جيميل نيكول.</div></div>'+
+      '<div class="bhint" hidden>الصقه في المحادثة مع Instinct وهيتبعت من جيميل نيكول.</div>'+
     '</div>';
   }
-  function bRow(x,quiet){
+  function bRow(x,quiet,dom){
     if(!x||typeof x!=="object") return "";
     var nameRaw=String(x.company||x.name||"").trim();
     var name=esc(nameRaw||"—");
@@ -2845,7 +2972,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
       (links||evL?'<div class="brl">'+links+evL+'</div>':'')+
       (sig?'<div class="brs">إشارة: '+esc(sig)+'</div>':'')+
       (warn?'<div class="bwarn">'+esc(warn)+'</div>':'')+
-      bOutreach(x)+
+      bOutreach(dom||"",x)+
     '</div>';
   }
   function bGroup(dom,data,key,label,quiet,openIt){
@@ -2859,7 +2986,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
         '<span class="bcount">'+rows.length+'</span>'+
         '<svg class="i bchev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>'+
       '</button>'+
-      '<div class="bgb">'+rows.map(function(x){ return bRow(x,quiet) }).join("")+'</div>'+
+      '<div class="bgb">'+rows.map(function(x){ return bRow(x,quiet,dom) }).join("")+'</div>'+
     '</div>';
   }
   function bFilterBar(dom,data){
@@ -2946,7 +3073,20 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
       var h=e.target.closest(".bgh");
       if(h){ var g=h.parentNode; var on=!g.classList.contains("open");
         g.classList.toggle("open",on); h.setAttribute("aria-expanded",on?"true":"false"); return }
-      var ob=e.target.closest(".bout-btn");
+      var bb=e.target.closest(".bbrief");
+      if(bb){
+        var wrap=bb.parentNode, tx=wrap.querySelector(".otx"), hint=wrap.querySelector(".bhint");
+        var txt=tx?tx.textContent:"", old=bb.textContent;
+        var done=function(){
+          bb.textContent="اتنسخ ✓";
+          if(hint) hint.hidden=false;
+          setTimeout(function(){ bb.textContent=old; if(hint) hint.hidden=true },2600);
+        };
+        try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done,function(){ bCopyFallback(txt,done) }); return } }catch(err){}
+        bCopyFallback(txt,done);
+        return;
+      }
+      var ob=e.target.closest(".bshow");
       if(ob){ var body=ob.parentNode.querySelector(".bout-body"); if(body){ var o=body.hidden; body.hidden=!o; ob.setAttribute("aria-expanded",o?"true":"false") } return }
       var cp=e.target.closest(".bcopy");
       if(cp){ bCopyBtn(cp); return }
@@ -2993,7 +3133,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
     if(el("acBuild")) el("acBuild").textContent=APP_BUILD;
     if(el("buildline")) el("buildline").textContent=APP_BUILD;
     showSplashOff(); el("gate").hidden=true; el("app").hidden=false;
-    renderStats(); render(); renderCompanies(); renderHome(); renderReports(); renderAccount(); renderWatch(); loadCloseouts(); loadStrength(); nBoot(); applyRoute(); try{ loadBuyers() }catch(e){}
+    renderStats(); render(); renderCompanies(); renderHome(); renderReports(); renderAccount(); renderWatch(); loadCloseouts(); loadStrength(); nBoot(); applyRoute(); try{ autoStart() }catch(e){} try{ loadBuyers() }catch(e){}
     function pinTop(){ try{ document.body.scrollTop=0; document.documentElement.scrollTop=0; window.scrollTo(0,0) }catch(e){} }
     pinTop();
     setTimeout(pinTop,0); setTimeout(pinTop,120); setTimeout(pinTop,400);
