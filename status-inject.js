@@ -149,7 +149,7 @@
       bb.onclick = function (ev) {
         ev.stopPropagation();
         var ok = false;
-        try { ok = window.parent.__hubBrief(DOM, name) === true } catch (e) { ok = false }
+        try { ok = (typeof window.__briefFor === 'function' ? window.__briefFor(name) : window.parent.__hubBrief(DOM, name)) === true } catch (e) { ok = false }
         var old = bb.textContent;
         bb.textContent = ok ? 'اتنسخ ✓' : 'مش متاح';
         setTimeout(function () { bb.textContent = old }, 2200);
