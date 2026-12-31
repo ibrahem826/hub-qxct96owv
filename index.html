@@ -189,8 +189,12 @@ body.dashing main{padding-bottom:20px}
 .hero:after{content:"";position:absolute;inset-inline-start:-40px;top:-60px;width:200px;height:200px;border-radius:50%;background:rgba(217,184,120,.12)}
 .hero h2{margin:0 0 4px;font-size:19px}
 .hero p{margin:0;color:#c9d6e8;font-size:12.5px}
-.hero .row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
-.hero .row button{height:38px;padding:0 16px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);color:#fff;font-size:12.5px;font-weight:600;cursor:pointer}
+.hero .hval{margin-top:14px;position:relative;z-index:1}
+.hero .hv-k{font-size:11.5px;color:#c9d6e8;font-weight:600}
+.hero .hv-v{font-size:31px;font-weight:800;line-height:1.15;margin-top:2px;font-variant-numeric:tabular-nums}
+.hero .hv-n{font-size:11.5px;color:#c9d6e8;margin-top:3px}
+.hero .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px;max-width:520px}
+.hero .row button{height:42px;width:100%;padding:0 8px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);color:#fff;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box}
 .hero .row button.solid{background:var(--gold2);color:var(--ink);border-color:var(--gold2)}
 .list{display:flex;flex-direction:column;gap:10px}
 .lrow{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:10px;justify-content:space-between}
@@ -796,6 +800,11 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
         <div class="hero">
           <h2 id="heroHi">أهلًا بيك</h2>
           <p>متابعة كل الدومينات والداش بوردات في مكان واحد.</p>
+          <div class="hval" id="heroVal" hidden>
+            <div class="hv-k" id="heroValK">القيمة السوقية التقديرية</div>
+            <div class="hv-v" id="heroValV">—</div>
+            <div class="hv-n">تقدير مبني على مبيعات مسجلة — مش سعر بيع</div>
+          </div>
           <div class="row">
             <button class="solid" type="button" data-go="campaign">ابدأ الحملة</button>
             <button type="button" data-go="domains">افتح الدومينات</button>
@@ -1124,7 +1133,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-31b";
+  var APP_BUILD="2026-12-31c";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -1490,6 +1499,8 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
   function renderHome(){
     var t=totals();
     el("heroHi").textContent="أهلًا "+(currentUser||"");
+    var HV=(payload&&payload.valuation)||null, hvBox=el("heroVal");
+    if(hvBox){ if(HV){ hvBox.hidden=false; el("heroValK").textContent=HV.headline||"القيمة السوقية التقديرية"; el("heroValV").textContent="$"+num(HV.total) } else { hvBox.hidden=true } }
     el("homeStats").innerHTML=
       statHTML("الدومينات",t.total,"","")+
       statHTML("داش بورد جاهزة",t.ready,"","")+
