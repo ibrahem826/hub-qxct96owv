@@ -1,0 +1,92 @@
+{
+  "updated": "2027-01-01T01:13:00+02:00",
+  "cycle": "2027-01-01-0113",
+  "source": "Dynadot closeouts",
+  "note": "أسماء تحت المراقبة — مش توصيات شراء.",
+  "items": [
+    {
+      "domain": "CaseDue.com",
+      "price": 5,
+      "renewal": 11.62,
+      "total": 16.62,
+      "currency": "USD",
+      "tier": "Day 3",
+      "expires_at": "2027-01-01T22:30:00Z",
+      "reason": "واقف على مشتري واحد بس — أقل من معيار ٢–٣ مشترين",
+      "flags": [
+        "single_buyer"
+      ],
+      "added_at": "2026-12-30T02:56:00+02:00"
+    },
+    {
+      "domain": "DeafGuide.com",
+      "price": 15,
+      "renewal": 11.62,
+      "total": 26.62,
+      "currency": "USD",
+      "tier": "Day 2",
+      "expires_at": "2027-01-02T17:36:01Z",
+      "reason": "واقف على مشتري واحد بس — أقل من معيار ٢–٣ مشترين",
+      "flags": [
+        "single_buyer"
+      ],
+      "added_at": "2027-01-01T01:13:00+02:00"
+    },
+    {
+      "domain": "Zenamy.com",
+      "price": 15,
+      "renewal": 11.62,
+      "total": 26.62,
+      "currency": "USD",
+      "tier": "Day 2",
+      "expires_at": "2027-01-02T22:30:00Z",
+      "reason": "واقف على مشتري واحد بس — أقل من معيار ٢–٣ مشترين",
+      "flags": [
+        "single_buyer"
+      ],
+      "added_at": "2027-01-01T01:13:00+02:00"
+    },
+    {
+      "domain": "PhotoCargo.com",
+      "price": 30,
+      "renewal": 11.62,
+      "total": 41.62,
+      "currency": "USD",
+      "tier": "Day 1",
+      "expires_at": "2027-01-03T17:00:18Z",
+      "reason": "تطبيق Mac مدفوع اسمه PhotoCargo",
+      "flags": [
+        "single_buyer"
+      ],
+      "added_at": "2026-12-31T20:57:00+02:00"
+    },
+    {
+      "domain": "MuscatExpo.com",
+      "price": 30,
+      "renewal": 11.62,
+      "total": 41.62,
+      "currency": "USD",
+      "tier": "Day 1",
+      "expires_at": "2027-01-03T17:33:52Z",
+      "reason": "شركة Muscat Expo LLC عُمانية شغالة من ٢٧ سنة في المعارض، وبتستخدم muscat-expo.com بالشرطة",
+      "flags": [
+        "single_buyer"
+      ],
+      "added_at": "2026-12-31T20:57:00+02:00"
+    },
+    {
+      "domain": "CrownCashmere.com",
+      "price": 30,
+      "renewal": 11.62,
+      "total": 41.62,
+      "currency": "USD",
+      "tier": "Day 1",
+      "expires_at": null,
+      "reason": "CROWN CASHMERE GROUP موجودة على لينكدإن بس مفيش موقع بالاسم",
+      "flags": [
+        "single_buyer"
+      ],
+      "added_at": "2027-01-01T01:13:00+02:00"
+    }
+  ]
+}
