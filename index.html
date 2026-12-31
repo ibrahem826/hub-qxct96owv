@@ -1121,7 +1121,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-30by";
+  var APP_BUILD="2026-12-31a";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -1191,6 +1191,17 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
   function writeRec(rec,persist){ var s=JSON.stringify(rec);
     try{ if(persist){ localStorage.setItem(SKEY,s); sessionStorage.removeItem(SKEY) } else { sessionStorage.setItem(SKEY,s); localStorage.removeItem(SKEY) } }catch(e){} }
   function clearSession(){ try{ localStorage.removeItem(SKEY); sessionStorage.removeItem(SKEY); localStorage.removeItem("hub_dek_v2"); localStorage.removeItem("hub_user_v2") }catch(e){} }
+  /* stored sessions are only good while their username is still in the users list;
+     if the list cannot be read for any reason, keep the session (never lock out by mistake) */
+  function sessionUserAllowed(rec,data){
+    try{
+      var list=data&&data.users;
+      if(!Array.isArray(list)) return true;
+      var u=String((rec&&rec.u)||"");
+      if(!u) return true;
+      return list.some(function(x){ return String((x&&x.u)||"")===u });
+    }catch(e){ return true }
+  }
 
   function navHTML(){
     return NAV.map(function(n){
@@ -3494,8 +3505,9 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
   document.addEventListener("keydown",function(e){ if(e.key==="Escape" && !el("v-dash").hidden && payload) closeDash() });
 
   var rec=readRec();
-  if(rec && rec.dek && data && data.users){
-    if(rec.exp && Date.now()>rec.exp){ clearSession(); showGate() }
+  if(rec && rec.dek && data){
+    if(!sessionUserAllowed(rec,data)){ clearSession(); showGate() }
+    else if(rec.exp && Date.now()>rec.exp){ clearSession(); showGate() }
     else{
       dekFrom(b64d(rec.dek)).then(function(k){ DEK=k; return decryptContent(k) }).then(function(p){
         var persist=true; try{ persist=!!localStorage.getItem(SKEY) }catch(e){}
