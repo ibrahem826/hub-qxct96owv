@@ -323,6 +323,13 @@ body.dashing main{padding-bottom:20px}
 .wgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 .wlnote{background:var(--wip-bg);border:1px solid var(--wip-line);color:var(--wip3);border-radius:12px;padding:9px 12px;font-size:12px;line-height:1.7;margin:0 0 12px}
 .wlflag{display:inline-block;font-size:10.5px;font-weight:700;border:1px solid var(--wip-line);color:var(--wip);border-radius:999px;padding:1px 8px;margin-inline-start:6px}
+.wlmore{display:block;width:100%;margin:12px 0 0;padding:11px 14px;border:1px dashed var(--line2);border-radius:12px;background:var(--card);color:var(--muted);font-size:12.5px;font-weight:600;cursor:pointer;text-align:center}
+.wlmore:hover{border-color:var(--gold);color:var(--ink)}
+.wcard.quiet{background:var(--soft2);box-shadow:none;border-color:var(--line)}
+.wcard.quiet .wn{font-size:14px;font-weight:600}
+.wcard.quiet .wrow{font-size:12px}
+.wcard.quiet .wrow b{font-weight:600;color:var(--text)}
+.wlq{display:inline-block;font-size:10.5px;font-weight:600;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:1px 8px}
 @media(min-width:1100px){.wgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .wcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 15px;box-shadow:0 1px 2px rgba(18,35,58,.05)}
 .wcard .wh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -818,6 +825,8 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
         <h3 style="font-size:15px;margin:20px 0 10px">تحت المراقبة <span id="wlN" style="font-size:12px;font-weight:600;color:var(--muted)"></span></h3>
         <div class="wlnote">أسماء تحت المراقبة — مش توصيات شراء. بتتحدّث لوحدها مع كل دورة فحص، والاسم اللي بينتهي بيشيل نفسه من القايمة.</div>
         <div class="wgrid" id="wlList"></div>
+        <button class="wlmore" id="wlMore" type="button" hidden></button>
+        <div class="wgrid" id="wlListRej" hidden></div>
         <div class="cocount" id="wlUpd" style="margin:8px 0 16px"></div>
         <h3 style="font-size:15px;margin:4px 0 10px">آخر الداش بوردات الجاهزة</h3>
         <div class="list" id="homeList"></div>
@@ -1139,7 +1148,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2027-01-01b";
+  var APP_BUILD="2027-01-01c";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -1517,33 +1526,50 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
     var t=new Date(it.expires_at).getTime();
     return isNaN(t)?true:t>Date.now();              /* expired names drop off by themselves */
   }
-  function wlCard(it){
+  function wlCard(it,quiet){
     var money=[];
     if(it.price!=null) money.push("$"+num(it.price));
     if(it.renewal!=null) money.push("تجديد $"+num(it.renewal));
     var total=(it.total!=null)?"$"+num(it.total):(it.price!=null?"$"+num(it.price):"—");
-    var flags=(it.flags||[]).map(function(f){ return '<span class="wlflag">'+esc(WLFLAG[f]||f)+'</span>' }).join("");
-    return '<div class="wcard">'+
-      '<div class="wh"><span class="wn ltr">'+esc(it.domain)+'</span><span class="stage a">'+esc(it.tier||"مراجعة")+'</span></div>'+
-      '<div class="wrow"><span class="k">السعر</span><span><b>'+total+'</b>'+(money.length?' <span style="font-size:11px;color:var(--muted)">('+money.join(" + ")+')</span>':'')+'</span></div>'+
+    var fl=(it.flags||[]).filter(function(f){ return quiet?(f!=="rejected"):true });
+    var flags=fl.map(function(f){ return '<span class="wlflag">'+esc(WLFLAG[f]||f)+'</span>' }).join("");
+    var head=quiet
+      ? '<span class="wlq">اترفض</span>'
+      : '<span class="stage a">'+esc(it.tier||"مراجعة")+'</span>';
+    return '<div class="wcard'+(quiet?" quiet":"")+'">'+
+      '<div class="wh"><span class="wn ltr">'+esc(it.domain)+'</span>'+head+'</div>'+
+      '<div class="wrow"><span class="k">السعر</span><span>'+(quiet?"":"<b>")+total+(quiet?"":"</b>")+(money.length?' <span style="font-size:11px;color:var(--muted)">('+money.join(" + ")+')</span>':'')+'</span></div>'+
       '<div class="wrow"><span class="k">ينتهي</span><span>'+wlWhen(it.expires_at)+'</span></div>'+
-      '<div class="wrow"><span class="k">ليه تحت المراقبة</span><span>'+(it.reason?esc(it.reason):"—")+'</span></div>'+
-      (flags?'<div class="wrow"><span class="k">الحالة</span><span>'+flags+'</span></div>':'')+
+      '<div class="wrow"><span class="k">'+(quiet?"سبب الرفض":"ليه تحت المراقبة")+'</span><span>'+(it.reason?esc(it.reason):"—")+'</span></div>'+
+      ((flags&&!quiet)?'<div class="wrow"><span class="k">الحالة</span><span>'+flags+'</span></div>':'')+
       '<div class="wrow"><span class="k">أُضيف</span><span>'+wlWhen(it.added_at)+'</span></div>'+
     '</div>';
   }
+  var WLOPEN=false;
+  function wlToggle(){ WLOPEN=!WLOPEN; renderWatchLive() }
   function renderWatchLive(){
     var host=el("wlList"); if(!host) return;
-    var items=((WLDATA&&WLDATA.items)||[]).filter(wlKeep).slice().sort(function(a,b){
+    var all=((WLDATA&&WLDATA.items)||[]).filter(wlKeep);
+    var byExp=function(a,b){
       var A=a.expires_at?new Date(a.expires_at).getTime():9e15, B=b.expires_at?new Date(b.expires_at).getTime():9e15;
       if(isNaN(A)) A=9e15; if(isNaN(B)) B=9e15;
       return A-B;
-    });
-    var n=el("wlN"); if(n) n.textContent=items.length?("· "+items.length+" اسم"):"";
+    };
+    var isRej=function(i){ return (i.flags||[]).indexOf("rejected")>=0 };
+    var cand=all.filter(function(i){return !isRej(i)}).sort(byExp);
+    var rej=all.filter(isRej).sort(byExp);
+    var n=el("wlN"); if(n) n.textContent=cand.length?("· "+cand.length+" اسم"):"";
     var u=el("wlUpd");
     if(u) u.textContent=(WLDATA&&WLDATA.updated)?("آخر تحديث للقايمة: "+wlWhen(WLDATA.updated)):"";
-    host.innerHTML=items.length?items.map(wlCard).join("")
+    host.innerHTML=cand.length?cand.map(function(i){return wlCard(i,false)}).join("")
       :'<div class="wcard"><div class="wn">مفيش أسماء تحت المراقبة دلوقتي</div><div class="wrow"><span class="k">'+(WLERR?esc(WLERR):"القايمة بتتحدّث لوحدها مع كل دورة فحص.")+'</span></div></div>';
+    var more=el("wlMore"), hostR=el("wlListRej");
+    if(more){
+      more.hidden=!rej.length;
+      more.textContent=rej.length?(WLOPEN?("اقفل اللي اترفضوا ("+rej.length+")"):("شوف اللي اترفضوا ("+rej.length+")")):"";
+      more.setAttribute("aria-expanded",WLOPEN?"true":"false");
+    }
+    if(hostR){ hostR.innerHTML=rej.map(function(i){return wlCard(i,true)}).join(""); hostR.hidden=!(rej.length&&WLOPEN) }
   }
   function loadWatchLive(){
     return fetch("/watchlist.json?cb="+Date.now(),{cache:"no-store"})
@@ -3374,7 +3400,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
     if(el("acBuild")) el("acBuild").textContent=APP_BUILD;
     if(el("buildline")) el("buildline").textContent=APP_BUILD;
     showSplashOff(); el("gate").hidden=true; el("app").hidden=false;
-    renderStats(); render(); renderCompanies(); renderHome(); renderReports(); renderAccount(); renderWatch(); loadCloseouts(); loadStrength(); nBoot(); applyRoute(); try{ autoStart() }catch(e){} try{ loadBuyers() }catch(e){} try{ loadWatchLive() }catch(e){}
+    renderStats(); render(); renderCompanies(); renderHome(); renderReports(); renderAccount(); renderWatch(); loadCloseouts(); loadStrength(); nBoot(); applyRoute(); try{ autoStart() }catch(e){} try{ loadBuyers() }catch(e){} try{ var wm=el("wlMore"); if(wm) wm.onclick=wlToggle; loadWatchLive() }catch(e){}
     function pinTop(){ try{ document.body.scrollTop=0; document.documentElement.scrollTop=0; window.scrollTo(0,0) }catch(e){} }
     pinTop();
     setTimeout(pinTop,0); setTimeout(pinTop,120); setTimeout(pinTop,400);

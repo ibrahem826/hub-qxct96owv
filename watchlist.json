@@ -1,90 +1,426 @@
 {
-  "updated": "2027-01-01T01:13:00+02:00",
+  "updated": "2026-12-31T23:13:39Z",
   "cycle": "2027-01-01-0113",
   "source": "Dynadot closeouts",
   "note": "أسماء تحت المراقبة — مش توصيات شراء.",
   "items": [
     {
-      "domain": "CaseDue.com",
-      "price": 5,
-      "renewal": 11.62,
-      "total": 16.62,
-      "currency": "USD",
-      "tier": "Day 3",
-      "expires_at": "2027-01-01T22:30:00Z",
-      "reason": "واقف على مشتري واحد بس — أقل من معيار ٢–٣ مشترين",
-      "flags": [
-        "single_buyer"
-      ],
-      "added_at": "2026-12-30T02:56:00+02:00"
-    },
-    {
-      "domain": "DeafGuide.com",
-      "price": 15,
-      "renewal": 11.62,
-      "total": 26.62,
-      "currency": "USD",
-      "tier": "Day 2",
-      "expires_at": "2027-01-02T17:36:01Z",
-      "reason": "واقف على مشتري واحد بس — أقل من معيار ٢–٣ مشترين",
-      "flags": [
-        "single_buyer"
-      ],
-      "added_at": "2027-01-01T01:13:00+02:00"
-    },
-    {
-      "domain": "Zenamy.com",
-      "price": 15,
-      "renewal": 11.62,
-      "total": 26.62,
-      "currency": "USD",
-      "tier": "Day 2",
-      "expires_at": "2027-01-02T22:30:00Z",
-      "reason": "واقف على مشتري واحد بس — أقل من معيار ٢–٣ مشترين",
-      "flags": [
-        "single_buyer"
-      ],
-      "added_at": "2027-01-01T01:13:00+02:00"
-    },
-    {
-      "domain": "PhotoCargo.com",
-      "price": 30,
+      "domain": "muscatexpo.com",
+      "price": 30.0,
       "renewal": 11.62,
       "total": 41.62,
-      "currency": "USD",
-      "tier": "Day 1",
-      "expires_at": "2027-01-03T17:00:18Z",
-      "reason": "تطبيق Mac مدفوع اسمه PhotoCargo",
-      "flags": [
-        "single_buyer"
-      ],
-      "added_at": "2026-12-31T20:57:00+02:00"
-    },
-    {
-      "domain": "MuscatExpo.com",
-      "price": 30,
-      "renewal": 11.62,
-      "total": 41.62,
-      "currency": "USD",
       "tier": "Day 1",
       "expires_at": "2027-01-03T17:33:52Z",
-      "reason": "شركة Muscat Expo LLC عُمانية شغالة من ٢٧ سنة في المعارض، وبتستخدم muscat-expo.com بالشرطة",
+      "reason": "شركة معارض عُمانية حقيقية بتستخدم muscat-expo.com بالشرطة، ومحصلش دليل إنها عايزة النسخة من غير شرطة.",
       "flags": [
+        "single_buyer",
+        "thin_market"
+      ],
+      "added_at": "2026-12-31T20:57:00+02:00"
+    },
+    {
+      "domain": "photocargo.com",
+      "price": 30.0,
+      "renewal": 11.62,
+      "total": 41.62,
+      "tier": "Day 1",
+      "expires_at": "2027-01-03T17:00:18Z",
+      "reason": "تطبيق Mac مدفوع اسمه PhotoCargo شغال على subdomain من aneat.app، ومحصلش دليل إنه عايز الدومين.",
+      "flags": [
+        "single_buyer",
+        "thin_market"
+      ],
+      "added_at": "2026-12-31T20:57:00+02:00"
+    },
+    {
+      "domain": "deafguide.com",
+      "price": 15.0,
+      "renewal": 11.62,
+      "total": 26.62,
+      "tier": "Day 2",
+      "expires_at": "2027-01-02T17:36:01Z",
+      "reason": "SignWow بتستخدم لفظ Deaf Guides في خدمة ASL Go، مشترٍ واحد بس، والسعر نزل من 30$ لـ15$.",
+      "flags": [
+        "single_buyer",
+        "thin_market",
+        "price_drop"
+      ],
+      "added_at": "2026-12-30T20:57:00+02:00"
+    },
+    {
+      "domain": "zenamy.com",
+      "price": 15.0,
+      "renewal": 11.62,
+      "total": 26.62,
+      "tier": "Day 2",
+      "expires_at": "2027-01-02T22:30:00Z",
+      "reason": "براند 6 حروف سهل النطق، وفيه شركة Zenamy في هونج كونج بنفس الاسم، والسعر نزل لـ15$.",
+      "flags": [
+        "thin_market",
+        "price_drop",
+        "new"
+      ],
+      "added_at": "2027-01-01T00:57:00+02:00"
+    },
+    {
+      "domain": "casedue.com",
+      "price": 5.0,
+      "renewal": 11.62,
+      "total": 16.62,
+      "tier": "Day 3",
+      "expires_at": "2027-01-01T22:30:00Z",
+      "reason": "كلمتين معناهم واضح في مجال المواعيد القانونية، والسعر نزل من 15$ لـ5$.",
+      "flags": [
+        "thin_market",
+        "price_drop"
+      ],
+      "added_at": "2026-12-30T12:57:00+02:00"
+    },
+    {
+      "domain": "crowncashmere.com",
+      "price": 30.0,
+      "renewal": 11.62,
+      "total": 41.62,
+      "tier": "Day 1",
+      "expires_at": "2027-01-03T20:03:50Z",
+      "reason": "شركة كاشمير بتستخدم #crowncashmere على لينكدإن، بس مفيش موقع ليها بالاسم.",
+      "flags": [
+        "single_buyer",
+        "thin_market",
+        "new"
+      ],
+      "added_at": "2027-01-01T01:13:00+02:00"
+    },
+    {
+      "domain": "trytoke.com",
+      "price": 15.0,
+      "renewal": 11.62,
+      "total": 26.62,
+      "tier": "Day 2",
+      "expires_at": "2027-01-02T20:01:25Z",
+      "reason": "كان موقع شركة Toke لتوصيل الحشيش المرخّص قبل ما تنقل لـtoke.ai، فبقى تعارض براند.",
+      "flags": [
+        "rejected",
+        "single_buyer"
+      ],
+      "added_at": "2026-12-31T00:57:00+02:00"
+    },
+    {
+      "domain": "pinetoy.com",
+      "price": 15.0,
+      "renewal": 11.62,
+      "total": 26.62,
+      "tier": "Day 2",
+      "expires_at": "2027-01-02T22:30:00Z",
+      "reason": "PINTOY® براند ألعاب خشب مسجل ومعروف، فده تعارض علامة تجارية.",
+      "flags": [
+        "rejected"
+      ],
+      "added_at": "2026-12-31T00:57:00+02:00"
+    },
+    {
+      "domain": "kilvyn.com",
+      "price": 15.0,
+      "renewal": 11.62,
+      "total": 26.62,
+      "tier": "Day 2",
+      "expires_at": "2027-01-02T20:45:19Z",
+      "reason": "فيه شركة YC اسمها Kilvin على kilvin.ai، بس الإملاء مختلف فمش نفس الاسم.",
+      "flags": [
+        "rejected"
+      ],
+      "added_at": "2026-12-31T00:57:00+02:00"
+    },
+    {
+      "domain": "kitquiz.com",
+      "price": 15.0,
+      "renewal": 11.62,
+      "total": 26.62,
+      "tier": "Day 2",
+      "expires_at": "2027-01-02T20:16:25Z",
+      "reason": "Quiz Kit تطبيق Shopify حقيقي على quizkitapp.com، والاسم المقلوب مش برانده.",
+      "flags": [
+        "rejected",
+        "single_buyer"
+      ],
+      "added_at": "2026-12-31T00:57:00+02:00"
+    },
+    {
+      "domain": "loginview.com",
+      "price": 15.0,
+      "renewal": 11.62,
+      "total": 26.62,
+      "tier": "Day 2",
+      "expires_at": "2027-01-02T21:12:37Z",
+      "reason": "الاسم مستخدم كاسم كومبوننت في كود بس، مفيش شركة.",
+      "flags": [
+        "rejected"
+      ],
+      "added_at": "2026-12-31T00:57:00+02:00"
+    },
+    {
+      "domain": "novaquid.com",
+      "price": 15.0,
+      "renewal": 11.62,
+      "total": 26.62,
+      "tier": "Day 2",
+      "expires_at": "2027-01-02T22:30:00Z",
+      "reason": "فيه Nova Payments وQuid، بس مفيش شركة اسمها Nova Quid.",
+      "flags": [
+        "rejected",
+        "thin_market"
+      ],
+      "added_at": "2026-12-31T00:57:00+02:00"
+    },
+    {
+      "domain": "bankingeye.com",
+      "price": 15.0,
+      "renewal": 11.62,
+      "total": 26.62,
+      "tier": "Day 2",
+      "expires_at": "2027-01-02T19:39:35Z",
+      "reason": "فيه B EYE وBankingLENS وFinEye، مفيش Banking Eye.",
+      "flags": [
+        "rejected",
+        "thin_market"
+      ],
+      "added_at": "2026-12-31T00:57:00+02:00"
+    },
+    {
+      "domain": "clearhunter.com",
+      "price": 15.0,
+      "renewal": 11.62,
+      "total": 26.62,
+      "tier": "Day 2",
+      "expires_at": "2027-01-02T20:01:07Z",
+      "reason": "فيه ClearStar وClearCo وClearCheck، مفيش Clear Hunter.",
+      "flags": [
+        "rejected",
+        "thin_market"
+      ],
+      "added_at": "2026-12-31T00:57:00+02:00"
+    },
+    {
+      "domain": "jailpass.com",
+      "price": 15.0,
+      "renewal": 11.62,
+      "total": 26.62,
+      "tier": "Day 2",
+      "expires_at": "2027-01-02T20:04:21Z",
+      "reason": "فيه Jailsoft وJPay وEncartele، مفيش شركة اسمها Jail Pass.",
+      "flags": [
+        "rejected",
+        "thin_market"
+      ],
+      "added_at": "2026-12-31T00:57:00+02:00"
+    },
+    {
+      "domain": "itemcave.com",
+      "price": 15.0,
+      "renewal": 11.62,
+      "total": 26.62,
+      "tier": "Day 2",
+      "expires_at": "2027-01-02T20:04:29Z",
+      "reason": "فيه ItemIQ وItemDash، مفيش Item Cave.",
+      "flags": [
+        "rejected",
+        "thin_market"
+      ],
+      "added_at": "2026-12-31T00:57:00+02:00"
+    },
+    {
+      "domain": "foodkeg.com",
+      "price": 15.0,
+      "renewal": 11.62,
+      "total": 26.62,
+      "tier": "Day 2",
+      "expires_at": "2027-01-02T20:03:13Z",
+      "reason": "فيه King Keg وKool Keg، مفيش Food Keg.",
+      "flags": [
+        "rejected",
+        "thin_market"
+      ],
+      "added_at": "2026-12-31T00:57:00+02:00"
+    },
+    {
+      "domain": "epsilonair.com",
+      "price": 30.0,
+      "renewal": 11.62,
+      "total": 41.62,
+      "tier": "Day 1",
+      "expires_at": "2027-01-03T18:27:35Z",
+      "reason": "فيه مؤسس عنده شركة اسمها Epsilon Air على لينكدإن، بس مفيش موقع شغال ليها.",
+      "flags": [
+        "rejected",
         "single_buyer"
       ],
       "added_at": "2026-12-31T20:57:00+02:00"
     },
     {
-      "domain": "CrownCashmere.com",
-      "price": 30,
+      "domain": "zippedloan.com",
+      "price": 30.0,
       "renewal": 11.62,
       "total": 41.62,
-      "currency": "USD",
       "tier": "Day 1",
-      "expires_at": null,
-      "reason": "CROWN CASHMERE GROUP موجودة على لينكدإن بس مفيش موقع بالاسم",
+      "expires_at": "2027-01-03T17:38:48Z",
+      "reason": "ZipLoan وZippyLoan شغالين بأسماء مختلفة، ومفيش Zipped Loan.",
       "flags": [
+        "rejected",
+        "thin_market"
+      ],
+      "added_at": "2026-12-31T20:57:00+02:00"
+    },
+    {
+      "domain": "curatepath.com",
+      "price": 30.0,
+      "renewal": 11.62,
+      "total": 41.62,
+      "tier": "Day 1",
+      "expires_at": "2027-01-03T17:57:18Z",
+      "reason": "فيه CentraPath وNorthPath، مفيش Curate Path.",
+      "flags": [
+        "rejected",
+        "thin_market"
+      ],
+      "added_at": "2026-12-31T20:57:00+02:00"
+    },
+    {
+      "domain": "leaptai.com",
+      "price": 30.0,
+      "renewal": 11.62,
+      "total": 41.62,
+      "tier": "Day 1",
+      "expires_at": "2027-01-03T18:00:36Z",
+      "reason": "Leapt AI على leapt.io لسه coming soon، ومش نفس الاسم بالظبط.",
+      "flags": [
+        "rejected",
         "single_buyer"
+      ],
+      "added_at": "2026-12-31T20:57:00+02:00"
+    },
+    {
+      "domain": "upsilonbank.com",
+      "price": 30.0,
+      "renewal": 11.62,
+      "total": 41.62,
+      "tier": "Day 1",
+      "expires_at": "2027-01-03T18:27:35Z",
+      "reason": "UpsilonX كريبتو وUpsilon Payments غيّرت اسمها لـPayEz، مفيش Upsilon Bank.",
+      "flags": [
+        "rejected",
+        "thin_market"
+      ],
+      "added_at": "2026-12-31T20:57:00+02:00"
+    },
+    {
+      "domain": "pointclock.com",
+      "price": 30.0,
+      "renewal": 11.62,
+      "total": 41.62,
+      "tier": "Day 1",
+      "expires_at": "2027-01-03T17:10:58Z",
+      "reason": "إضافة كورية صغيرة باسم Point-Clock من غير أسعار واضحة.",
+      "flags": [
+        "rejected",
+        "single_buyer"
+      ],
+      "added_at": "2026-12-31T20:57:00+02:00"
+    },
+    {
+      "domain": "meccapalace.com",
+      "price": 30.0,
+      "renewal": 11.62,
+      "total": 41.62,
+      "tier": "Day 1",
+      "expires_at": "2027-01-03T22:30:00Z",
+      "reason": "أقرب حاجة Raffles Makkah Palace، وده براند مختلف تماماً.",
+      "flags": [
+        "rejected",
+        "thin_market"
+      ],
+      "added_at": "2027-01-01T01:13:00+02:00"
+    },
+    {
+      "domain": "worldroofer.com",
+      "price": 30.0,
+      "renewal": 11.62,
+      "total": 41.62,
+      "tier": "Day 1",
+      "expires_at": "2027-01-03T20:00:32Z",
+      "reason": "فيه World Roofing في نيوجيرسي، بس الاسم مش World Roofer.",
+      "flags": [
+        "rejected",
+        "thin_market"
+      ],
+      "added_at": "2027-01-01T01:13:00+02:00"
+    },
+    {
+      "domain": "anglerarsenal.com",
+      "price": 30.0,
+      "renewal": 11.62,
+      "total": 41.62,
+      "tier": "Day 1",
+      "expires_at": "2027-01-03T19:01:48Z",
+      "reason": "الشركات الشغالة اسمها Anglers Arsenal بالجمع، فالنسخة المفردة مش اسمهم.",
+      "flags": [
+        "rejected",
+        "thin_market"
+      ],
+      "added_at": "2027-01-01T01:13:00+02:00"
+    },
+    {
+      "domain": "furnaceconnect.com",
+      "price": 30.0,
+      "renewal": 11.62,
+      "total": 41.62,
+      "tier": "Day 1",
+      "expires_at": "2027-01-03T19:47:26Z",
+      "reason": "فيه Ares HVAC Connect وFurnaceAC وFurnaceQuote، مفيش Furnace Connect.",
+      "flags": [
+        "rejected",
+        "thin_market"
+      ],
+      "added_at": "2027-01-01T01:13:00+02:00"
+    },
+    {
+      "domain": "tensorprivacy.com",
+      "price": 30.0,
+      "renewal": 11.62,
+      "total": 41.62,
+      "tier": "Day 1",
+      "expires_at": "2027-01-03T19:06:41Z",
+      "reason": "فيه TensorX وTruePrivacy، مفيش Tensor Privacy.",
+      "flags": [
+        "rejected",
+        "thin_market"
+      ],
+      "added_at": "2027-01-01T01:13:00+02:00"
+    },
+    {
+      "domain": "standoutflow.com",
+      "price": 5.0,
+      "renewal": 11.62,
+      "total": 16.62,
+      "tier": "Day 3",
+      "expires_at": "2027-01-01T18:38:22Z",
+      "reason": "فيه Standout.se وStandOut Funnels، مفيش Standout Flow.",
+      "flags": [
+        "rejected",
+        "thin_market"
+      ],
+      "added_at": "2027-01-01T01:13:00+02:00"
+    },
+    {
+      "domain": "beatatelier.com",
+      "price": 30.0,
+      "renewal": 11.62,
+      "total": 41.62,
+      "tier": "Day 1",
+      "expires_at": "2027-01-03T21:29:24Z",
+      "reason": "Beat Atelier اسم أداة داخل Mazmazika، والدومين عليه تحذير من ماسح أمان.",
+      "flags": [
+        "rejected",
+        "thin_market"
       ],
       "added_at": "2027-01-01T01:13:00+02:00"
     }
