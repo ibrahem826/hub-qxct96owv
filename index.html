@@ -105,6 +105,8 @@ main{max-width:1080px;width:100%;margin:0 auto;padding:20px 18px calc(var(--navh
 .stat .k{font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
 .stat .v{font-size:20px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
 .stat .v small{font-size:11.5px;font-weight:600;color:var(--muted);margin-inline-start:3px}
+.valnote{font-size:12px;color:var(--muted);margin:-2px 0 14px;line-height:1.75}
+.wtag{display:inline-block;font-size:10.5px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 7px;margin-inline-start:4px}
 .note-sale{background:var(--wip-bg2);border:1px solid var(--wip-line);border-radius:12px;padding:10px 13px;font-size:12.5px;color:var(--wip2);margin:0 0 16px;line-height:1.7}
 
 /* toolbar */
@@ -811,6 +813,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
         <h1 class="h1">الدومينات</h1>
         <p class="sub1" id="domSub"></p>
         <div class="stats" id="stats"></div>
+        <div class="valnote" id="valNote" hidden></div>
         <div class="note-sale">في كل داش بورد: الدومين المعروض للبيع مكتوب في مكان واضح، وموقع كل شركة في عمود منفصل «موقع الشركة» — ومفيش شركة في الجدول مالكة الدومين اللي بنبيعه.</div>
         <div class="tools">
           <div class="searchwrap">
@@ -1121,7 +1124,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2026-12-31a";
+  var APP_BUILD="2026-12-31b";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -1509,6 +1512,10 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
       statHTML("قيد الإنشاء",t.wip)+
       statHTML("شركات في الداش بوردات",t.comp)+
       statHTML("شركات في بحث المشتريين",(t.buyers==null?"—":t.buyers));
+    var V=(payload&&payload.valuation)||null;
+    if(V) el("stats").innerHTML+=statHTML(V.headline,"$"+num(V.total));
+    var vn=el("valNote");
+    if(vn){ if(V){ vn.hidden=false; vn.textContent=V.note+" · آخر تقدير "+(fmtDate(V.updated)||"—") } else { vn.hidden=true } }
     el("domSub").textContent=t.ready+" داش بورد جاهزة · "+t.wip+" قيد الإنشاء · "+t.comp+" شركة في الداش بوردات"+
       (t.buyers==null?"":" · "+t.buyers+" شركة في بحث المشتريين");
     el("cAll").textContent=t.total; el("cReady").textContent=t.ready; el("cWip").textContent=t.wip;
@@ -2237,7 +2244,14 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
     var tiers={1:0,2:0,3:0};
     cos.forEach(function(c){ var n=(String(c.t||"").match(/(\d)/)||[,0])[1]; if(tiers[n]!=null) tiers[n]++ });
     var ok=cos.filter(function(c){return c.et==="✅"}).length;
-    var rows=
+    var V=(payload&&payload.valuation)||null;
+    var vr=(V&&V.rows)?(V.rows[String(d.d).toLowerCase()]||null):null;
+    var valRows=vr?(
+      '<div class="prow"><span class="k">التقدير السوقي</span><span><b>$'+num(vr.v)+'</b>'+(vr.wholesale?'<span class="wtag">wholesale</span>':'')+'</span></div>'+
+      '<div class="prow"><span class="k">ملاحظة</span><span>'+(vr.why?esc(vr.why)+' — ':'')+(vr.wholesale?V.wholesaleNote+' · ':'')+V.detail+
+        (vr.tm?' · '+V.tmNote:'')+'</span></div>'
+    ):'';
+    var rows=valRows+
       '<div class="prow"><span class="k">حالة الداش بورد</span><span>'+(d.s==="ready"?"جاهزة":"قيد الإنشاء")+'</span></div>'+
       '<div class="prow"><span class="k">عدد الشركات المستهدفة</span><span>'+cos.length+'</span></div>'+
       '<div class="prow"><span class="k">التوزيع على الطبقات</span><span>الطبقة 1: '+tiers[1]+' · الطبقة 2: '+tiers[2]+' · الطبقة 3: '+tiers[3]+'</span></div>'+
