@@ -1139,7 +1139,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2027-01-01a";
+  var APP_BUILD="2027-01-01b";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -1527,7 +1527,8 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
       '<div class="wh"><span class="wn ltr">'+esc(it.domain)+'</span><span class="stage a">'+esc(it.tier||"مراجعة")+'</span></div>'+
       '<div class="wrow"><span class="k">السعر</span><span><b>'+total+'</b>'+(money.length?' <span style="font-size:11px;color:var(--muted)">('+money.join(" + ")+')</span>':'')+'</span></div>'+
       '<div class="wrow"><span class="k">ينتهي</span><span>'+wlWhen(it.expires_at)+'</span></div>'+
-      '<div class="wrow"><span class="k">ليه تحت المراقبة</span><span>'+(it.reason?esc(it.reason):"—")+flags+'</span></div>'+
+      '<div class="wrow"><span class="k">ليه تحت المراقبة</span><span>'+(it.reason?esc(it.reason):"—")+'</span></div>'+
+      (flags?'<div class="wrow"><span class="k">الحالة</span><span>'+flags+'</span></div>':'')+
       '<div class="wrow"><span class="k">أُضيف</span><span>'+wlWhen(it.added_at)+'</span></div>'+
     '</div>';
   }
