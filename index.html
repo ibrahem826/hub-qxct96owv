@@ -323,6 +323,13 @@ body.dashing main{padding-bottom:20px}
 .wgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 .wlnote{background:var(--wip-bg);border:1px solid var(--wip-line);color:var(--wip3);border-radius:12px;padding:9px 12px;font-size:12px;line-height:1.7;margin:0 0 12px}
 .wlflag{display:inline-block;font-size:10.5px;font-weight:700;border:1px solid var(--wip-line);color:var(--wip);border-radius:999px;padding:1px 8px;margin-inline-start:6px}
+.wlbox{margin:0 0 18px;padding-top:2px}
+.wlh{font-size:15px;margin:2px 0 10px}
+.wlh span{font-size:12px;font-weight:600;color:var(--muted)}
+.wlline{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:12px 0 16px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--muted);font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit}
+.wlline:hover{border-color:var(--gold);color:var(--ink)}
+.wlline b{color:var(--ink);font-weight:700}
+.wlline-go{color:var(--gold);font-weight:700;white-space:nowrap}
 .wlmore{display:block;width:100%;margin:12px 0 0;padding:11px 14px;border:1px dashed var(--line2);border-radius:12px;background:var(--card);color:var(--muted);font-size:12.5px;font-weight:600;cursor:pointer;text-align:center}
 .wlmore:hover{border-color:var(--gold);color:var(--ink)}
 .wcard.quiet{background:var(--soft2);box-shadow:none;border-color:var(--line)}
@@ -822,12 +829,10 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
           </div>
         </div>
         <div class="stats" id="homeStats"></div>
-        <h3 style="font-size:15px;margin:20px 0 10px">تحت المراقبة <span id="wlN" style="font-size:12px;font-weight:600;color:var(--muted)"></span></h3>
-        <div class="wlnote">أسماء تحت المراقبة — مش توصيات شراء. بتتحدّث لوحدها مع كل دورة فحص، والاسم اللي بينتهي بيشيل نفسه من القايمة.</div>
-        <div class="wgrid" id="wlList"></div>
-        <button class="wlmore" id="wlMore" type="button" hidden></button>
-        <div class="wgrid" id="wlListRej" hidden></div>
-        <div class="cocount" id="wlUpd" style="margin:8px 0 16px"></div>
+        <button class="wlline" id="wlLine" type="button" data-go="buy">
+          <span>تحت المراقبة · <b id="wlLineN">—</b></span>
+          <span class="wlline-go">افتح قسم الشراء ←</span>
+        </button>
         <h3 style="font-size:15px;margin:4px 0 10px">آخر الداش بوردات الجاهزة</h3>
         <div class="list" id="homeList"></div>
       </section>
@@ -904,6 +909,15 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
       <section class="view" id="v-buy" hidden>
         <h1 class="h1">الشراء</h1>
         <p class="sub1">افحص اسم قبل ما تشتريه، وتابع أسماء مستنية تنزل — كل رقم من RDAP ومكتوب بتاريخه.</p>
+
+        <div class="wlbox">
+          <h3 class="wlh">تحت المراقبة <span id="wlN"></span></h3>
+          <div class="wlnote">أسماء تحت المراقبة — مش توصيات شراء. بتتحدّث لوحدها مع كل دورة فحص، والاسم اللي بينتهي بيشيل نفسه من القايمة.</div>
+          <div class="wgrid" id="wlList"></div>
+          <button class="wlmore" id="wlMore" type="button" hidden></button>
+          <div class="wgrid" id="wlListRej" hidden></div>
+          <div class="cocount" id="wlUpd"></div>
+        </div>
 
         <div class="buyseg" id="buySeg" role="tablist" aria-label="أقسام الشراء">
           <span id="buySegInd" aria-hidden="true"></span>
@@ -1148,7 +1162,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2027-01-01d";
+  var APP_BUILD="2027-01-01e";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -1559,6 +1573,8 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
     var cand=all.filter(function(i){return !isRej(i)}).sort(byExp);
     var rej=all.filter(isRej).sort(byExp);
     var n=el("wlN"); if(n) n.textContent=cand.length?("· "+cand.length+" اسم"):"";
+    var ln=el("wlLineN");
+    if(ln) ln.textContent=(cand.length+" "+(cand.length===1?"اسم":"أسماء"))+(rej.length?(" + "+rej.length+" مرفوض"):"");
     var u=el("wlUpd");
     if(u) u.textContent=(WLDATA&&WLDATA.updated)?("آخر تحديث للقايمة: "+wlWhen(WLDATA.updated)):"";
     host.innerHTML=cand.length?cand.map(function(i){return wlCard(i,false)}).join("")
