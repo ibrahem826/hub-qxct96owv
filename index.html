@@ -1161,7 +1161,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2027-01-01g";
+  var APP_BUILD="2027-01-01h";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -2055,7 +2055,9 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
         if(m!=null) parts.push('<bdi dir="ltr">'+num(m)+' .com</bdi>');
         if(k!=null) parts.push(num(k)+" قصير/نمط");
         fun.hidden=false;
-        fun.innerHTML='آخر فحص: '+dtTxt+(parts.length?' — '+parts.join("، "):'');
+        var carried=(f.carried===true||!!f.carried_from);
+        var carryTxt=carried?(' · الأسعار منقولة من آخر فحص متأكد'+(f.carried_from?(' ('+fmtClock(f.carried_from)+')'):'')):'';
+        fun.innerHTML='آخر فحص: '+dtTxt+(parts.length?' — '+parts.join("، "):'')+carryTxt;
       }
     }
   }
