@@ -330,6 +330,19 @@ body.dashing main{padding-bottom:20px}
 .wlline:hover{border-color:var(--gold);color:var(--ink)}
 .wlline b{color:var(--ink);font-weight:700}
 .wlline-go{color:var(--gold);font-weight:700;white-space:nowrap}
+.wlopen{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin-top:10px;padding:9px 12px;border:1px solid var(--line2);border-radius:10px;background:var(--soft2);color:var(--ink);font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
+.wlopen:hover{border-color:var(--gold)}
+.wlchev{color:var(--muted);font-size:14px;line-height:1;transition:transform .18s}
+.wlopen.on .wlchev{transform:rotate(90deg)}
+.wlpanel{margin-top:10px;border-top:1px dashed var(--line2);padding-top:10px}
+.wlp-head{font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:8px}
+.wlbuy{border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-bottom:8px;background:var(--card)}
+.wlbuy:last-child{margin-bottom:0}
+.wlb-n{font-size:12.5px;font-weight:700;margin-bottom:3px}
+.wlbuy .wrow{font-size:11.5px;padding:4px 0}
+.wllink{color:var(--info);text-decoration:none;word-break:break-all}
+.wllink:hover{text-decoration:underline}
+.wlp-empty{font-size:12px;color:var(--muted);padding:4px 0}
 .wlmore{display:block;width:100%;margin:12px 0 0;padding:11px 14px;border:1px dashed var(--line2);border-radius:12px;background:var(--card);color:var(--muted);font-size:12.5px;font-weight:600;cursor:pointer;text-align:center}
 .wlmore:hover{border-color:var(--gold);color:var(--ink)}
 .wcard.quiet{background:var(--soft2);box-shadow:none;border-color:var(--line)}
@@ -1161,7 +1174,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2027-01-01i";
+  var APP_BUILD="2027-01-01j";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -1539,6 +1552,49 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
     var t=new Date(it.expires_at).getTime();
     return isNaN(t)?true:t>Date.now();              /* expired names drop off by themselves */
   }
+  function wlBuyersList(it){
+    var arr=(it&&Array.isArray(it.buyers))?it.buyers.filter(Boolean):[];
+    return arr.map(function(b){
+      if(typeof b==="string") b={company:b};
+      var name=b.company||b.name||b.company_name||b.brand||b.title||"شركة";
+      var url=b.url||b.site||b.website||b.link||b.home||"";
+      var why=b.why||b.reason||b.fit||b.note||b.why_fit||b.why_this||"";
+      var contact=b.contact||b.email||b.form||b.contact_route||b.contact_url||b.route||"";
+      var ctype=b.contact_type||b.ctype||"";
+      if(contact&&typeof contact==="object"){ ctype=ctype||contact.type||""; contact=contact.value||contact.url||contact.email||"" }
+      if(url&&typeof url==="object") url=url.value||url.url||"";
+      var site=url?('<a class="wllink ltr" href="'+esc(String(url))+'" target="_blank" rel="noopener noreferrer">'+esc(String(url).replace(/^https?:\/\//,"").slice(0,42))+'</a>'):'<span style="color:var(--muted)">—</span>';
+      var c=contact?('<span class="ltr">'+esc(String(contact))+'</span>'+(ctype?' <span class="wlq">'+esc(String(ctype))+'</span>':'')):'<span style="color:var(--muted)">—</span>';
+      return '<div class="wlbuy">'+
+        '<div class="wlb-n">'+esc(String(name))+'</div>'+
+        '<div class="wrow"><span class="k">الموقع</span><span>'+site+'</span></div>'+
+        '<div class="wrow"><span class="k">طريقة التواصل</span><span>'+c+'</span></div>'+
+        (why?'<div class="wrow"><span class="k">ليه يناسب</span><span>'+esc(String(why))+'</span></div>':'')+
+      '</div>';
+    }).join("");
+  }
+  function wlPanelHTML(it){
+    var arr=(it&&Array.isArray(it.buyers))?it.buyers.filter(Boolean):[];
+    if(!arr.length) return '<div class="wlp-empty">مفيش شركة حقيقية اتلقت للاسم ده.</div>';
+    return '<div class="wlp-head">الشركات اللي الاسم يناسبها <span>· '+arr.length+'</span></div>'+wlBuyersList(it);
+  }
+  function wlFind(dom){
+    var items=(WLDATA&&WLDATA.items)||[];
+    for(var i=0;i<items.length;i++){ if(String(items[i].domain||"").toLowerCase()===String(dom||"").toLowerCase()) return items[i] }
+    return null;
+  }
+  function wlCardClick(e){
+    var b=e.target&&e.target.closest?e.target.closest("[data-wlopen]"):null;
+    if(!b) return;
+    var card=b.closest?b.closest(".wcard"):null; if(!card) return;
+    var panel=card.querySelector(".wlpanel"); if(!panel) return;
+    if(panel.hidden){
+      panel.innerHTML=wlPanelHTML(wlFind(b.getAttribute("data-wlopen"))||{});
+      panel.hidden=false; b.classList.add("on"); b.setAttribute("aria-expanded","true");
+    }else{
+      panel.hidden=true; b.classList.remove("on"); b.setAttribute("aria-expanded","false");
+    }
+  }
   function wlCard(it,quiet){
     var money=[];
     if(it.price!=null) money.push("$"+num(it.price));
@@ -1556,6 +1612,9 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
       '<div class="wrow"><span class="k">'+(quiet?"سبب الرفض":"ليه تحت المراقبة")+'</span><span>'+(it.reason?esc(it.reason):"—")+'</span></div>'+
       ((flags&&!quiet)?'<div class="wrow"><span class="k">الحالة</span><span>'+flags+'</span></div>':'')+
       '<div class="wrow"><span class="k">أُضيف</span><span>'+wlWhen(it.added_at)+'</span></div>'+
+      (quiet?"":('<button class="wlopen" type="button" data-wlopen="'+esc(it.domain)+'" aria-expanded="false"><span>الشركات'+
+        ((it.buyers&&it.buyers.length)?(' ('+it.buyers.length+')'):' (0)')+'</span><span class="wlchev">›</span></button>'+
+        '<div class="wlpanel" hidden></div>'))+
     '</div>';
   }
   var WLOPEN=false;
@@ -3423,7 +3482,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
     if(el("acBuild")) el("acBuild").textContent=APP_BUILD;
     if(el("buildline")) el("buildline").textContent=APP_BUILD;
     showSplashOff(); el("gate").hidden=true; el("app").hidden=false;
-    renderStats(); render(); renderCompanies(); renderHome(); renderReports(); renderAccount(); renderWatch(); loadCloseouts(); loadStrength(); nBoot(); applyRoute(); try{ autoStart() }catch(e){} try{ loadBuyers() }catch(e){} try{ var wm=el("wlMore"); if(wm) wm.onclick=wlToggle; loadWatchLive() }catch(e){}
+    renderStats(); render(); renderCompanies(); renderHome(); renderReports(); renderAccount(); renderWatch(); loadCloseouts(); loadStrength(); nBoot(); applyRoute(); try{ autoStart() }catch(e){} try{ loadBuyers() }catch(e){} try{ var wm=el("wlMore"); if(wm) wm.onclick=wlToggle; var wl0=el("wlList"); if(wl0) wl0.onclick=wlCardClick; loadWatchLive() }catch(e){}
     function pinTop(){ try{ document.body.scrollTop=0; document.documentElement.scrollTop=0; window.scrollTo(0,0) }catch(e){} }
     pinTop();
     setTimeout(pinTop,0); setTimeout(pinTop,120); setTimeout(pinTop,400);
