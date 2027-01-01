@@ -332,6 +332,7 @@ body.dashing main{padding-bottom:20px}
 .wlline-go{color:var(--gold);font-weight:700;white-space:nowrap}
 .wlopen{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin-top:10px;padding:9px 12px;border:1px solid var(--line2);border-radius:10px;background:var(--soft2);color:var(--ink);font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
 .wlopen:hover{border-color:var(--gold)}
+.wlopen.quiet{background:var(--card);border-color:var(--line);color:var(--muted);font-weight:600;margin-top:8px}
 .wlchev{color:var(--muted);font-size:14px;line-height:1;transition:transform .18s}
 .wlopen.on .wlchev{transform:rotate(90deg)}
 .wlpanel{margin-top:10px;border-top:1px dashed var(--line2);padding-top:10px}
@@ -1174,7 +1175,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2027-01-01j";
+  var APP_BUILD="2027-01-01k";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -1612,9 +1613,9 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
       '<div class="wrow"><span class="k">'+(quiet?"سبب الرفض":"ليه تحت المراقبة")+'</span><span>'+(it.reason?esc(it.reason):"—")+'</span></div>'+
       ((flags&&!quiet)?'<div class="wrow"><span class="k">الحالة</span><span>'+flags+'</span></div>':'')+
       '<div class="wrow"><span class="k">أُضيف</span><span>'+wlWhen(it.added_at)+'</span></div>'+
-      (quiet?"":('<button class="wlopen" type="button" data-wlopen="'+esc(it.domain)+'" aria-expanded="false"><span>الشركات'+
+      ('<button class="wlopen'+(quiet?" quiet":"")+'" type="button" data-wlopen="'+esc(it.domain)+'" aria-expanded="false"><span>الشركات'+
         ((it.buyers&&it.buyers.length)?(' ('+it.buyers.length+')'):' (0)')+'</span><span class="wlchev">›</span></button>'+
-        '<div class="wlpanel" hidden></div>'))+
+        '<div class="wlpanel" hidden></div>')+
     '</div>';
   }
   var WLOPEN=false;
