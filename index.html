@@ -1212,7 +1212,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2027-01-01m";
+  var APP_BUILD="2027-01-01n";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -1229,6 +1229,8 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
   function fmtDate(s){ if(!s) return ""; var p=String(s).split("-"); if(p.length<3) return s;
     var y=+p[0],m=+p[1],d=+p[2]; if(!y||!m||m<1||m>12) return s; return d+" "+MONTHS[m-1]+" "+y }
   function num(n){ return (+n||0).toLocaleString("en-US") }
+  /* display-only: the dot before the extension is shown as an asterisk; ids and links keep the real dot */
+  function dn(s){ s=String(s==null?"":s); var i=s.indexOf("."); return i<0?s:(s.slice(0,i)+"*"+s.slice(i+1)) }
   /* "آخر فحص" carries the Cairo clock when the source has a time, and the date alone when it does not */
   function fmtClock(v){
     if(!v) return "";
@@ -1644,7 +1646,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
       ? '<span class="wlq">اترفض</span>'
       : '<span class="stage a">'+esc(it.tier||"مراجعة")+'</span>';
     return '<div class="wcard'+(quiet?" quiet":"")+'">'+
-      '<div class="wh"><span class="wn ltr">'+esc(it.domain)+'</span>'+head+'</div>'+
+      '<div class="wh"><span class="wn ltr">'+esc(dn(it.domain))+'</span>'+head+'</div>'+
       '<div class="wrow"><span class="k">السعر</span><span>'+(quiet?"":"<b>")+total+(quiet?"":"</b>")+(money.length?' <span style="font-size:11px;color:var(--muted)">('+money.join(" + ")+')</span>':'')+'</span></div>'+
       '<div class="wrow"><span class="k">ينتهي</span><span>'+wlWhen(it.expires_at)+'</span></div>'+
       '<div class="wrow"><span class="k">'+(quiet?"سبب الرفض":"ليه تحت المراقبة")+'</span><span>'+(it.reason?esc(it.reason):"—")+'</span></div>'+
@@ -1703,7 +1705,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
       var pr=(r.total!=null?"$"+num(r.total):(r.price!=null?"$"+num(r.price):"—"));
       var on=!!req[d.toLowerCase()];
       var sig=(r.signal||r.why||r.note||r.behind||r.market||r.company||"");
-      return '<div class="wlprow"><div class="wlp-m"><span class="wlp-d ltr">'+esc(d)+'</span>'+
+      return '<div class="wlprow"><div class="wlp-m"><span class="wlp-d ltr">'+esc(dn(d))+'</span>'+
         '<span class="wlp-meta"><b>'+pr+'</b>'+(r.expires_at?(' · ينتهي '+wlWhen(r.expires_at)):'')+'</span>'+
         (sig?'<span class="wlp-sig">'+esc(String(sig))+'</span>':'')+'</div>'+
         '<button class="wlreq'+(on?" on":"")+'" type="button" data-wlreq="'+esc(d)+'" aria-pressed="'+(on?"true":"false")+'">'+(on?"مطلوب ✓":"ابحث عن مشترين")+'</button></div>';
@@ -1795,7 +1797,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
       statHTML("شركات في بحث المشتريين",(t.buyers==null?"—":t.buyers),"","");
     var ready=payload.domains.filter(function(d){return d.s==="ready"}).slice(0,6);
     el("homeList").innerHTML=ready.map(function(d){
-      return '<div class="lrow"><div class="l">'+ICON.globe+'<span class="ltr">'+esc(d.d)+'</span></div>'+
+      return '<div class="lrow"><div class="l">'+ICON.globe+'<span class="ltr">'+esc(dn(d.d))+'</span></div>'+
         '<div class="r">'+(+d.n||0)+' شركة · '+fmtDate(d.u)+'</div></div>';
     }).join("")||'<div class="empty">لسه مفيش داش بورد جاهزة.</div>';
     try{ MOTION.refresh() }catch(e){}
@@ -1872,7 +1874,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
       var ready=d.s==="ready", n=(d.n==null?0:+d.n), upd=fmtDate(d.u);
       return '<div class="dcard">'+
         '<div class="dhead"><span class="pill '+(ready?"ok":"wip")+'">'+(ready?"جاهزة":"قيد الإنشاء")+'</span>'+
-        '<div class="dname">'+ICON.globe+'<span class="ltr">'+esc(d.d)+'</span></div></div>'+
+        '<div class="dname">'+ICON.globe+'<span class="ltr">'+esc(dn(d.d))+'</span></div></div>'+
         '<div class="meta">'+
           '<div><div class="k">'+ICON.building+'عدد الشركات</div><div class="v'+(n?"":" dim")+'">'+(n? n+" شركة":"—")+'</div></div>'+
           '<div><div class="k">'+ICON.cal+'آخر تحديث</div><div class="v'+(upd?"":" dim")+'">'+(upd||"—")+'</div></div>'+
@@ -2132,7 +2134,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
       pf.forEach(function(d){
         var cos=(payload.cos&&payload.cos[d.d])||[];
         var tiers={1:0,2:0,3:0}; cos.forEach(function(c){ var n=(String(c.t||"").match(/(\d)/)||[,0])[1]; if(tiers[n]!=null) tiers[n]++ });
-        head+='<div class="wcard"><div class="wh"><span class="wn ltr">'+esc(d.d)+'</span><span class="stage n">في محفظتك</span></div>'+
+        head+='<div class="wcard"><div class="wh"><span class="wn ltr">'+esc(dn(d.d))+'</span><span class="stage n">في محفظتك</span></div>'+
           '<div class="wrow"><span class="k">عدد الشركات المستهدفة</span><span>'+cos.length+'</span></div>'+
           '<div class="wrow"><span class="k">التوزيع على الطبقات</span><span>الطبقة 1: '+tiers[1]+' · الطبقة 2: '+tiers[2]+' · الطبقة 3: '+tiers[3]+'</span></div>'+
           '<div class="wrow"><span class="k">Ask / Floor</span><span>'+(d.ask?num(d.ask)+"$":"—")+' / '+(d.floor?num(d.floor)+"$":"—")+'</span></div>'+
@@ -2327,7 +2329,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
       if(i.ends){ var ms=new Date(i.ends).getTime()-now;
         if(ms>0){ var hh=Math.floor(ms/36e5), mm=Math.floor((ms%36e5)/6e4);
           left=(hh>24? (Math.floor(hh/24)+" يوم") : (hh? hh+" ساعة " : "")+mm+" دقيقة") } }
-      return '<div class="wcard cl"><div class="clhead"><span class="wn ltr">'+esc(i.disp||i.n)+'</span><span class="chev">▾</span></div>'+
+      return '<div class="wcard cl"><div class="clhead"><span class="wn ltr">'+esc(dn(i.disp||i.n))+'</span><span class="chev">▾</span></div>'+
         '<div class="clbody">'+
         '<div class="wh" style="margin-bottom:2px"><span class="stage '+(i.price==null?"":"g")+'">'+(i.price==null?"سعر غير متاح":num(i.price)+"$")+'</span>'+
         (i.tier?'<span class="stage a">'+esc(i.tier)+'</span>':'')+'</div>'+
@@ -2468,7 +2470,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
     /* Arabic counts: 3-10 takes the plural, 11+ takes the singular */
     var liveAr = live===1?'موقع واحد شغال':(live===2?'موقعين شغالين':(live<=10? num(live)+' مواقع شغالة':num(live)+' موقع شغال'));
     var regAr = reg===1?'امتداد واحد':(reg===2?'امتدادين':(reg<=10? num(reg)+' امتدادات':num(reg)+' امتداد'));
-    var t='«'+esc(d.d)+'» ';
+    var t='«'+esc(dn(d.d))+'» ';
     if(live>=1 && reg>=3) t+='الاسم متداول فعلاً: محجوز في '+regAr+' و'+liveAr+' بالاسم ده';
     else if(live>=1) t+='الاسم متداول فعلاً: '+liveAr+' بالاسم ده';
     else t+='الاسم محجوز في '+regAr;
@@ -2549,7 +2551,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
       '<div class="prow"><span class="k">آخر تحديث للملف</span><span>'+(fmtDate(d.u)||"—")+'</span></div>';
     el("pgBody").innerHTML=
       '<div class="pcard">'+
-        '<div class="pname ltr">'+esc(d.d)+'</div>'+
+        '<div class="pname ltr">'+esc(dn(d.d))+'</div>'+
         '<div class="sub" style="color:var(--muted);font-size:12.5px;margin-top:4px">صفحة الدومين — أرقام بمصادرها وتواريخها</div>'+
         '<div class="pgrid">'+
           '<div class="pnum"><div class="k">امتدادات مسجّلة</div><div class="v">'+strengthV(d,"reg")+'</div><div class="at">آخر فحص: '+(strDate(d)||"—")+'</div></div>'+
@@ -2585,7 +2587,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
         '<td data-l="الطبقة"><span class="pill t'+tn+'">'+esc(c.t||"—")+'</span></td>'+
         '<td data-l="البلد">'+esc(c.c||"—")+'</td>'+
         '<td data-l="Ask / Floor"><b>'+num(c.a)+'$</b><div class="small">Floor '+num(c.f)+'$</div></td>'+
-        '<td data-l="الدومين المعروض" class="ltr">'+esc(r.dom)+'</td>'+
+        '<td data-l="الدومين المعروض" class="ltr">'+esc(dn(r.dom))+'</td>'+
         '<td data-l="موقع الشركة">'+site+'</td>'+
         '<td data-l="صانع القرار">'+esc(c.dm||"—")+(c.r?'<span class="dim"> · '+esc(c.r)+'</span>':'')+'</td>'+
         '<td data-l="الإيميل" class="ltr">'+(ph?'<span class="dim">غير مؤكد</span>':'<span dir="ltr">'+esc(em)+'</span>')+
@@ -2626,7 +2628,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
       var list=cos[d.d]||[], a=0,f=0,ok=0,un=0;
       list.forEach(function(c){ if(c.a) a+=+c.a; if(c.f) f+=+c.f; if(c.et==="✅") ok++; else un++ });
       var n=list.length||1;
-      return '<tr><td data-l="الدومين"><div class="co ltr">'+esc(d.d)+'</div></td>'+
+      return '<tr><td data-l="الدومين"><div class="co ltr">'+esc(dn(d.d))+'</div></td>'+
         '<td data-l="الشركات">'+list.length+'</td>'+
         '<td data-l="متوسط Ask">'+num(Math.round(a/n))+'$</td>'+
         '<td data-l="متوسط Floor">'+num(Math.round(f/n))+'$</td>'+
