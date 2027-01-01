@@ -1148,7 +1148,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2027-01-01c";
+  var APP_BUILD="2027-01-01d";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -1511,7 +1511,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
     return '<div class="stat"><div class="k">'+(icon||"")+k+'</div><div class="v">'+v+(small?' <small>'+small+'</small>':'')+'</div></div>';
   }
 
-  /* ---------- live watch list: names the watcher reviewed, refreshed from /watchlist.json ---------- */
+  /* ---------- live watch list: names the watcher reviewed, carried inside the encrypted bundle (payload.watchlist) ---------- */
   var WLDATA=null, WLERR="";
   var WLFLAG={single_buyer:"مشتري واحد",thin_market:"سوق ضيق",unverified:"اهتمام غير مؤكد",rejected:"عدّى معيار البيك",new:"جديد",price_drop:"السعر نزل"};
   function wlWhen(s){
@@ -1572,10 +1572,10 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
     if(hostR){ hostR.innerHTML=rej.map(function(i){return wlCard(i,true)}).join(""); hostR.hidden=!(rej.length&&WLOPEN) }
   }
   function loadWatchLive(){
-    return fetch("/watchlist.json?cb="+Date.now(),{cache:"no-store"})
-      .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json() })
-      .then(function(j){ WLDATA=j||null; WLERR=""; renderWatchLive(); return true })
-      .catch(function(){ WLERR="تعذّر تحميل قايمة المراقبة — هيتعاد المحاولة تلقائيًا."; renderWatchLive(); return false });
+    try{ WLDATA=(payload&&payload.watchlist)||null; WLERR="" }catch(e){ WLDATA=null }
+    if(!WLDATA) WLERR="قايمة المراقبة جوه الباقة المشفّرة — مش موجودة في النسخة دي.";
+    renderWatchLive();
+    return Promise.resolve(!!WLDATA);
   }
 
   function renderHome(){
@@ -3001,6 +3001,17 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
       return new Response(st).text().then(function(t){ return JSON.parse(t) });
     });
   }
+  function autoOpenHub(txt){
+    var m=txt.match(/window\.__HUB__\s*=\s*(\{[\s\S]*\})\s*;?\s*$/);
+    if(!m) return Promise.reject(new Error("no hub payload"));
+    var d=JSON.parse(m[1]);
+    if(!d||!d.ct) return Promise.reject(new Error("no ct"));
+    return crypto.subtle.decrypt({name:"AES-GCM",iv:b64d(d.iv)},DEK,b64d(d.ct)).then(function(buf){
+      if(!d.gz) return JSON.parse(new TextDecoder().decode(buf));
+      var st=new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"));
+      return new Response(st).text().then(function(t){ return JSON.parse(t) });
+    });
+  }
   function autoApply(){
     if(!payload) return Promise.resolve(false);
     var changed=false;
@@ -3013,15 +3024,18 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
       }
       AUTOHASH.strength=h;
     }));
-    jobs.push(autoGet("/watchlist.json").then(function(txt){
+    jobs.push(autoGet("/hub-data.js").then(function(txt){
       if(!txt) return;
       var h=autoHash(txt);
-      if(AUTOHASH.watchlive===h) return;
-      AUTOHASH.watchlive=h;
-      try{ WLDATA=JSON.parse(txt) }catch(e){ return }
-      WLERR="";
-      autoWithScroll(function(){ renderWatchLive() });
-      changed=true;
+      if(AUTOHASH.hub===h) return;
+      AUTOHASH.hub=h;
+      return autoOpenHub(txt).then(function(p){
+        if(p&&p.watchlist){
+          WLDATA=p.watchlist; WLERR="";
+          autoWithScroll(function(){ renderWatchLive() });
+          changed=true;
+        }
+      }).catch(function(){});
     }));
     jobs.push(autoGet("/build.json").then(function(txt){
       if(!txt) return;
