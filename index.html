@@ -1175,7 +1175,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2027-01-01k";
+  var APP_BUILD="2027-01-01l";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -3483,7 +3483,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
     if(el("acBuild")) el("acBuild").textContent=APP_BUILD;
     if(el("buildline")) el("buildline").textContent=APP_BUILD;
     showSplashOff(); el("gate").hidden=true; el("app").hidden=false;
-    renderStats(); render(); renderCompanies(); renderHome(); renderReports(); renderAccount(); renderWatch(); loadCloseouts(); loadStrength(); nBoot(); applyRoute(); try{ autoStart() }catch(e){} try{ loadBuyers() }catch(e){} try{ var wm=el("wlMore"); if(wm) wm.onclick=wlToggle; var wl0=el("wlList"); if(wl0) wl0.onclick=wlCardClick; loadWatchLive() }catch(e){}
+    renderStats(); render(); renderCompanies(); renderHome(); renderReports(); renderAccount(); renderWatch(); loadCloseouts(); loadStrength(); nBoot(); applyRoute(); try{ autoStart() }catch(e){} try{ loadBuyers() }catch(e){} try{ var wm=el("wlMore"); if(wm) wm.onclick=wlToggle; var wl0=el("wlList"); if(wl0) wl0.onclick=wlCardClick; var wl1=el("wlListRej"); if(wl1) wl1.onclick=wlCardClick; loadWatchLive() }catch(e){}
     function pinTop(){ try{ document.body.scrollTop=0; document.documentElement.scrollTop=0; window.scrollTo(0,0) }catch(e){} }
     pinTop();
     setTimeout(pinTop,0); setTimeout(pinTop,120); setTimeout(pinTop,400);
