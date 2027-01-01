@@ -910,6 +910,13 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
         <h1 class="h1">الشراء</h1>
         <p class="sub1">افحص اسم قبل ما تشتريه، وتابع أسماء مستنية تنزل — كل رقم من RDAP ومكتوب بتاريخه.</p>
 
+        <div class="buyseg" id="buySeg" role="tablist" aria-label="أقسام الشراء">
+          <span id="buySegInd" aria-hidden="true"></span>
+          <button class="bseg on" type="button" role="tab" aria-selected="true" data-bs="close">الكلوز أوت <b id="bsN-close"></b></button>
+          <button class="bseg" type="button" role="tab" aria-selected="false" data-bs="watch">قايمة المراقبة <b id="bsN-watch"></b></button>
+          <button class="bseg" type="button" role="tab" aria-selected="false" data-bs="chk">فحص الاسم</button>
+        </div>
+
         <div class="wlbox">
           <h3 class="wlh">تحت المراقبة <span id="wlN"></span></h3>
           <div class="wlnote">أسماء تحت المراقبة — مش توصيات شراء. بتتحدّث لوحدها مع كل دورة فحص، والاسم اللي بينتهي بيشيل نفسه من القايمة.</div>
@@ -917,13 +924,6 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
           <button class="wlmore" id="wlMore" type="button" hidden></button>
           <div class="wgrid" id="wlListRej" hidden></div>
           <div class="cocount" id="wlUpd"></div>
-        </div>
-
-        <div class="buyseg" id="buySeg" role="tablist" aria-label="أقسام الشراء">
-          <span id="buySegInd" aria-hidden="true"></span>
-          <button class="bseg on" type="button" role="tab" aria-selected="true" data-bs="close">الكلوز أوت <b id="bsN-close"></b></button>
-          <button class="bseg" type="button" role="tab" aria-selected="false" data-bs="watch">قايمة المراقبة <b id="bsN-watch"></b></button>
-          <button class="bseg" type="button" role="tab" aria-selected="false" data-bs="chk">فحص الاسم</button>
         </div>
 
         <!-- pane: closeouts (default open) -->
@@ -1162,7 +1162,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2027-01-01e";
+  var APP_BUILD="2027-01-01f";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
