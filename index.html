@@ -1216,7 +1216,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2027-01-01o";
+  var APP_BUILD="2027-01-01p";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -1790,7 +1790,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
     var ln=el("wlLineN");
     if(ln) ln.textContent=(cand.length+" "+(cand.length===1?"اسم":"أسماء"))+(rej.length?(" + "+rej.length+" مرفوض"):"");
     var u=el("wlUpd");
-    if(u) u.textContent=(WLDATA&&WLDATA.updated)?("آخر تحديث للقايمة: "+wlWhen(WLDATA.updated)):"";
+    if(u) u.textContent=((WLDATA&&WLDATA.updated)?("آخر تحديث للقايمة: "+wlWhen(WLDATA.updated)):"")+((WLDATA&&WLDATA.carried)?(" · مصدر الدورة دي فشل، فالأسماء والأسعار من آخر فحص متأكد"):"");
     host.innerHTML=cand.length?cand.map(function(i){return wlCard(i,false)}).join("")
       :'<div class="wcard"><div class="wn">مفيش أسماء تحت المراقبة دلوقتي</div><div class="wrow"><span class="k">'+(WLERR?esc(WLERR):"القايمة بتتحدّث لوحدها مع كل دورة فحص.")+'</span></div></div>';
     var more=el("wlMore"), hostR=el("wlListRej");
@@ -2261,7 +2261,9 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
       var f=CLOSE.funnel;
       if(!f){ fun.hidden=true; fun.innerHTML="" }
       else{
-        var dt=f.checked_at||f.checkedAt||f.date||f.ts||CLOSE.checkedAt||"";
+        var fresh=!!(f.checked_at||f.checkedAt||f.date||f.ts||CLOSE.checkedAt);
+        var carriedF=(f.carried===true||!!f.carried_from);
+        var dt=fresh?(f.checked_at||f.checkedAt||f.date||f.ts||CLOSE.checkedAt):(f.carried_from||"");
         var dtTxt=dt?fmtClock(dt):"—";
         var n=(f.total!=null?f.total:(f.scanned!=null?f.scanned:(f.names!=null?f.names:null)));
         var m=(f.raw_com!=null?f.raw_com:(f.dotcom!=null?f.dotcom:(f.com!=null?f.com:f.dotcom_count)));
@@ -2273,9 +2275,8 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
         if(fl!=null) parts.push(num(fl)+" بعد الفلتر");
         if(k!=null) parts.push(num(k)+" قصير/نمط");
         fun.hidden=false;
-        var carried=(f.carried===true||!!f.carried_from);
-        var carryTxt=carried?(' · الأسعار منقولة من آخر فحص متأكد'+(f.carried_from?(' ('+fmtClock(f.carried_from)+')'):'')):'';
-        fun.innerHTML='آخر فحص: '+dtTxt+(parts.length?' — '+parts.join("، "):'')+carryTxt;
+        var carryTxt=carriedF?(fresh?(' · الأسعار منقولة من آخر فحص متأكد'+(f.carried_from?(' ('+fmtClock(f.carried_from)+')'):'')):(' · المصدر فشل الدورة دي، فالأرقام والأسعار من الفحص ده')):'';
+        fun.innerHTML=(fresh?'آخر فحص: ':'آخر فحص متأكد: ')+dtTxt+(parts.length?' — '+parts.join("، "):'')+carryTxt;
       }
     }
   }
