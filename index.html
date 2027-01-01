@@ -352,7 +352,9 @@ body.dashing main{padding-bottom:20px}
 .wlptools select{height:34px;border:1px solid var(--line2);border-radius:9px;background:var(--card);color:var(--text);padding:0 8px;font-size:12px;font-family:inherit}
 .wlpchk{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);height:34px}
 .wlpList{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
-.wlprow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-bottom:1px solid var(--line);min-width:0}
+.wlprow{padding:9px 11px;border-bottom:1px solid var(--line);min-width:0}
+.wlp-line{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.wlp-acts{display:flex;align-items:center;gap:6px;flex:0 0 auto}
 .wlprow:last-child{border-bottom:0}
 .wlp-m{display:flex;flex-direction:column;gap:2px;min-width:0}
 .wlp-d{font-size:12.5px;font-weight:700;overflow-wrap:anywhere}
@@ -361,6 +363,8 @@ body.dashing main{padding-bottom:20px}
 .wlp-sig{font-size:11px;color:var(--muted);line-height:1.55;overflow-wrap:anywhere}
 .wlreq{flex:0 0 auto;border:1px solid var(--line2);background:var(--soft2);color:var(--ink);border-radius:999px;padding:5px 10px;font-size:10.5px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
 .wlreq.on{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok)}
+.wlpbtn.on{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-fg)}
+.wlprow .wlpanel{margin-top:8px}
 .wlpager{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;font-size:11.5px;color:var(--muted)}
 .wlpager button{border:1px solid var(--line2);background:var(--card);color:var(--ink);border-radius:9px;padding:6px 12px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit}
 .wlpager button[disabled]{opacity:.45;cursor:default}
@@ -1212,7 +1216,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2027-01-01n";
+  var APP_BUILD="2027-01-01o";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -1658,6 +1662,11 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
     '</div>';
   }
   var WLOPEN=false, WLPPAGE=1, WLPQ="", WLPF={price:"",len:"",clean:false}, WLPER=50, WLCAP=2000;
+  function wlFindPool(dom){
+    var p=(WLDATA&&Array.isArray(WLDATA.pool))?WLDATA.pool:[];
+    for(var i=0;i<p.length;i++){ if(String(p[i].domain||"").toLowerCase()===String(dom||"").toLowerCase()) return p[i] }
+    return null;
+  }
   function wlReqAll(){ try{ return JSON.parse(localStorage.getItem("hub_wlreq_v1")||"{}")||{} }catch(e){ return {} } }
   function wlReqSave(o){ try{ localStorage.setItem("hub_wlreq_v1",JSON.stringify(o)) }catch(e){} }
   function wlPoolRows(){
@@ -1705,10 +1714,16 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
       var pr=(r.total!=null?"$"+num(r.total):(r.price!=null?"$"+num(r.price):"—"));
       var on=!!req[d.toLowerCase()];
       var sig=(r.signal||r.why||r.note||r.behind||r.market||r.company||"");
-      return '<div class="wlprow"><div class="wlp-m"><span class="wlp-d ltr">'+esc(dn(d))+'</span>'+
+      var nb=(Array.isArray(r.buyers)?r.buyers.filter(Boolean).length:0);
+      return '<div class="wlprow"><div class="wlp-line"><div class="wlp-m"><span class="wlp-d ltr">'+esc(dn(d))+'</span>'+
         '<span class="wlp-meta"><b>'+pr+'</b>'+(r.expires_at?(' · ينتهي '+wlWhen(r.expires_at)):'')+'</span>'+
         (sig?'<span class="wlp-sig">'+esc(String(sig))+'</span>':'')+'</div>'+
-        '<button class="wlreq'+(on?" on":"")+'" type="button" data-wlreq="'+esc(d)+'" aria-pressed="'+(on?"true":"false")+'">'+(on?"مطلوب ✓":"ابحث عن مشترين")+'</button></div>';
+        '<div class="wlp-acts">'+
+          (nb?('<button class="wlreq wlpbtn" type="button" data-wlpb="'+esc(d)+'" aria-expanded="false">الشركات ('+nb+')</button>'):'')+
+          '<button class="wlreq'+(on?" on":"")+'" type="button" data-wlreq="'+esc(d)+'" aria-pressed="'+(on?"true":"false")+'">'+(on?"مطلوب ✓":"ابحث عن مشترين")+'</button>'+
+        '</div></div>'+
+        (nb?'<div class="wlpanel" hidden></div>':'')+
+      '</div>';
     }).join(""):'<div class="wlp-empty" style="padding:12px">'+(total?("مفيش صفوف مطابقة للفلتر."):("مفيش أسماء في البول لسه — بتوصل من الواتشر مع كل دورة، واللي وراه شركة حقيقية بس هو اللي يظهر."))+'</div>';
     var c=el("wlPCount");
     if(c) c.textContent=all.length?(("ظاهر "+num(all.length)+" من "+num(total))+(total>WLCAP?(" · السقف "+num(WLCAP)):"")):"";
@@ -1745,8 +1760,18 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
     var cp=el("wlReqCopy"); if(cp) cp.onclick=wlReqCopy;
     var list=el("wlPList");
     if(list) list.onclick=function(e){
-      var b=e.target&&e.target.closest?e.target.closest("[data-wlreq]"):null;
-      if(b) wlReqToggle(b.getAttribute("data-wlreq"));
+      var q=e.target&&e.target.closest?e.target.closest("[data-wlreq]"):null;
+      if(q){ wlReqToggle(q.getAttribute("data-wlreq")); return }
+      var b=e.target&&e.target.closest?e.target.closest("[data-wlpb]"):null;
+      if(!b) return;
+      var row=b.closest?b.closest(".wlprow"):null; if(!row) return;
+      var panel=row.querySelector(".wlpanel"); if(!panel) return;
+      if(panel.hidden){
+        panel.innerHTML=wlPanelHTML(wlFindPool(b.getAttribute("data-wlpb"))||{});
+        panel.hidden=false; b.classList.add("on"); b.setAttribute("aria-expanded","true");
+      }else{
+        panel.hidden=true; b.classList.remove("on"); b.setAttribute("aria-expanded","false");
+      }
     };
   }
   function wlToggle(){ WLOPEN=!WLOPEN; renderWatchLive() }

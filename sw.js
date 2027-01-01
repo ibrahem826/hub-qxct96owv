@@ -1,7 +1,7 @@
 /* دكتور دومين — service worker
    network-first for the app shell and data, cache-first for icons.
    Cache name is tied to the build so a new deploy drops the old cache. */
-var VER='2027-01-01n';
+var VER='2027-01-01o';
 var CACHE='hub-'+VER;
 var STATIC=['/manifest.json','/icons/icon-192-v4.png','/icons/icon-512-v4.png','/icons/icon-maskable-512-v4.png'];
 
