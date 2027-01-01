@@ -932,7 +932,6 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
           <div class="cobar" id="coBar"></div>
           <div class="cocount" id="closeCount"></div>
           <div class="wgrid" id="closeList"></div>
-          <div class="revbox" id="coReview" hidden></div>
           <div class="cocount" id="coFunnel" hidden style="margin-top:14px;font-weight:600;color:var(--muted)"></div>
         </div>
 
@@ -1162,7 +1161,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2027-01-01f";
+  var APP_BUILD="2027-01-01g";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -2040,19 +2039,8 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
     })();
   }
   function renderReview(){
-    var box=el("coReview"), fun=el("coFunnel");
-    var list=(CLOSE.review||[]);
-    if(box){
-      if(!list.length){ box.hidden=true; box.innerHTML="" }
-      else{
-        box.hidden=false;
-        box.innerHTML='<div class="revhead"><b>تحت المراجعة</b><span>· '+list.length+'</span></div>'+
-          list.map(function(x){
-            return '<div class="revrow"><span class="revname ltr">'+esc(x.n)+'</span>'+
-              (x.why?'<span class="revwhy">'+esc(x.why)+'</span>':'')+'</div>';
-          }).join("");
-      }
-    }
+    /* the old «تحت المراجعة» box was removed: review names now live only in the watch block */
+    var fun=el("coFunnel");
     if(fun){
       var f=CLOSE.funnel;
       if(!f){ fun.hidden=true; fun.innerHTML="" }
