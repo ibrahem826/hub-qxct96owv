@@ -344,6 +344,28 @@ body.dashing main{padding-bottom:20px}
 .wllink{color:var(--info);text-decoration:none;word-break:break-all}
 .wllink:hover{text-decoration:underline}
 .wlp-empty{font-size:12px;color:var(--muted);padding:4px 0}
+.wlpool{margin-top:14px}
+.wlh2{font-size:13px;margin:0 0 8px;font-weight:700}
+.wlh2 span{font-size:11.5px;font-weight:600;color:var(--muted)}
+.wlptools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.wlptools input[type=search]{flex:1 1 150px;min-width:0;height:34px;border:1px solid var(--line2);border-radius:9px;background:var(--card);color:var(--text);padding:0 10px;font-size:12px;font-family:inherit}
+.wlptools select{height:34px;border:1px solid var(--line2);border-radius:9px;background:var(--card);color:var(--text);padding:0 8px;font-size:12px;font-family:inherit}
+.wlpchk{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);height:34px}
+.wlpList{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.wlprow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-bottom:1px solid var(--line);min-width:0}
+.wlprow:last-child{border-bottom:0}
+.wlp-m{display:flex;flex-direction:column;gap:2px;min-width:0}
+.wlp-d{font-size:12.5px;font-weight:700;overflow-wrap:anywhere}
+.wlp-meta{font-size:11px;color:var(--muted)}
+.wlp-meta b{color:var(--ink);font-weight:700}
+.wlp-sig{font-size:11px;color:var(--muted);line-height:1.55;overflow-wrap:anywhere}
+.wlreq{flex:0 0 auto;border:1px solid var(--line2);background:var(--soft2);color:var(--ink);border-radius:999px;padding:5px 10px;font-size:10.5px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
+.wlreq.on{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok)}
+.wlpager{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;font-size:11.5px;color:var(--muted)}
+.wlpager button{border:1px solid var(--line2);background:var(--card);color:var(--ink);border-radius:9px;padding:6px 12px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit}
+.wlpager button[disabled]{opacity:.45;cursor:default}
+.wlreqbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;font-size:11.5px;color:var(--muted)}
+.wlreqbar button{border:1px solid var(--line2);background:var(--card);color:var(--ink);border-radius:9px;padding:6px 12px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit}
 .wlmore{display:block;width:100%;margin:12px 0 0;padding:11px 14px;border:1px dashed var(--line2);border-radius:12px;background:var(--card);color:var(--muted);font-size:12.5px;font-weight:600;cursor:pointer;text-align:center}
 .wlmore:hover{border-color:var(--gold);color:var(--ink)}
 .wcard.quiet{background:var(--soft2);box-shadow:none;border-color:var(--line)}
@@ -937,6 +959,21 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
           <div class="wgrid" id="wlList"></div>
           <button class="wlmore" id="wlMore" type="button" hidden></button>
           <div class="wgrid" id="wlListRej" hidden></div>
+
+          <div class="wlpool">
+            <h4 class="wlh2">باقي اللي عدّى الفلتر <span id="wlPoolN"></span></h4>
+            <div class="wlptools">
+              <input id="wlPSearch" type="search" placeholder="ابحث بالاسم…" autocomplete="off" dir="ltr" style="text-align:left">
+              <select id="wlPPrice"><option value="">كل الأسعار</option><option value="20">أقل من 20$</option><option value="50">20–50$</option><option value="100">50–100$</option><option value="100+">أكثر من 100$</option></select>
+              <select id="wlPLen"><option value="">كل الأطوال</option><option value="6">≤ 6 حروف</option><option value="10">7–10</option><option value="11+">11+</option></select>
+              <label class="wlpchk"><input type="checkbox" id="wlPClean"> من غير شرطة/أرقام</label>
+            </div>
+            <div class="cocount" id="wlPCount"></div>
+            <div class="wlpList" id="wlPList"></div>
+            <div class="wlpager"><button type="button" id="wlPPrev">السابق</button><span id="wlPPage"></span><button type="button" id="wlPNext">التالي</button></div>
+            <div class="wlreqbar"><span>الأسماء اللي طلبتها <b id="wlReqN"></b></span><button type="button" id="wlReqCopy">انسخ الطلب</button></div>
+          </div>
+
           <div class="cocount" id="wlUpd"></div>
         </div>
 
@@ -1175,7 +1212,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
 <script>document.write('<scr'+'ipt src="hub-data.js?v='+Date.now()+'"><\/scr'+'ipt>');</script>
 <script>
 (function(){
-  var APP_BUILD="2027-01-01l";
+  var APP_BUILD="2027-01-01m";
   var SKEY="hub_session_v2", DAY=86400000, TTL=90*DAY;
   try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
   try{
@@ -1618,7 +1655,98 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
         '<div class="wlpanel" hidden></div>')+
     '</div>';
   }
+  var WLOPEN=false, WLPPAGE=1, WLPQ="", WLPF={price:"",len:"",clean:false}, WLPER=50, WLCAP=2000;
+  function wlReqAll(){ try{ return JSON.parse(localStorage.getItem("hub_wlreq_v1")||"{}")||{} }catch(e){ return {} } }
+  function wlReqSave(o){ try{ localStorage.setItem("hub_wlreq_v1",JSON.stringify(o)) }catch(e){} }
+  function wlPoolRows(){
+    var p=(WLDATA&&Array.isArray(WLDATA.pool))?WLDATA.pool:[];
+    return p.length>WLCAP?p.slice(0,WLCAP):p;
+  }
+  function wlPoolTotal(){
+    var t=(WLDATA&&(WLDATA.pool_total||WLDATA.poolTotal));
+    if(t!=null&&!isNaN(+t)) return +t;
+    return (WLDATA&&Array.isArray(WLDATA.pool))?WLDATA.pool.length:0;
+  }
+  function wlPoolFiltered(){
+    var q=WLPQ.trim().toLowerCase();
+    return wlPoolRows().filter(function(r){
+      if(!r) return false;
+      var d=String(r.domain||"").toLowerCase();
+      if(q&&d.indexOf(q)<0) return false;
+      if(WLPF.price){
+        var v=(r.total!=null?r.total:r.price); v=(v==null?null:+v);
+        if(v==null||isNaN(v)) return false;
+        if(WLPF.price==="20"&&!(v<20)) return false;
+        if(WLPF.price==="50"&&!(v>=20&&v<=50)) return false;
+        if(WLPF.price==="100"&&!(v>50&&v<=100)) return false;
+        if(WLPF.price==="100+"&&!(v>100)) return false;
+      }
+      if(WLPF.len||WLPF.clean){
+        var sld=String(r.domain||"").split(".")[0], L=sld.length;
+        if(WLPF.len==="6"&&!(L<=6)) return false;
+        if(WLPF.len==="10"&&!(L>=7&&L<=10)) return false;
+        if(WLPF.len==="11+"&&!(L>=11)) return false;
+        if(WLPF.clean&&/[-0-9]/.test(sld)) return false;
+      }
+      return true;
+    });
+  }
+  function renderPool(){
+    var host=el("wlPList"); if(!host) return;
+    var all=wlPoolFiltered(), total=wlPoolTotal(), req=wlReqAll();
+    var pages=Math.max(1,Math.ceil(all.length/WLPER));
+    if(WLPPAGE>pages) WLPPAGE=pages;
+    if(WLPPAGE<1) WLPPAGE=1;
+    var slice=all.slice((WLPPAGE-1)*WLPER,WLPPAGE*WLPER);
+    host.innerHTML=slice.length?slice.map(function(r){
+      var d=String(r.domain||"");
+      var pr=(r.total!=null?"$"+num(r.total):(r.price!=null?"$"+num(r.price):"—"));
+      var on=!!req[d.toLowerCase()];
+      var sig=(r.signal||r.why||r.note||r.behind||r.market||r.company||"");
+      return '<div class="wlprow"><div class="wlp-m"><span class="wlp-d ltr">'+esc(d)+'</span>'+
+        '<span class="wlp-meta"><b>'+pr+'</b>'+(r.expires_at?(' · ينتهي '+wlWhen(r.expires_at)):'')+'</span>'+
+        (sig?'<span class="wlp-sig">'+esc(String(sig))+'</span>':'')+'</div>'+
+        '<button class="wlreq'+(on?" on":"")+'" type="button" data-wlreq="'+esc(d)+'" aria-pressed="'+(on?"true":"false")+'">'+(on?"مطلوب ✓":"ابحث عن مشترين")+'</button></div>';
+    }).join(""):'<div class="wlp-empty" style="padding:12px">'+(total?("مفيش صفوف مطابقة للفلتر."):("مفيش أسماء في البول لسه — بتوصل من الواتشر مع كل دورة، واللي وراه شركة حقيقية بس هو اللي يظهر."))+'</div>';
+    var c=el("wlPCount");
+    if(c) c.textContent=all.length?(("ظاهر "+num(all.length)+" من "+num(total))+(total>WLCAP?(" · السقف "+num(WLCAP)):"")):"";
+    var pg=el("wlPPage"); if(pg) pg.textContent="صفحة "+WLPPAGE+" من "+pages;
+    var pv=el("wlPPrev"), nx=el("wlPNext");
+    if(pv) pv.disabled=(WLPPAGE<=1);
+    if(nx) nx.disabled=(WLPPAGE>=pages);
+    var qn=el("wlReqN"), n=Object.keys(req).length;
+    if(qn) qn.textContent=n?("· "+n):"";
+    var pn=el("wlPoolN"); if(pn) pn.textContent=total?("· "+num(total)+" اسم"):"";
+  }
+  function wlReqToggle(dom){
+    var k=String(dom||"").toLowerCase(); if(!k) return;
+    var req=wlReqAll();
+    if(req[k]) delete req[k]; else req[k]=new Date().toISOString();
+    wlReqSave(req); renderPool();
+  }
+  function wlReqCopy(){
+    var req=wlReqAll(), arr=Object.keys(req);
+    if(!arr.length) return;
+    var txt=JSON.stringify(arr);
+    var done=function(){ var b=el("wlReqCopy"); if(!b) return; var t=b.textContent; b.textContent="اتنسخ ✓"; setTimeout(function(){ b.textContent=t },1600) };
+    try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done,done); return } }catch(e){}
+    try{ var ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); done() }catch(e){}
+  }
   var WLOPEN=false;
+  function wlBindPool(){
+    var s=el("wlPSearch"); if(s) s.oninput=function(){ WLPQ=this.value||""; WLPPAGE=1; renderPool() };
+    var pp=el("wlPPrice"); if(pp) pp.onchange=function(){ WLPF.price=this.value; WLPPAGE=1; renderPool() };
+    var pl=el("wlPLen"); if(pl) pl.onchange=function(){ WLPF.len=this.value; WLPPAGE=1; renderPool() };
+    var pc=el("wlPClean"); if(pc) pc.onchange=function(){ WLPF.clean=!!this.checked; WLPPAGE=1; renderPool() };
+    var pv=el("wlPPrev"); if(pv) pv.onclick=function(){ if(WLPPAGE>1){ WLPPAGE--; renderPool(); try{ el("wlPList").scrollIntoView({block:"nearest"}) }catch(e){} } };
+    var nx=el("wlPNext"); if(nx) nx.onclick=function(){ WLPPAGE++; renderPool(); try{ el("wlPList").scrollIntoView({block:"nearest"}) }catch(e){} };
+    var cp=el("wlReqCopy"); if(cp) cp.onclick=wlReqCopy;
+    var list=el("wlPList");
+    if(list) list.onclick=function(e){
+      var b=e.target&&e.target.closest?e.target.closest("[data-wlreq]"):null;
+      if(b) wlReqToggle(b.getAttribute("data-wlreq"));
+    };
+  }
   function wlToggle(){ WLOPEN=!WLOPEN; renderWatchLive() }
   function renderWatchLive(){
     var host=el("wlList"); if(!host) return;
@@ -1645,6 +1773,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
       more.setAttribute("aria-expanded",WLOPEN?"true":"false");
     }
     if(hostR){ hostR.innerHTML=rej.map(function(i){return wlCard(i,true)}).join(""); hostR.hidden=!(rej.length&&WLOPEN) }
+    try{ renderPool() }catch(e){}
   }
   function loadWatchLive(){
     try{ WLDATA=(payload&&payload.watchlist)||null; WLERR="" }catch(e){ WLDATA=null }
@@ -2107,12 +2236,14 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
       else{
         var dt=f.checked_at||f.checkedAt||f.date||f.ts||CLOSE.checkedAt||"";
         var dtTxt=dt?fmtClock(dt):"—";
-        var n=(f.scanned!=null?f.scanned:(f.total!=null?f.total:(f.names!=null?f.names:null)));
-        var m=(f.dotcom!=null?f.dotcom:(f.com!=null?f.com:(f.dotcom_count!=null?f.dotcom_count:(f.raw_com!=null?f.raw_com:(f.filtered_com!=null?f.filtered_com:null)))));
+        var n=(f.total!=null?f.total:(f.scanned!=null?f.scanned:(f.names!=null?f.names:null)));
+        var m=(f.raw_com!=null?f.raw_com:(f.dotcom!=null?f.dotcom:(f.com!=null?f.com:f.dotcom_count)));
+        var fl=(f.filtered_com!=null?f.filtered_com:null);
         var k=(f.short_or_pattern!=null?f.short_or_pattern:(f.short_pattern!=null?f.short_pattern:(f.pattern!=null?f.pattern:(f.short!=null?f.short:null))));
         var parts=[];
-        if(n!=null) parts.push("اتفحص "+num(n)+" اسم");
+        if(n!=null) parts.push("إجمالي المعروض "+num(n)+" اسم");
         if(m!=null) parts.push('<bdi dir="ltr">'+num(m)+' .com</bdi>');
+        if(fl!=null) parts.push(num(fl)+" بعد الفلتر");
         if(k!=null) parts.push(num(k)+" قصير/نمط");
         fun.hidden=false;
         var carried=(f.carried===true||!!f.carried_from);
@@ -3483,7 +3614,7 @@ html[data-theme="dark"] .bcopy{color:var(--gold2)}
     if(el("acBuild")) el("acBuild").textContent=APP_BUILD;
     if(el("buildline")) el("buildline").textContent=APP_BUILD;
     showSplashOff(); el("gate").hidden=true; el("app").hidden=false;
-    renderStats(); render(); renderCompanies(); renderHome(); renderReports(); renderAccount(); renderWatch(); loadCloseouts(); loadStrength(); nBoot(); applyRoute(); try{ autoStart() }catch(e){} try{ loadBuyers() }catch(e){} try{ var wm=el("wlMore"); if(wm) wm.onclick=wlToggle; var wl0=el("wlList"); if(wl0) wl0.onclick=wlCardClick; var wl1=el("wlListRej"); if(wl1) wl1.onclick=wlCardClick; loadWatchLive() }catch(e){}
+    renderStats(); render(); renderCompanies(); renderHome(); renderReports(); renderAccount(); renderWatch(); loadCloseouts(); loadStrength(); nBoot(); applyRoute(); try{ autoStart() }catch(e){} try{ loadBuyers() }catch(e){} try{ var wm=el("wlMore"); if(wm) wm.onclick=wlToggle; var wl0=el("wlList"); if(wl0) wl0.onclick=wlCardClick; var wl1=el("wlListRej"); if(wl1) wl1.onclick=wlCardClick; wlBindPool(); loadWatchLive() }catch(e){}
     function pinTop(){ try{ document.body.scrollTop=0; document.documentElement.scrollTop=0; window.scrollTo(0,0) }catch(e){} }
     pinTop();
     setTimeout(pinTop,0); setTimeout(pinTop,120); setTimeout(pinTop,400);
